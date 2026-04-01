@@ -1,1 +1,5 @@
 # eBPF
+
+# Audio
+ro.config.notification_vol_steps=15
+ro.config.ring_vol_steps=15

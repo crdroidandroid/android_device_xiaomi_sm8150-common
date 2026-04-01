@@ -343,7 +343,8 @@ ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 
 # Volume steps
 ro.config.media_vol_steps=25
-ro.config.vc_call_vol_steps=7
+ro.config.vc_call_vol_steps=10
+ro.config.alarm_vol_steps=15
 
 # WiFi
 wifi.aware.interface=wifi-aware0
