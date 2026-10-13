@@ -64,10 +64,13 @@ on boot
     # name no longer matches UDFPS_TOUCHED_LAYER_NAME). Without arming
     # fod_status manually, the touch firmware never reports event_status
     # & 0x88, the kernel's goodix_ts_input_report() never emits BTN_INFO,
-    # and the FP HAL never sees a press. Cost: touch IC stays in
-    # FOD-gesture mode at suspend (small extra power); BTN_INFO fires on
-    # every FOD-area touch (FP HW reset + scan, ignored if no auth
-    # session active).
+    # and the FP HAL never sees a press. Cost on msm-5.4: touch IC stays
+    # in FOD-gesture mode at suspend (small extra power); BTN_INFO fires
+    # on every FOD-area touch (FP HW reset + scan, ignored if no auth
+    # session active). On the 6.1 kernel the suspend gesture modes follow
+    # the sensors.udfps/single_tap/double_tap *_enabled nodes instead
+    # once those are used, so the IC only stays armed while SystemUI
+    # listens.
     write /sys/touchpanel/fod_status 1
     write /sys/devices/virtual/touch/tp_dev/fod_status 1
 

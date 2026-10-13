@@ -15,6 +15,7 @@ allow hal_sensors_default sysfs_iio:file rw_file_perms;
 # Access to ADSP properties
 get_prop(hal_sensors_default, vendor_adsprpc_prop)
 
-# sensors.udfps polls /sys/touchpanel/fp_state for screen-off fingerprint
+# sensors.udfps falls back to /sys/touchpanel/fp_state (msm-5.4 kernel) for
+# screen-off fingerprint; the goodix_ts.0 nodes are vendor_sysfs_sensors
 allow hal_sensors_default sysfs_touchpanel:dir search;
 allow hal_sensors_default sysfs_touchpanel:file r_file_perms;
