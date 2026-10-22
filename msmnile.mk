@@ -297,6 +297,14 @@ PRODUCT_PACKAGES += \
 # settings disagreed. Picture adjustment stays.
 $(call soong_config_set_bool,livedisplay_sdm,enable_dm,false)
 
+# LiveDisplay, sysfs backend: sunlight enhancement through the panel's HBM
+# command sets, exposed by the raphael-6.12 kernel as the primary DSI
+# display's hbm attribute (one of the backend's default SE paths). Only SE;
+# picture adjustment stays with sdm.
+PRODUCT_PACKAGES += \
+    vendor.lineage.livedisplay-service.sysfs
+$(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
+
 # Media configs
 PRODUCT_PACKAGES += \
     media_codecs_c2.xml \
