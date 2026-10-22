@@ -42,4 +42,7 @@
     <string name="bypass_charging_tile_off">Off</string>
     <string name="bypass_charging_tile_blocked">Charging control is on</string>
     <string name="bypass_charging_blocked">Unavailable while Charging control (Settings > Battery) is on, which manages the same charging switch</string>
+
+    <!-- High brightness mode tile -->
+    <string name="hbm_tile_title">High brightness</string>
 </resources>

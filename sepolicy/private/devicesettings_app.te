@@ -42,3 +42,6 @@ dontaudit devicesettings_app default_prop:file read;
 
 # Allow XiaomiParts to switch bypass charging through the Lineage health HAL
 hal_client_domain(devicesettings_app, hal_lineage_health)
+
+# High brightness mode tile: LiveDisplay sunlight enhancement
+hal_client_domain(devicesettings_app, hal_lineage_livedisplay)

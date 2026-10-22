@@ -113,6 +113,20 @@
                 android:value="true" />
         </service>
 
+        <service
+            android:name=".display.HbmTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_hbm_tile"
+            android:label="@string/hbm_tile_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
     </application>
 
 </manifest>
