@@ -98,13 +98,13 @@ else
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 endif
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_KERNEL_SEPARATED_DTBO := false
+BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_RECOVERY_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8150
 TARGET_KERNEL_CONFIG := raphael_android_defconfig raphael/ksu.config
-TARGET_KERNEL_DTB := qcom/sm8150-xiaomi-raphael.dtb
+TARGET_KERNEL_DTB := qcom/sm8150-xiaomi-raphael.dtb qcom/sm8150-xiaomi-raphael-overlay.dtbo
 
 # Build the kernel with the same clang as the standalone AnyKernel3
 # releases instead of whatever get_clang_version.py picks, so a prebuilts
