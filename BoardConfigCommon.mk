@@ -110,6 +110,9 @@ TARGET_KERNEL_DTB := qcom/sm8150-xiaomi-raphael.dtb qcom/sm8150-xiaomi-raphael-o
 # releases instead of whatever get_clang_version.py picks, so a prebuilts
 # bump can't silently change the kernel toolchain.
 TARGET_KERNEL_CLANG_VERSION := r547379
+# The kernel is not GKI: never build it with the GKI AutoFDO profile
+# (kernel.mk passes gki/aarch64/afdo/kernel.afdo when it exists).
+TARGET_KERNEL_CLANG_AUTOFDO_PROFILE := none
 
 # The "Linux version" banner (/proc/version) embeds the build machine's
 # user@host unless told otherwise. Use the project name instead.
