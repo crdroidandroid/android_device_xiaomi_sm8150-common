@@ -1,0 +1,55 @@
+# Reactor offline-charging screen (system/core/healthd/healthd_draw_reactor.cpp),
+# installed as animation_device.txt, which the vendor charger prefers over the
+# Lineage animation.txt.
+# The reactor is drawn in code; this file sets the frame cadence and the screen
+# time: 40 frames of 50 ms (20 fps), 10 cycles = 20 s before the screen blanks.
+# The power key brings it back as usual.
+
+style: reactor
+
+# animation: num_cycles, first_frame_repeats, animation_file
+animation: 10 1 charger/reactor_frames
+
+fail: charger/battery_fail
+
+# frame: disp_time min_level max_level
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100
+frame: 50 0 100

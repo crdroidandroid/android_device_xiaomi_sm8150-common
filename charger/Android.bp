@@ -1,0 +1,71 @@
+//
+// Copyright (C) 2026 ergdevops
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+// Reactor offline-charging screen: animation.txt selects the "reactor" style
+// of system/core healthd. The fonts are rendered from Orbitron and JetBrains
+// Mono (SIL OFL 1.1, see OFL-*.txt) with tools/mkfont.py.
+
+phony {
+    name: "reactor_charger_res",
+    required: [
+        "reactor_charger_animation.txt",
+        "reactor_frames.png",
+        "reactor_level.png",
+        "reactor_watts.png",
+        "reactor_unit.png",
+        "reactor_mono.png",
+        "reactor_tiny.png",
+    ],
+}
+
+prebuilt_etc {
+    name: "reactor_charger_animation.txt",
+    src: "animation.txt",
+    filename: "animation_device.txt",
+    sub_dir: "res/values/charger",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "reactor_frames.png",
+    src: "images/reactor_frames.png",
+    sub_dir: "res/images/charger",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "reactor_level.png",
+    src: "images/reactor_level.png",
+    sub_dir: "res/images/charger",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "reactor_watts.png",
+    src: "images/reactor_watts.png",
+    sub_dir: "res/images/charger",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "reactor_unit.png",
+    src: "images/reactor_unit.png",
+    sub_dir: "res/images/charger",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "reactor_mono.png",
+    src: "images/reactor_mono.png",
+    sub_dir: "res/images/charger",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "reactor_tiny.png",
+    src: "images/reactor_tiny.png",
+    sub_dir: "res/images/charger",
+    vendor: true,
+}
