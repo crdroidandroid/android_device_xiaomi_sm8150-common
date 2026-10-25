@@ -56,6 +56,12 @@ on boot
     chown system system /sys/devices/virtual/touch/tp_dev/fod_status
     chmod 0644 /sys/devices/virtual/touch/tp_dev/fod_status
 
+    # Touch gesture sensors (sensors.udfps / single_tap / double_tap in the
+    # sensors HAL, which runs as system)
+    chown system system /sys/devices/platform/goodix_ts.0/udfps_enabled
+    chown system system /sys/devices/platform/goodix_ts.0/single_tap_enabled
+    chown system system /sys/devices/platform/goodix_ts.0/double_tap_enabled
+
     # Arm fod_status at boot so the touch IC always fires BTN_INFO on
     # FOD-area touches. The fod_ui poll path in libudfpshandler reacts to
     # POLLPRI events from the display driver, which require
