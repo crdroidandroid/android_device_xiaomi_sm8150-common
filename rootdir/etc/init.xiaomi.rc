@@ -67,5 +67,6 @@ service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.nxp
     group nfc drmrpc system
     disabled
 
-on boot && property:ro.boot.product.hardware.sku=nfc
+on late-fs && property:ro.boot.product.hardware.sku=nfc
     enable vendor.nfc_hal_service
+    start vendor.nfc_hal_service
