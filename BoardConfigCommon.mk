@@ -82,10 +82,10 @@ endif
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 # raphael-6.12 kernel: its own cmdline, the msm-5.4 knobs do not exist there.
-BOARD_KERNEL_CMDLINE := printk.devkmsg=on clk_ignore_unused pd_ignore_unused panic=60 androidboot.hardware=qcom androidboot.memcg=1 swiotlb=2048 androidboot.usbcontroller=a600000.dwc3
+BOARD_KERNEL_CMDLINE := printk.devkmsg=on clk_ignore_unused pd_ignore_unused panic=5 androidboot.hardware=qcom androidboot.memcg=1 swiotlb=2048 androidboot.usbcontroller=a600000.dwc3
 BOARD_KERNEL_CMDLINE += androidboot.fstab_suffix=qcom
 BOARD_KERNEL_CMDLINE += msm_drm.dsi_display0=dsi_ss_fhd_ea8076_cmd_display:
-BOARD_KERNEL_CMDLINE += sysctl.kernel.firmware_config.force_sysfs_fallback=1 log_buf_len=4M
+BOARD_KERNEL_CMDLINE += sysctl.kernel.firmware_config.force_sysfs_fallback=1 log_buf_len=4M firmware_class.path=/vendor/firmware_mnt/image
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 # Only the boot image keeps the factory EFS copies (fsg, fsc) read-only; the
 # live modemst1/2 are writable like stock. The recovery must be able to write every

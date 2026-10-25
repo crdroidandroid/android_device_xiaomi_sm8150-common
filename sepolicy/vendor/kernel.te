@@ -1,0 +1,3 @@
+# Direct firmware loads (firmware_class.path)
+allow kernel firmware_file:dir search;
+allow kernel firmware_file:file r_file_perms;
