@@ -167,6 +167,13 @@ for device in /sys/devices/platform/soc; do
 done
 setprop vendor.dcvs.prop 1
 
+# Take the touchscreen interrupt on the big cores. Left alone it is delivered
+# to cpu0, and a little core in deep idle adds 1-2 ms to every touch report;
+# the big cores are kept out of deep idle while the screen is on (powerhint).
+for irq in $(grep -E "goodix_ts|fts_ts" /proc/interrupts | cut -d: -f1); do
+    write /proc/irq/${irq// /}/smp_affinity_list 4-7
+done
+
 # Allow deep sleep states.
 write /sys/module/lpm_levels/parameters/sleep_disabled 0
 
