@@ -272,6 +272,21 @@
             "HoldFd": true
         },
         {
+            "Name": "CPUBigResumeLatency",
+            "Paths": [
+                "/sys/devices/system/cpu/cpu4/power/pm_qos_resume_latency_us",
+                "/sys/devices/system/cpu/cpu5/power/pm_qos_resume_latency_us",
+                "/sys/devices/system/cpu/cpu6/power/pm_qos_resume_latency_us",
+                "/sys/devices/system/cpu/cpu7/power/pm_qos_resume_latency_us"
+            ],
+            "Values": [
+                "0",
+                "1000"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
             "Name": "UfsClkGateEnable",
             "Paths": [
                 "/sys/devices/platform/soc/1d84000.ufshc/clkgate_enable"
@@ -489,6 +504,12 @@
             "PowerHint": "DISPLAY_INACTIVE",
             "Type": "EndHint",
             "Value": "DISPLAY_UPDATE_IMMINENT"
+        },
+        {
+            "PowerHint": "DISPLAY_INACTIVE",
+            "Node": "CPUBigResumeLatency",
+            "Duration": 0,
+            "Value": "0"
         },
         {
             "PowerHint": "DISPLAY_CHANGE",
