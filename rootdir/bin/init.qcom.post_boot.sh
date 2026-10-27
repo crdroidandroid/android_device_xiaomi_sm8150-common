@@ -170,8 +170,10 @@ setprop vendor.dcvs.prop 1
 # Take the touchscreen interrupt on the big cores. Left alone it is delivered
 # to cpu0, and a little core in deep idle adds 1-2 ms to every touch report;
 # the big cores are kept out of deep idle while the screen is on (powerhint).
-for irq in $(grep -E "goodix_ts|fts_ts" /proc/interrupts | cut -d: -f1); do
-    write /proc/irq/${irq// /}/smp_affinity_list 4-7
+# Found by the handler directory in /proc/irq: this domain may not read
+# /proc/interrupts.
+for d in /proc/irq/*/goodix_ts /proc/irq/*/fts_ts; do
+    [ -d "$d" ] && write "${d%/*}/smp_affinity_list" 4-7
 done
 
 # Allow deep sleep states.
