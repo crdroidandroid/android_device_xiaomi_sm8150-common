@@ -1,0 +1,22 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Replaces hardware/qcom-caf/common/libqti-perfd-client (a no-op stub): the camera
+// blob asks for perf locks as raw QTI resource lists, which client.cpp turns into
+// Power HAL boosts/modes. Keep that namespace out of PRODUCT_SOONG_NAMESPACES, or
+// Soong sees two modules with this name. See README.md.
+cc_library_shared {
+    name: "libqti-perfd-client",
+    vendor: true,
+    srcs: ["client.cpp"],
+    shared_libs: [
+        "libbinder_ndk",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-fvisibility=hidden", // only the perf_* exports (client.cpp) stay visible
+    ],
+}
