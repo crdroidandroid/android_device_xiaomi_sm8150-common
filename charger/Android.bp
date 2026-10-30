@@ -123,10 +123,10 @@ cc_binary {
     vendor: true,
     vintf_fragments: ["android.hardware.health-service.raphael.xml"],
     init_rc: ["android.hardware.health-service.raphael.rc"],
-    overrides: [
-        "android.hardware.health-service.qti",
-        "charger",
-    ],
+    // Not android.hardware.health-service.qti: nothing installs it, and
+    // fsgen would add the vendor-only module to the system image's
+    // overridden deps, which fails with a missing core variant.
+    overrides: ["charger"],
     defaults: ["libhealth_aidl_common_defaults"],
     srcs: ["health_main.cpp"],
     include_dirs: [
