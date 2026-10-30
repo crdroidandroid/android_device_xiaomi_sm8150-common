@@ -156,7 +156,7 @@ on boot
     chown system system /dev/lirc0
     chmod 0660 /dev/lirc0
 #USB controller configuration
-    setprop vendor.usb.rndis.func.name "gsi"
+    setprop vendor.usb.rndis.func.name "rndis"
     setprop vendor.usb.rmnet.func.name "gsi"
     setprop vendor.usb.rmnet.inst.name "rmnet"
     setprop vendor.usb.dpl.inst.name "dpl"
