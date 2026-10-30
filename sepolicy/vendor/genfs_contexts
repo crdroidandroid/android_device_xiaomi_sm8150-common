@@ -85,6 +85,7 @@ genfscon sysfs /touchpanel                                                      
 
 # UFS
 genfscon sysfs /devices/platform/soc/1d84000.ufshc/clkgate_enable                                   u:object_r:vendor_sysfs_scsi_host:s0
+genfscon sysfs /devices/platform/soc/1d84000.ufshc/devfreq                                          u:object_r:vendor_sysfs_devfreq:s0
 
 # Ultrasound devices
 genfscon sysfs /devices/platform/us_prox.0/iio:device                                               u:object_r:sysfs_ultrasound:s0
