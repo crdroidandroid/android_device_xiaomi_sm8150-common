@@ -20,11 +20,12 @@
             ],
             "Values": [
                 "1478400",
+                "1305600",
                 "1209600",
                 "1036800",
                 "576000"
             ],
-            "DefaultIndex": 3,
+            "DefaultIndex": 4,
             "ResetOnInit": true
         },
         {
@@ -48,10 +49,11 @@
             "Values": [
                 "2016000",
                 "1804800",
+                "1708800",
                 "1401600",
                 "710400"
             ],
-            "DefaultIndex": 3,
+            "DefaultIndex": 4,
             "ResetOnInit": true
         },
         {
@@ -75,9 +77,10 @@
             "Values": [
                 "2419200",
                 "2016000",
+                "1804800",
                 "825600"
             ],
-            "DefaultIndex": 2,
+            "DefaultIndex": 3,
             "ResetOnInit": true
         },
         {
@@ -135,10 +138,11 @@
                 "/dev/cpuctl/camera-daemon/cpu.uclamp.min"
             ],
             "Values": [
+                "75",
                 "60",
                 "0"
             ],
-            "DefaultIndex": 1,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -358,6 +362,19 @@
             "DefaultIndex": 0,
             "ResetOnInit": true,
             "Type": "Event"
+        },
+        {
+            "Name": "CDCpuset",
+            "Paths": [
+                "/dev/cpuset/camera-daemon/cpus"
+            ],
+            "Values": [
+                "4-7",
+                "0-6",
+                "0-7"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
         }
     ],
     "Actions": [
@@ -777,27 +794,21 @@
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
-            "Node": "CamUclampMin",
-            "Duration": 1000,
-            "Value": "60"
-        },
-        {
-            "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPULittleMinFreq",
             "Duration": 1000,
-            "Value": "1478400"
+            "Value": "1305600"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPUBigMinFreq",
             "Duration": 1000,
-            "Value": "2016000"
+            "Value": "1708800"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPUPrimeMinFreq",
             "Duration": 1000,
-            "Value": "2419200"
+            "Value": "1804800"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
@@ -806,10 +817,58 @@
             "Value": "3879"
         },
         {
-            "PowerHint": "CAMERA_SHOT",
+            "PowerHint": "CAMERA_LAUNCH",
             "Node": "CamUclampMin",
             "Duration": 1000,
-            "Value": "60"
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "CDCpuset",
+            "Duration": 1000,
+            "Value": "4-7"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CamUclampMin",
+            "Duration": 100,
+            "Value": "75"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "CDCpuset",
+            "Duration": 0,
+            "Value": "4-7"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "DDRBWMinFreq",
+            "Duration": 0,
+            "Value": "2086"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "CDCpuset",
+            "Duration": 0,
+            "Value": "0-6"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "DDRBWMinFreq",
+            "Duration": 0,
+            "Value": "2086"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "LLCCBWMinFreq",
+            "Duration": 0,
+            "Value": "4577"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "CDCpuset",
+            "Duration": 0,
+            "Value": "0-6"
         },
         {
             "PowerHint": "DOUBLE_TAP_TO_WAKE",
