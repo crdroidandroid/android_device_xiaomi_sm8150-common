@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Reactor offline-charging screen: animation.txt selects the "reactor" style
-// of system/core healthd. The fonts are rendered from Orbitron and JetBrains
+// of the charger UI built below. The fonts are rendered from Orbitron and JetBrains
 // Mono (SIL OFL 1.1, see OFL-*.txt) with tools/mkfont.py.
 
 phony {
@@ -68,4 +68,91 @@ prebuilt_etc {
     src: "images/reactor_tiny.png",
     sub_dir: "res/images/charger",
     vendor: true,
+}
+
+// The charger UI of system/core/healthd (libhealthd_charger_ui and
+// libhealthd_draw) with the Reactor draw style, built here so system/core
+// can stay unmodified. struct animation and class Charger come from the
+// system/core headers unchanged: libhealth_aidl_impl allocates Charger with
+// that layout.
+cc_library_static {
+    name: "libhealthd_charger_ui_reactor",
+    vendor: true,
+    srcs: [
+        "ui/AnimationParser.cpp",
+        "ui/healthd_draw.cpp",
+        "ui/healthd_draw_reactor.cpp",
+        "ui/healthd_mode_charger.cpp",
+    ],
+    local_include_dirs: ["ui"],
+    include_dirs: [
+        "system/core/healthd",
+        "system/core/healthd/include",
+        "system/core/healthd/include_charger",
+    ],
+    header_libs: [
+        "libbatteryservice_headers",
+        "libhealthd_headers",
+    ],
+    static_libs: [
+        "android.hardware.health-V5-ndk",
+        "android.hardware.health-translate-ndk",
+        "libhealthloop",
+        "libminui",
+        "libsuspend",
+    ],
+    shared_libs: [
+        "libbase",
+        "libcutils",
+        "liblog",
+        "libpng",
+        "libutils",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
+
+// android.hardware.health-service.qti (vendor/qcom/opensource/healthd-ext)
+// linked against the charger UI above. Its init services keep the qti
+// names (vendor.health-default, vendor.charger) and SELinux domains.
+cc_binary {
+    name: "android.hardware.health-service.raphael",
+    relative_install_path: "hw",
+    vendor: true,
+    vintf_fragments: ["android.hardware.health-service.raphael.xml"],
+    init_rc: ["android.hardware.health-service.raphael.rc"],
+    overrides: [
+        "android.hardware.health-service.qti",
+        "charger",
+    ],
+    defaults: ["libhealth_aidl_common_defaults"],
+    srcs: ["health_main.cpp"],
+    include_dirs: [
+        "system/core/healthd",
+        "system/core/healthd/include",
+        "system/core/healthd/include_charger",
+    ],
+    // libhealthd_charger_ui_reactor first: it defines every symbol of the
+    // stock libhealthd_charger_ui / libhealthd_draw that libhealth_aidl_impl
+    // pulls in, so those archive members are never linked.
+    static_libs: [
+        "libhealthd_charger_ui_reactor",
+        "libhealth_aidl_impl",
+        "libminui",
+        "libsuspend",
+    ],
+    shared_libs: ["libpng"],
+    required: ["reactor_charger_res"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        // health_main.cpp is the qti main.cpp unchanged; under vendor/ it
+        // builds with the relaxed third-party warnings.
+        "-Wno-format",
+        "-Wno-sign-compare",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-variable",
+    ],
 }

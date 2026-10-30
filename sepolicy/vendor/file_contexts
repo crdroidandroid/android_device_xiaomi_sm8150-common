@@ -23,6 +23,9 @@
 # Charger
 /vendor/bin/batterysecret                                                                           u:object_r:vendor_batterysecret_exec:s0
 
+# Health (Reactor charger UI build of the qti service)
+/vendor/bin/hw/android\.hardware\.health-service\.raphael                                         u:object_r:hal_health_default_exec:s0
+
 # Fingerprint
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi                           u:object_r:hal_fingerprint_default_exec:s0
 
