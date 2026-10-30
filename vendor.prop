@@ -225,9 +225,7 @@ persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
 persist.sys.sf.native_mode=1
 ro.surface_flinger.enable_frame_rate_override=false
-# The panels have no HDR mode: advertising HDR only made apps send HDR video,
-# and the whole display washed out while the composer handled it.
-ro.surface_flinger.has_HDR_display=false
+ro.surface_flinger.has_HDR_display=true
 ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.protected_contents=true
 ro.surface_flinger.supports_background_blur=1
@@ -254,9 +252,6 @@ vendor.display.disable_offline_rotator=1
 # Send rotated layers to GPU composition instead; the rest of the stack keeps
 # composing on the DPU.
 vendor.display.force_gpu_rotation=1
-# Don't flag PQ/HLG layers as HDR in the composer either, so a stray HDR
-# layer can't trigger the HDR colour mode switch.
-vendor.display.hwc_disable_hdr=1
 vendor.display.disable_scaler=0
 vendor.display.disable_ui_3d_tonemap=1
 vendor.display.enable_default_color_mode=0
