@@ -1,11 +1,4 @@
 {
-  "Attributes": [
-    {
-      "Name": "AudioAppCapacityCPUs",
-      "Controller": "cpuset",
-      "File": "audio-app/cpus"
-    }
-  ],
   "Profiles": [
     {
       "Name": "SCHED_QOS_NONE",
@@ -115,6 +108,30 @@
           "Params": {
             "Controller": "cpu",
             "Path": "nnapi-hal"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CpuPolicySpread",
+      "Actions": [
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampLatencySensitive",
+            "Value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CpuPolicyPack",
+      "Actions": [
+        {
+          "Name": "SetAttribute",
+          "Params": {
+            "Name": "UClampLatencySensitive",
+            "Value": "0"
           }
         }
       ]
