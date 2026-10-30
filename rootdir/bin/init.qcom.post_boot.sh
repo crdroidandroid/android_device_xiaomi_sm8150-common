@@ -103,6 +103,11 @@ write /dev/cpuset/top-app/cpus 0-7
 
 write /proc/sys/kernel/sched_boost 0
 
+# Don't run every RT task at the max frequency of its cluster. vendor_init
+# may not write proc_sched, so this can't go in init.qcom.power.rc, and this
+# domain may not getattr it, so write() would skip it.
+echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
+
 # schedutil. No rate limits in either direction: frequency follows load
 # immediately and, just as important for power, drops as soon as load goes.
 # (The generic script meant to do this for all three policies but wrote
