@@ -229,6 +229,11 @@ ro.surface_flinger.has_HDR_display=true
 ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.protected_contents=true
 ro.surface_flinger.supports_background_blur=1
+# SurfaceFlinger's uclamp.min, inherited by RenderEngine and its other threads.
+# With sched_util_clamp_min_rt_default 0 (post_boot) SF no longer runs at the
+# max frequency; 400 (above little capacity 306, below big 871) gives back the
+# frame times of the old 1024 default for ~30% less CPU energy while scrolling.
+ro.surface_flinger.uclamp.min=400
 ro.surface_flinger.use_color_management=true
 ro.surface_flinger.wcg_composition_dataspace=143261696
 ro.vendor.display.ad=1
