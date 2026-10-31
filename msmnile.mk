@@ -196,12 +196,23 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 ifneq ($(TARGET_IS_TABLET),true)
-# The service is provided by the device tree (device/xiaomi/raphael/
-# goodix-aidl); the stock hardware/xiaomi AIDL wrapper is not built.
+# Devices that ship their own fingerprint service (raphael: goodix-aidl in
+# its device tree) set TARGET_PROVIDES_FINGERPRINT_HAL and skip the stock
+# hardware/xiaomi AIDL wrapper and libudfpshandler.
+ifneq ($(TARGET_PROVIDES_FINGERPRINT_HAL),true)
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint-service.xiaomi
+endif
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
 ifeq ($(TARGET_HAS_UDFPS),true)
+ifneq ($(TARGET_PROVIDES_FINGERPRINT_HAL),true)
+PRODUCT_PACKAGES += \
+    libudfpshandler
+endif
+
 $(call soong_config_set,surfaceflinger,udfps_lib,libudfps_extension.xiaomi)
 
 # Enable FOD_ZPOS cflag in the qcom-caf/sm8150 display HAL (HWComposer +
