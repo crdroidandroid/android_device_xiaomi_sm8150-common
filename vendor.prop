@@ -214,16 +214,6 @@ dalvik.vm.heapstartsize=8m
 dalvik.vm.heaptargetutilization=0.75
 
 # Display
-# Default to the Saturated colour mode: SurfaceFlinger runs the panel in its
-# native gamut (QDCM "native" mode) without colour management. Natural and
-# Boosted use the calibrated sRGB mode, which looks washed out on this
-# wide-gamut OLED; Automatic (DISPLAY_P3) makes the HWC reject every layer so
-# SurfaceFlinger composites the whole screen on the GPU (measured ~19% more
-# power at idle, ~29% scrolling). Native keeps device composition.
-# native_mode 1 = COLOR_MODE_SATURATED; the others stay selectable.
-persist.sys.sf.color_mode=0
-persist.sys.sf.color_saturation=1.0
-persist.sys.sf.native_mode=1
 ro.surface_flinger.enable_frame_rate_override=false
 ro.surface_flinger.has_HDR_display=true
 ro.surface_flinger.has_wide_color_display=true
@@ -259,14 +249,11 @@ vendor.display.disable_offline_rotator=1
 vendor.display.force_gpu_rotation=1
 vendor.display.disable_scaler=0
 vendor.display.disable_ui_3d_tonemap=1
-vendor.display.enable_default_color_mode=0
 vendor.display.enable_force_split=1
 vendor.display.enable_null_display=0
 vendor.display.enable_async_powermode=0
 vendor.display.enable_optimize_refresh=1
 vendor.display.enable_posted_start_dyn=1
-vendor.display.qdcm.disable_factory_mode=1
-vendor.display.qdcm.mode_combine=1
 vendor.display.use_smooth_motion=0
 
 # DRM
