@@ -1,9 +1,1 @@
 # eBPF
-
-# Draw the UI with Skia GL. The Adreno V@0530 Vulkan driver samples YV12
-# buffers (software video decoders, e.g. dav1d AV1 in Instagram reels) with
-# swapped chroma and a 64-byte-aligned chroma stride, so such video shows
-# blue skin and green dashes under skiavk; the GL path renders it correctly.
-# (skiavk was used earlier to avoid lost glyphs after sleep on the GL path,
-# which no longer happens with the msm-5.4 KGSL port.)
-debug.hwui.renderer=skiagl
