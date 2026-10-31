@@ -301,6 +301,13 @@ ro.hardware.vulkan=adreno
 ro.opengles.version=196610
 vendor.gralloc.disable_ubwc=0
 
+# Kernel
+# This vendor is built for the Linux 6.12 RaphGhost kernel. The 6.12
+# AnyKernel3 zips refuse to install unless they find this, since the 5.4
+# kernel and ROMs differ in IPA/netmgrd, audio HAL controls, display ion
+# compat, thermal zone names and the health HAL.
+ro.vendor.raphael.kernel_line=6.12
+
 # Media
 debug.stagefright.c2inputsurface=-1
 ro.odm.build.media_performance_class=30
