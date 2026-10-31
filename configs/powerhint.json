@@ -256,8 +256,8 @@
                 "/dev/cpu_dma_latency"
             ],
             "Values": [
-                "800",
-                "2000000000"
+                "44",
+                "77359400"
             ],
             "DefaultIndex": 1,
             "ResetOnInit": false,
@@ -772,7 +772,7 @@
             "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
             "Node": "PMQoSCpuDmaLatency",
             "Duration": 0,
-            "Value": "800"
+            "Value": "44"
         },
         {
             "PowerHint": "AUDIO_LAUNCH",
@@ -790,7 +790,7 @@
             "PowerHint": "ML_ACC",
             "Node": "PMQoSCpuDmaLatency",
             "Duration": 2000,
-            "Value": "800"
+            "Value": "44"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
