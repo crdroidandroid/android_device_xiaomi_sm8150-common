@@ -423,6 +423,7 @@ PRODUCT_PACKAGES += \
     usb_compositions.conf
 
 PRODUCT_PACKAGES += \
+    init.camera-provider.rc \
     init.qcom.power.rc \
     init.qcom.rc \
     init.qcom.usb.rc \
