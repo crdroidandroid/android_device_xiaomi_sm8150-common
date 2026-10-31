@@ -92,13 +92,6 @@ start_msm_irqbalance_8939()
 	fi
 }
 
-start_msm_irqbalance_msmnile()
-{
-         if [ -f /vendor/bin/msm_irqbalance ]; then
-                start vendor.msm_irqbalance
-         fi
-}
-
 start_msm_irqbalance_kona()
 {
          if [ -f /vendor/bin/msm_irqbalance ]; then
@@ -316,7 +309,7 @@ case "$target" in
         start_vm_bms
         ;;
     "msmnile")
-        start_msm_irqbalance_msmnile
+        # the kernel's SBalance balances IRQs, so msm_irqbalance stays off
         ;;
     "kona")
         start_msm_irqbalance_kona
