@@ -271,6 +271,9 @@ vendor.display.use_smooth_motion=0
 
 # DRM
 drm.service.enabled=true
+# The 6.12 kernel has no /dev/qce (qcedev), which liboemcrypto opens by default
+# for CE SMMU mappings; without this Widevine falls back from L1 to L3.
+vendor.wv.oemcrypto.debug.enable_ce_smmu=0
 
 # Fingerprint
 persist.vendor.qfp=false
