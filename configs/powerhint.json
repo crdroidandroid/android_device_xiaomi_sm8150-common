@@ -906,6 +906,30 @@
             "Node": "Dex2oatUClampMax",
             "Duration": 0,
             "Value": "100"
+        },
+        {
+            "PowerHint": "FP_BOOST",
+            "Node": "PMQoSCpuDmaLatency",
+            "Duration": 500,
+            "Value": "44"
+        },
+        {
+            "PowerHint": "FP_BOOST",
+            "Node": "CPULittleMinFreq",
+            "Duration": 500,
+            "Value": "1209600"
+        },
+        {
+            "PowerHint": "FP_BOOST",
+            "Node": "CPUBigMinFreq",
+            "Duration": 500,
+            "Value": "1804800"
+        },
+        {
+            "PowerHint": "FP_BOOST",
+            "Node": "LLCCBWMinFreq",
+            "Duration": 500,
+            "Value": "4577"
         }
     ],
     "AdpfConfig": [
