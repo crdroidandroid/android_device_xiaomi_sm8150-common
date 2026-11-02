@@ -244,16 +244,10 @@ vendor.display.disable_decimation=1
 vendor.display.disable_excl_rect=0
 vendor.display.disable_hw_recovery_dump=1
 vendor.display.disable_inline_rotator=1
-# The V4L2 offline rotator rejects every buffer (VIDIOC_QBUF -> EINVAL) on
-# this display stack, and a failed rotator commit fails the entire layer
-# stack -- camera preview blanks the screen. Route rotated layers through
-# GPU composition instead; hardware composition is unaffected elsewhere.
-vendor.display.disable_offline_rotator=1
-# With no rotator available SDM would still take a rotated layer on hardware
-# and drop the transform, putting the camera preview on screen 90 degrees out.
-# Send rotated layers to GPU composition instead; the rest of the stack keeps
-# composing on the DPU.
-vendor.display.force_gpu_rotation=1
+# Rotated layers (camera preview, portrait video) go through the SDE offline
+# V4L2 rotator, which the 6.12 kernel drives.
+vendor.display.disable_offline_rotator=0
+vendor.display.force_gpu_rotation=0
 vendor.display.disable_scaler=0
 vendor.display.disable_ui_3d_tonemap=1
 vendor.display.enable_force_split=1
