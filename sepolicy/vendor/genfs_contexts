@@ -213,3 +213,29 @@ genfscon sysfs /devices/platform/soc/aae0000.qcom,venus/wakeup                  
 genfscon sysfs /devices/platform/soc/aae0000.qcom,venus/subsys8/wakeup                                                                                u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/c8c000.qcom,qup_uart/wakeup                                                                                      u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/8c0000.geniqup/890000.i2c/i2c-2/2-0010/890000.i2c:qcom,smb1390@10:qcom,charge_pump/power_supply/charge_pump_master u:object_r:vendor_sysfs_battery_supply:s0
+
+# Wakeup sources the 6.12 kernel registers under device paths that are
+# otherwise labelled sysfs or vendor_sysfs_battery_supply; system_suspend
+# reads their stats and logged an error for each one on every query.
+genfscon sysfs /devices/platform/fingerprint-goodix/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-keys/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/smp2p-cdsp/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/smp2p-lpass/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/smp2p-mpss/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/smp2p-sleepstate/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/smp2p-slpi/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/171c0000.slim-ngd/qcom,slim-ngd.2.auto/217:250:1:0/tavil-slim-pgd/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/17300000.remoteproc/remoteproc/remoteproc3/17300000.remoteproc:glink-edge/17300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/17300000.remoteproc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1e00000.qcom,ipa/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/2400000.remoteproc/remoteproc/remoteproc0/2400000.remoteproc:glink-edge/2400000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/2400000.remoteproc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/8300000.remoteproc/remoteproc/remoteproc2/8300000.remoteproc:glink-edge/8300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/8300000.remoteproc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/8c0000.geniqup/890000.i2c/i2c-2/2-0010/890000.i2c:qcom,smb1390@10:qcom,charge_pump/power_supply/charge_pump_master/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a6f8800.usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.geniqup/a84000.i2c/i2c-3/3-0028/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:pon@800/c440000.qcom,spmi:qcom,pm8150@0:pon@800:pwrkey/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:pon@800/c440000.qcom,spmi:qcom,pm8150@0:pon@800:resin/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,pm8150_rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
