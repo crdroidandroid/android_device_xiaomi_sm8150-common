@@ -59,3 +59,6 @@ r_dir_file(hal_fingerprint_default, sysfs_rtc)
 
 # Fire FP_BOOST at the Power HAL on pointer down
 hal_client_domain(hal_fingerprint_default, hal_power)
+
+# TA command trace to the kernel log (goodix-aidl Core::invoke)
+allow hal_fingerprint_default kmsg_device:chr_file w_file_perms;
