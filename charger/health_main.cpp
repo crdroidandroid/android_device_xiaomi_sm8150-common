@@ -41,7 +41,11 @@ namespace aidl::android::hardware::health {
 class ChargerCallbackImpl : public ChargerCallback {
   public:
     ChargerCallbackImpl(const std::shared_ptr<Health>& service) : ChargerCallback(service) {}
-    bool ChargerEnableSuspend() override { return true; }
+    // Stay awake in offline charging. Once the animation ends and the screen
+    // blanks, a system suspend in charger mode never resumes: the power key
+    // can't wake it, the charger watchdog stops charging and only a PMIC
+    // reset (long press) recovers. The phone is on a charger anyway.
+    bool ChargerEnableSuspend() override { return false; }
 };
 } //namespace aidl::android::hardware::health
 #endif
