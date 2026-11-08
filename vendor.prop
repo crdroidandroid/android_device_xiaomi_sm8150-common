@@ -222,7 +222,8 @@ dalvik.vm.heaptargetutilization=0.75
 # Default to the Saturated colour mode (QDCM "native", no colour management).
 # native_mode 1 = COLOR_MODE_SATURATED; Natural, Boosted and Automatic stay
 # selectable and map to hal_srgb / smart_MC / smart_MC1 in the qdcm files.
-debug.renderengine.backend=skiaglthreaded
+debug.hwui.renderer=skiavk
+debug.renderengine.backend=skiavkthreaded
 persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
 persist.sys.sf.native_mode=1
