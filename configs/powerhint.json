@@ -543,12 +543,6 @@
         },
         {
             "PowerHint": "CPU_LOAD_RESET",
-            "Node": "GPUMinLevel",
-            "Duration": 33,
-            "Value": "3"
-        },
-        {
-            "PowerHint": "CPU_LOAD_RESET",
             "Node": "DDRBWMinFreq",
             "Duration": 33,
             "Value": "2086"
@@ -570,12 +564,6 @@
             "Node": "CPUBigMinFreq",
             "Duration": 100,
             "Value": "1401600"
-        },
-        {
-            "PowerHint": "PER_ADPF_SESSION_FIRST_FRAME",
-            "Node": "GPUMinLevel",
-            "Duration": 100,
-            "Value": "3"
         },
         {
             "PowerHint": "PER_ADPF_SESSION_FIRST_FRAME",

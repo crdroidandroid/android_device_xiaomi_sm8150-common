@@ -316,6 +316,12 @@ vendor.power.pasr.enabled=false
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 
+# Power HAL: the 6.12 display driver has no idle_state node, so the
+# interaction boost fell back to 1400-5650 ms per touch. Bound it instead.
+vendor.powerhal.interaction.min=120
+vendor.powerhal.interaction.max=240
+vendor.powerhal.interaction.offset=0
+
 # Qualcomm System Daemon
 persist.vendor.qcomsysd.enabled=1
 
