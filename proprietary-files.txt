@@ -304,6 +304,15 @@ vendor/lib64/libllvm-glnext.so
 vendor/lib64/libllvm-qcom.so
 vendor/lib64/libllvm-qgl.so
 
+# Graphics (Adreno firmware) - MoZoiD 797 v11.2, goes with the A740 spoof in libgsl
+vendor/firmware/a740v3_sqe.fw
+vendor/firmware/a740v3_zap.b00
+vendor/firmware/a740v3_zap.b01
+vendor/firmware/a740v3_zap.b02
+vendor/firmware/a740v3_zap.elf
+vendor/firmware/a740v3_zap.mbn
+vendor/firmware/a740v3_zap.mdt
+
 # Graphics (Adreno) - qspmhal interface for libadreno_app_profiles - from Spacewar (Nothing Phone (1)) vendor
 vendor/lib/vendor.qti.qspmhal@1.0.so
 vendor/lib64/vendor.qti.qspmhal@1.0.so
