@@ -94,13 +94,6 @@ write /proc/sys/kernel/sched_group_upmigrate 100
 write /proc/sys/kernel/sched_group_downmigrate 10
 write /proc/sys/kernel/sched_walt_rotate_big_tasks 1
 
-# cpusets
-write /dev/cpuset/background/cpus 0-2
-write /dev/cpuset/system-background/cpus 0-3
-write /dev/cpuset/foreground/boost/cpus 4-7
-write /dev/cpuset/foreground/cpus 0-2,4-7
-write /dev/cpuset/top-app/cpus 0-7
-
 write /proc/sys/kernel/sched_boost 0
 
 # Don't run every RT task at the max frequency of its cluster. vendor_init
