@@ -1,0 +1,8 @@
+# These HALs look up their debug-logging props at startup. AOSP and the QCOM
+# policy only let them read the props on userdebug/eng builds
+# (userdebug_or_eng), so on a user build the lookup is denied by design and
+# the HAL keeps its default log level. Keep the denial, drop the audit noise.
+dontaudit rild vendor_pd_locater_dbg_prop:file r_file_perms;
+dontaudit vendor_hal_gnss_qti vendor_pd_locater_dbg_prop:file r_file_perms;
+dontaudit vendor_hal_capabilityconfigstore_qti_default vendor_cap_configstore_dbg_prop:file r_file_perms;
+dontaudit hal_wifi_default persist_vendor_debug_wifi_prop:file r_file_perms;
