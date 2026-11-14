@@ -1,3 +1,7 @@
 # Direct firmware loads (firmware_class.path)
 allow kernel firmware_file:dir search;
 allow kernel firmware_file:file r_file_perms;
+
+# kdevtmpfs populates the kernel's own devtmpfs, which Android never mounts
+# (init puts a tmpfs on /dev and ueventd creates the nodes).
+dontaudit kernel device:dir { write add_name remove_name };
