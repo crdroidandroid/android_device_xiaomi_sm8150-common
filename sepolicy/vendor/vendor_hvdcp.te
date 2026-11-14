@@ -7,3 +7,6 @@ allow vendor_hvdcp sysfs:file { read open getattr write };
 # hvdcp_opti logs its charger decisions to the kernel log; without this its
 # log lines are silently dropped (avc: denied { getattr write } kmsg_device)
 allow vendor_hvdcp kmsg_device:chr_file { getattr open write };
+
+# Reads the fuel gauge's device-tree compatible (bms/device/of_node) to tell FG gen4 from QG
+r_dir_file(vendor_hvdcp, vendor_sysfs_devicetree_soc)
