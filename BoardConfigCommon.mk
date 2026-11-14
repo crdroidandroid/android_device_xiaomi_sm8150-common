@@ -87,6 +87,9 @@ BOARD_KERNEL_CMDLINE := printk.devkmsg=on clk_ignore_unused pd_ignore_unused pan
 BOARD_KERNEL_CMDLINE += androidboot.fstab_suffix=qcom
 BOARD_KERNEL_CMDLINE += sysctl.kernel.firmware_config.force_sysfs_fallback=1 log_buf_len=4M firmware_class.path=/vendor/firmware_mnt/image
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
+# GICv3 pseudo-NMIs, so the hard lockup detector can take a backtrace of a CPU
+# that is stuck with interrupts masked, and the panic can stop it.
+BOARD_KERNEL_CMDLINE += irqchip.gicv3_pseudo_nmi=1 hardlockup_all_cpu_backtrace=1
 # Only the boot image keeps the factory EFS copies (fsg, fsc) read-only; the
 # live modemst1/2 are writable like stock. The recovery must be able to write every
 # partition, so it gets the plain cmdline. mkbootimg uses the last --cmdline.
