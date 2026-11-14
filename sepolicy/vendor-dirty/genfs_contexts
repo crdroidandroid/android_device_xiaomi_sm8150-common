@@ -1,0 +1,4 @@
+# The platform init.rc writes these, but only the *_ratio files have a label.
+# Added only when the ROM's sepolicy doesn't label them (see BoardConfigCommon.mk).
+genfscon proc /sys/vm/dirty_background_bytes u:object_r:proc_dirty:s0
+genfscon proc /sys/vm/dirty_bytes u:object_r:proc_dirty:s0

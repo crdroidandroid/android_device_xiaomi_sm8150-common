@@ -223,6 +223,12 @@ include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+# Label /proc/sys/vm/dirty_{background_,}bytes for init.rc, unless the ROM's
+# own sepolicy already does (Infinity X and RisingOS do, DerpFest doesn't): a
+# second genfscon for the same path stops the policy build.
+ifeq ($(shell grep -qs 'sys/vm/dirty_bytes' device/lineage/sepolicy/common/private/genfs_contexts && echo yes),)
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor-dirty
+endif
 BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
 
 # Soong
