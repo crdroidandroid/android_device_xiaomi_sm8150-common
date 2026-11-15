@@ -6,6 +6,9 @@
 #define LOG_TAG "android.hardware.health-service.qti"
 
 #include <android-base/logging.h>
+#include <android-base/file.h>
+#include <android-base/parseint.h>
+#include <android-base/strings.h>
 #include <chrono>
 #include <optional>
 #include <android/binder_interface_utils.h>
@@ -14,6 +17,9 @@
 #include <health/utils.h>
 #include <health-impl/ChargerUtils.h>
 #include <health-impl/Health.h>
+
+#include <dirent.h>
+#include <stdlib.h>
 
 #define ARRAY_SIZE(x)     (sizeof(x) / sizeof((x)[0]))
 
@@ -35,6 +41,21 @@ static const enum soc_id target_no_psy[] = {
 
 using aidl::android::hardware::health::HalHealthLoop;
 using aidl::android::hardware::health::Health;
+using aidl::android::hardware::health::HealthInfo;
+
+namespace {
+
+constexpr const char* kPowerSupplyPath = "/sys/class/power_supply";
+
+bool ReadPsyInt(const std::string& psy, const char* node, int* out) {
+    std::string buf;
+    if (!android::base::ReadFileToString(std::string(kPowerSupplyPath) + "/" + psy + "/" + node,
+                                         &buf))
+        return false;
+    return android::base::ParseInt(android::base::Trim(buf), out);
+}
+
+}  // namespace
 
 #if !CHARGER_FORCE_NO_UI
 using aidl::android::hardware::health::charger::ChargerCallback;
@@ -84,6 +105,55 @@ class RaphaelHealth : public Health {
         last_ = info;
         last_sent_ = now;
         Health::OnHealthInfoChanged(info);
+    }
+
+    /*
+     * raphael change, not in the qti main.cpp: system/core's BatteryMonitor
+     * fills maxChargingVoltage/Current from the battery's voltage_now and
+     * current_now whenever the battery has them, so the lockscreen showed the
+     * cell voltage (~4.4 V) and the battery current on a 9 V USB PD charger.
+     * Take the online charger's own VBUS and input current instead, the one
+     * with the highest power, and keep BatteryMonitor's values when no
+     * charger reports both.
+     */
+  protected:
+    void UpdateHealthInfo(HealthInfo* info) override {
+        std::unique_ptr<DIR, decltype(&closedir)> dir(opendir(kPowerSupplyPath), closedir);
+        if (!dir) return;
+
+        double best_power = 0;
+        int best_uv = 0, best_ua = 0;
+        while (struct dirent* entry = readdir(dir.get())) {
+            std::string name = entry->d_name;
+            if (name[0] == '.' || name == "battery" || name.starts_with("ucsi-")) continue;
+
+            std::string type;
+            if (!::android::base::ReadFileToString(
+                        std::string(kPowerSupplyPath) + "/" + name + "/type", &type))
+                continue;
+            type = ::android::base::Trim(type);
+            if (type == "Battery" || type == "BMS") continue;
+
+            int online = 0, uv = 0, ua = 0;
+            if (!ReadPsyInt(name, "online", &online) || online != 1) continue;
+            if (!ReadPsyInt(name, "voltage_now", &uv) || !ReadPsyInt(name, "current_now", &ua))
+                continue;
+            uv = abs(uv);
+            ua = abs(ua);
+            if (uv <= 0 || ua <= 0) continue;
+
+            double power = (uv / 1e6) * (ua / 1e6);
+            if (power > best_power) {
+                best_power = power;
+                best_uv = uv;
+                best_ua = ua;
+            }
+        }
+
+        if (best_power > 0) {
+            info->maxChargingVoltageMicrovolts = best_uv;
+            info->maxChargingCurrentMicroamps = best_ua;
+        }
     }
 
   private:
