@@ -174,6 +174,21 @@ BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := $(ALL_PARTITIONS)
 # GApps can be flashed later. LineageOS-based ROMs keep the sizes in
 # vendor/lineage (keyed on WITH_GMS), Infinity-X in vendor/infinity (keyed
 # on WITH_GAPPS).
+# Sizes measured for Android 17: MindTheGapps 1.06 GB and NikGapps core/basic
+# 0.3/0.6 GB install to product, BiTGApps to system. Split the room so both
+# fit; the total is what the ROM defaults reserve (only product), so super
+# still has room. Set first: the ROM files only use ?=.
+ifneq ($(wildcard vendor/infinity/config/BoardConfigReservedSize.mk),)
+RAPHAEL_BUILDS_GAPPS := $(WITH_GAPPS)
+else
+RAPHAEL_BUILDS_GAPPS := $(WITH_GMS)
+endif
+ifeq (,$(filter true,$(RAPHAEL_BUILDS_GAPPS) $(WITHOUT_RESERVED_SIZE)))
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE ?= 1258291200
+BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT ?= -1
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE ?= 629145600
+BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT ?= -1
+endif
 -include vendor/lineage/config/BoardConfigReservedSize.mk
 -include vendor/infinity/config/BoardConfigReservedSize.mk
 
