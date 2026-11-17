@@ -170,7 +170,12 @@ BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
 BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := $(ALL_PARTITIONS)
 
 # Partitions - reserved size
+# Builds without GApps keep free space in product/system/system_ext so
+# GApps can be flashed later. LineageOS-based ROMs keep the sizes in
+# vendor/lineage (keyed on WITH_GMS), Infinity-X in vendor/infinity (keyed
+# on WITH_GAPPS).
 -include vendor/lineage/config/BoardConfigReservedSize.mk
+-include vendor/infinity/config/BoardConfigReservedSize.mk
 
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
