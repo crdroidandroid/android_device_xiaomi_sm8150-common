@@ -52,7 +52,6 @@ configure_zram() {
     # lz4 costs noticeably less CPU per page than lzo-rle to compress and
     # decompress, for a slightly lower ratio.
     write /sys/block/zram0/comp_algorithm lz4
-    write /sys/block/zram0/use_dedup 1
     echo ${zRamSizeMB}M > /sys/block/zram0/disksize
     # zsmalloc debug tracking costs memory when SLAB_STORE_USER is on.
     write /sys/kernel/slab/zs_handle/store_user 0
