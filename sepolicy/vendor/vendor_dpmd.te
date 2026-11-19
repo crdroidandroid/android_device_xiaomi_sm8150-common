@@ -1,0 +1,2 @@
+# dpmd looks up the QTI diag HAL, which user builds do not register.
+dontaudit vendor_dpmd default_android_hwservice:hwservice_manager find;
