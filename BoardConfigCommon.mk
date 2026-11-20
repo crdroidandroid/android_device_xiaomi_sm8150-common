@@ -183,6 +183,18 @@ RAPHAEL_BUILDS_GAPPS := $(WITH_GAPPS)
 else
 RAPHAEL_BUILDS_GAPPS := $(WITH_GMS)
 endif
+# RAPHAEL_SSI_EROFS := true builds system, system_ext and product as erofs
+# (lz4hc, read-only, smaller), as on PenguinOS; vendor and odm already are.
+# Only for builds that ship GApps: nothing is flashed into them later and
+# they need no ext4 headroom. Off by default until flash-tested on each ROM.
+ifeq ($(RAPHAEL_SSI_EROFS),true)
+ifeq ($(RAPHAEL_BUILDS_GAPPS),true)
+$(foreach p, $(call to-upper, $(SSI_PARTITIONS)), \
+    $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := erofs))
+else
+$(warning RAPHAEL_SSI_EROFS is only for builds with GApps; keeping ext4)
+endif
+endif
 ifeq (,$(filter true,$(RAPHAEL_BUILDS_GAPPS) $(WITHOUT_RESERVED_SIZE)))
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE ?= 1258291200
 BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT ?= -1
