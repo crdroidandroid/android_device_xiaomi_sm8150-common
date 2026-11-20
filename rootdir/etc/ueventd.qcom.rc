@@ -30,6 +30,16 @@
 # be added to search path for firmware loading
 firmware_directories /vendor/firmware_mnt/image/
 
+# Coldboot: restorecon /sys on the uevent worker threads instead of only the
+# main thread. Most of sysfs (about 22k of 106k nodes) is under
+# /sys/devices/platform/soc, so slice down to there. init waits for this
+# (ro.cold_boot_done) before the rest of early boot.
+parallel_restorecon enabled
+parallel_restorecon_dir /sys
+parallel_restorecon_dir /sys/devices
+parallel_restorecon_dir /sys/devices/platform
+parallel_restorecon_dir /sys/devices/platform/soc
+
 # the DIAG device node is not world writable/readable.
 /dev/diag                 0660   system     oem_2901
 /dev/mhi_*_pipe_4         0660   system     system
