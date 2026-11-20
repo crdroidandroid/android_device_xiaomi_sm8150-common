@@ -187,6 +187,9 @@ endif
 # (lz4hc, read-only, smaller), as on PenguinOS; vendor and odm already are.
 # Only for builds that ship GApps: nothing is flashed into them later and
 # they need no ext4 headroom. Off by default until flash-tested on each ROM.
+# DerpFest ships GApps and was flash-tested with erofs (build 53, incl. a
+# dirty update from an ext4 build), so it is on by default here.
+RAPHAEL_SSI_EROFS ?= true
 ifeq ($(RAPHAEL_SSI_EROFS),true)
 ifeq ($(RAPHAEL_BUILDS_GAPPS),true)
 $(foreach p, $(call to-upper, $(SSI_PARTITIONS)), \
