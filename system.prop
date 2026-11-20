@@ -31,6 +31,10 @@ ro.egl.blobcache.multifile_limit=33554432
 
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true
+# Background dexopt (idle maintenance, post-OTA) on the four Cortex-A55
+# cores. Installs and first-boot dexopt keep using every core.
+dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
+dalvik.vm.background-dex2oat-threads=4
 
 # Display
 debug.gralloc.gfx_ubwc_disable=0
