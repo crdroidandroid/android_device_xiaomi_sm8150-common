@@ -1,1 +1,5 @@
 allow vendor_ssgtzd vendor_data_file:dir { setattr };
+
+# The ssgtzd blob opens /dev/ion (ion_device from LineageOS's libion policy)
+# for its TZ shared buffers (denied on DerpFest 10-30 and 11-01).
+allow vendor_ssgtzd ion_device:chr_file r_file_perms;
