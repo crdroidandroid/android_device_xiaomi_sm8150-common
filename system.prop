@@ -21,6 +21,14 @@ ro.charger.disable_init_blank=true
 # CNE
 persist.vendor.cne.feature=1
 
+# EGL: multifile blob cache. libEGL keeps each app's driver shader/program
+# binaries as separate files (default limit 32 MiB per app) instead of one
+# 2 MiB file that rejects entries over 64 KiB. Only apps that render with GL
+# (games, GL views) use it; HWUI is Vulkan here and SurfaceFlinger sets no
+# EGL cache file.
+ro.egl.blobcache.multifile=true
+ro.egl.blobcache.multifile_limit=33554432
+
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true
 
