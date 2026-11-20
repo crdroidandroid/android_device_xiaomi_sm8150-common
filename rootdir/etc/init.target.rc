@@ -119,6 +119,15 @@ on property:ro.boot.dp=0x0
 
 on early-boot
     start vendor.sensors
+    # USB controller configuration. Set before init.rc's "on boot" runs
+    # class_start hal: the USB gadget HAL exits when vendor.usb.controller
+    # is unset.
+    setprop vendor.usb.rndis.func.name "rndis"
+    setprop vendor.usb.rmnet.func.name "gsi"
+    setprop vendor.usb.rmnet.inst.name "rmnet"
+    setprop vendor.usb.dpl.inst.name "dpl"
+    setprop vendor.usb.qdss.inst.name "qdss"
+    setprop vendor.usb.controller a600000.dwc3
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
@@ -155,13 +164,6 @@ on boot
     chown system system /sys/class/backlight/panel0-backlight/brightness_clone
     chown system system /dev/lirc0
     chmod 0660 /dev/lirc0
-#USB controller configuration
-    setprop vendor.usb.rndis.func.name "rndis"
-    setprop vendor.usb.rmnet.func.name "gsi"
-    setprop vendor.usb.rmnet.inst.name "rmnet"
-    setprop vendor.usb.dpl.inst.name "dpl"
-    setprop vendor.usb.qdss.inst.name "qdss"
-    setprop vendor.usb.controller a600000.dwc3
 
     write /sys/block/sda/queue/wbt_lat_usec 75000
 
