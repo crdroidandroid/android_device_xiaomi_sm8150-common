@@ -1,2 +1,9 @@
 # XiaomiParts
 user=system seinfo=platform name=org.lineageos.settings domain=devicesettings_app type=system_app_data_file
+
+# MIUI Camera (device/xiaomi/miuicamera) targets SDK 36, so by default it
+# runs as platform_app_36 and misses the miuicamera policy, which is written
+# for platform_app (DSP, camera data, camera HAL callbacks). Run the app and
+# its push service as platform_app.
+user=_app seinfo=platform name=com.android.camera domain=platform_app type=app_data_file levelFrom=user
+user=_app seinfo=platform name=com.android.camera:pushservice domain=platform_app type=app_data_file levelFrom=user

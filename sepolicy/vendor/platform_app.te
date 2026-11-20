@@ -1,0 +1,3 @@
+# MIUI Camera's push service (TcmReceiver) tries the QTI data module's TCM
+# socket; the camera works without it.
+dontaudit platform_app vendor_dpmtcm_socket:sock_file write;
