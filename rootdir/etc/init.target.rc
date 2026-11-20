@@ -215,7 +215,6 @@ on charger
     mkdir /mnt/vendor/persist/subsys 0770 root system
     start vendor.power_off_alarm
     setprop sys.usb.controller a600000.dwc3
-    start leds-sh
 
 service vendor.thermal-engine /vendor/bin/thermal-engine
    class main
@@ -231,42 +230,11 @@ service vendor.mdm_helper /vendor/bin/mdm_helper
     group system wakelock
     disabled
 
-service vendor.mdm_launcher /vendor/bin/sh /vendor/bin/init.mdm.sh
-    class main
-    oneshot
-
-
-on property:vold.decrypt=trigger_restart_framework
-    start cnss_diag
-
-service cnss_diag /system/vendor/bin/cnss_diag -q -f -t HELIUM
-    class main
-    user system
-    group system wifi inet sdcard_rw media_rw diag
-    oneshot
-
-service vendor.energy-awareness /vendor/bin/energy-awareness
-    class main
-    user system
-    group system
-    oneshot
-
-service panel-info-sh /system/vendor/bin/sh /vendor/etc/init.panel_info.sh
-    class core
-    user root
-    oneshot
-
-service leds-sh /system/vendor/bin/sh /vendor/etc/init.leds.sh
-    class core
-    user root
-    oneshot
-
 service nv_mac /vendor/bin/nv_mac
     class late_start
     user system
     group system inet net_admin wifi net_raw
     oneshot
-
 
 # NVMAC
 on property:init.svc.vendor.nv_mac=stopped
@@ -345,7 +313,6 @@ service remosaic_daemon /system/vendor/bin/remosaic_daemon
    class late_start
    user camera
    group camera
-
 
 on post-fs-data
     chmod 0666 /dev/migt
