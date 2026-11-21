@@ -499,16 +499,18 @@ $(call inherit-product, vendor/xiaomi/sm8150-common/sm8150-common-vendor.mk)
 # SELinux Treble labeling: known violations tracked, see sepolicy/tracking_list.yaml
 PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := $(LOCAL_PATH)/sepolicy/tracking_list.yaml
 
-# Vulkan: Mesa Turnip (turnip/, hw/vulkan.turnip.so) reports Vulkan 1.3.
-# RAPHAEL_TURNIP := false goes back to Qualcomm's vulkan.adreno (1.1). Both
-# drivers are installed; ro.hardware.vulkan selects one.
-RAPHAEL_TURNIP ?= true
+# Vulkan: Mesa Turnip (hw/vulkan.freedreno.so, built from external/mesa,
+# see BoardConfigCommon.mk) reports Vulkan 1.3. RAPHAEL_TURNIP := false goes
+# back to Qualcomm's vulkan.adreno (1.1). ro.hardware.vulkan selects the driver.
+# Trees without raphael-6-12/android_external_mesa in their manifest keep
+# vulkan.adreno.
+RAPHAEL_TURNIP ?= $(if $(wildcard external/mesa/android/Android.mk),true,false)
 ifeq ($(RAPHAEL_TURNIP),true)
 PRODUCT_PACKAGES += \
-    vulkan.turnip
+    vulkan.freedreno
 
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.hardware.vulkan=turnip
+    ro.hardware.vulkan=freedreno
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.xml
