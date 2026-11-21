@@ -56,6 +56,12 @@ persist.dbg.wfc_avail_ovr=1
 vendor.iop.enable_prefetch_ofr=1
 vendor.iop.enable_uxe=0
 
+# Media
+# Generate gallery/file-manager thumbnails with the hardware decoders.
+media.stagefright.thumbnail.prefer_hw_codecs=true
+# High frame rate MediaRecorder sessions keep a 60 fps base layer.
+ro.media.recorder-max-base-layer-fps=60
+
 # Netflix
 ro.netflix.bsp_rev=Q855-16947-1
 
