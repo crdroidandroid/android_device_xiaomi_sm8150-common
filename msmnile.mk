@@ -39,7 +39,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute-0.xml \
     frameworks/native/data/etc/android.hardware.vulkan.level-1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level-1.xml \
-    frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_1.xml \
     frameworks/native/data/etc/android.hardware.wifi.aware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.aware.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
@@ -499,3 +498,24 @@ $(call inherit-product, vendor/xiaomi/sm8150-common/sm8150-common-vendor.mk)
 
 # SELinux Treble labeling: known violations tracked, see sepolicy/tracking_list.yaml
 PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := $(LOCAL_PATH)/sepolicy/tracking_list.yaml
+
+# Vulkan: Mesa Turnip (turnip/, hw/vulkan.turnip.so) reports Vulkan 1.3.
+# RAPHAEL_TURNIP := false goes back to Qualcomm's vulkan.adreno (1.1). Both
+# drivers are installed; ro.hardware.vulkan selects one.
+RAPHAEL_TURNIP ?= true
+ifeq ($(RAPHAEL_TURNIP),true)
+PRODUCT_PACKAGES += \
+    vulkan.turnip
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.vulkan=turnip
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.xml
+else
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.vulkan=adreno
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_1.xml
+endif
