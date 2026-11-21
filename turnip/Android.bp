@@ -2,7 +2,7 @@
 // Mesa Turnip (freedreno Vulkan) for the Adreno 640. Installed as
 // hw/vulkan.turnip.so next to Qualcomm's vulkan.adreno.so; ro.hardware.vulkan
 // picks which one the loader uses. Built from kondors1995/mesa adreno5xx-6xx/mesa-26.3.1_renderfix
-// 4104c7fd731 with the fork's compile.sh options (release, android-stub,
+// 4104c7fd731 + a89fe22a047 (debug log only via TU_LOG) with the fork's compile.sh options (release, android-stub,
 // KGSL), NDK r27c, API 34, stripped. The driver reports Vulkan 1.3.
 //
 
