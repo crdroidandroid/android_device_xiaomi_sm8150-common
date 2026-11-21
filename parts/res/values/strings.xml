@@ -45,4 +45,9 @@
 
     <!-- High brightness mode tile -->
     <string name="hbm_tile_title">High brightness</string>
+
+    <!-- HDR brightness boost -->
+    <string name="hdr_boost_title">HDR brightness boost</string>
+    <string name="hdr_boost_summary">Raise screen brightness while HDR video is playing</string>
+    <string name="hdr_boost_info">Off by default. This screen can\'t dim the rest of the interface while HDR video plays, so the boost makes the whole screen brighter, which makes HDR clips in apps such as Instagram look overexposed. Turn it on if you prefer a brighter picture for full-screen HDR video.</string>
 </resources>
