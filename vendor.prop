@@ -248,6 +248,9 @@ vendor.display.comp_mask=0
 vendor.display.dataspace_saturation_matrix=1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0
 vendor.display.disable_decimation=1
 vendor.display.disable_excl_rect=0
+# HDR layers are composed on the GPU and tonemapped by SurfaceFlinger. The
+# panel's HDR colour mode washes out the whole screen while one plays.
+vendor.display.hwc_disable_hdr=1
 vendor.display.disable_hw_recovery_dump=1
 vendor.display.disable_inline_rotator=1
 # Rotated layers (camera preview, portrait video) go through the SDE offline
