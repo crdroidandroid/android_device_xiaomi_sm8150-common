@@ -46,6 +46,7 @@
 /vendor/lib(64)?/libc2d30_bltlib\.so                                                                u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libkcl\.so                                                                         u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/hw/vulkan\.freedreno\.so                                                            u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libui\.so                                                                           u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libkernelmanager\.so                                                               u:object_r:same_process_hal_file:s0
 
 # Hexagon DSP-side executable needed for Halide operation
