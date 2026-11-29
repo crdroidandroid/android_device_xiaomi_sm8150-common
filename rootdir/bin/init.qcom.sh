@@ -452,7 +452,8 @@ case "$buildvariant" in
         echo "6 6 1 7" > /proc/sys/kernel/printk
         ;;
     *)
-        #set default loglevel to KERN_WARNING
-        echo "4 4 1 4" > /proc/sys/kernel/printk
+        #set default loglevel to KERN_WARNING, and let warnings reach the
+        #console (pstore console-ramoops) so lockup/NMI backtraces survive
+        echo "5 4 1 5" > /proc/sys/kernel/printk
         ;;
 esac
