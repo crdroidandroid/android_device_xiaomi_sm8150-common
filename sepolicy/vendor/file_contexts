@@ -47,6 +47,8 @@
 /vendor/lib(64)?/libkcl\.so                                                                         u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/hw/vulkan\.freedreno\.so                                                            u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libui\.so                                                                           u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/android\.hardware\.graphics\.allocator@[234]\.0\.so                                 u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libaconfig_storage_read_api_cc\.so                                                  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libkernelmanager\.so                                                               u:object_r:same_process_hal_file:s0
 
 # Hexagon DSP-side executable needed for Halide operation

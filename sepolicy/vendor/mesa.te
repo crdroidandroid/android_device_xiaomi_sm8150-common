@@ -1,0 +1,4 @@
+# Turnip (in-tree Mesa) loads into every Vulkan process and reads its
+# optional vendor.mesa.* debug properties there; without this each read
+# logs "Access denied finding property" in the app.
+get_prop(domain, vendor_mesa_prop)
