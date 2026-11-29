@@ -119,7 +119,7 @@ TARGET_KERNEL_DTB := qcom/sm8150-xiaomi-raphael.dtb qcom/sm8150-xiaomi-raphael-o
 # Build the kernel with the same clang as the standalone AnyKernel3
 # releases instead of whatever get_clang_version.py picks, so a prebuilts
 # bump can't silently change the kernel toolchain.
-TARGET_KERNEL_CLANG_VERSION := r547379
+TARGET_KERNEL_CLANG_VERSION := r596125
 
 # The "Linux version" banner (/proc/version) embeds the build machine's
 # user@host unless told otherwise. Use the project name instead.
