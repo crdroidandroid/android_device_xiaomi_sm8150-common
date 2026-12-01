@@ -88,3 +88,7 @@ log.tag.TelephonyConfigUpdateInstallReceiver=I
 log.tag.cnss-daemon=W
 # imsdatadaemon retries the diag driver, which this kernel doesn't build.
 log.tag.Diag_Lib=F
+# The ACDB blob (libaudcal) logs at D with no tag (so the tag is the process
+# name) for every calibration property lookup: ~4k lines per call start,
+# which evicts the whole main log buffer.
+log.tag.android.hardware.audio.service=I
