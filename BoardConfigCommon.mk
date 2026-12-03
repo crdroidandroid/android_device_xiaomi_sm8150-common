@@ -65,10 +65,12 @@ TARGET_NO_BOOTLOADER := true
 TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE := true
 TARGET_USES_VULKAN := true
 
-# Mesa Turnip (external/mesa): Vulkan only, KGSL kernel interface.
-# Only built when vulkan.freedreno is in PRODUCT_PACKAGES (msmnile.mk).
+# Mesa (external/mesa = raphael-6-12/android_external_mesa) on the KGSL kernel
+# interface: freedreno OpenGL ES (libEGL_mesa, libGLESv*_mesa, libgallium_dri)
+# and Turnip Vulkan (vulkan.freedreno), both ABIs. Replaces the Adreno GL and
+# Vulkan blobs; see msmnile.mk.
 BOARD_MESA3D_USES_MESON_BUILD := true
-BOARD_MESA3D_GALLIUM_DRIVERS :=
+BOARD_MESA3D_GALLIUM_DRIVERS := freedreno
 BOARD_MESA3D_VULKAN_DRIVERS := freedreno
 BOARD_MESA3D_MESON_ARGS := -Dfreedreno-kmds=kgsl -Dandroid-strict=false --wrap-mode=nodownload
 

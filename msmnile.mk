@@ -499,25 +499,38 @@ $(call inherit-product, vendor/xiaomi/sm8150-common/sm8150-common-vendor.mk)
 # SELinux Treble labeling: known violations tracked, see sepolicy/tracking_list.yaml
 PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := $(LOCAL_PATH)/sepolicy/tracking_list.yaml
 
-# Vulkan: Mesa Turnip (hw/vulkan.freedreno.so, built from external/mesa,
-# see BoardConfigCommon.mk) reports Vulkan 1.3. RAPHAEL_TURNIP := false goes
-# back to Qualcomm's vulkan.adreno (1.1). ro.hardware.vulkan selects the driver.
-# Trees without raphael-6-12/android_external_mesa in their manifest keep
-# vulkan.adreno.
-RAPHAEL_TURNIP ?= $(if $(wildcard external/mesa/android/Android.mk),true,false)
-ifeq ($(RAPHAEL_TURNIP),true)
+# Graphics: Mesa instead of the Adreno blobs, built from external/mesa (see
+# BoardConfigCommon.mk): freedreno OpenGL ES 3.2 (ro.hardware.egl=mesa) and
+# Turnip Vulkan 1.3 (ro.hardware.vulkan=freedreno). The Adreno GL/Vulkan blobs
+# are gone from proprietary-files.txt; libgsl/libadreno_utils/libq3dtools stay
+# for the OpenCL stack.
+ifeq ($(wildcard external/mesa/android/Android.mk),)
+$(error sm8150-common: OpenGL ES and Vulkan come from Mesa; add raphael-6-12/android_external_mesa as external/mesa)
+endif
 PRODUCT_PACKAGES += \
+    libEGL_mesa \
+    libGLESv1_CM_mesa \
+    libGLESv2_mesa \
+    libgallium_dri \
     vulkan.freedreno
 
 PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.egl=mesa \
     ro.hardware.vulkan=freedreno
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.xml
-else
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.hardware.vulkan=adreno
+
+# C2D: the open-source libC2D2 (hardware/qcom-caf/sm8150/media/libc2d2, Vulkan
+# compute on Turnip, both ABIs) instead of the Adreno C2D blobs. The QTI Codec2
+# service uses it to convert decoder output for ByteBuffer clients; its 32-bit
+# seccomp policy must allow the scheduler calls Turnip makes, so the media
+# repo's codec2.vendor.ext-arm.policy replaces the prebuilt one.
+ifeq ($(wildcard hardware/qcom-caf/sm8150/media/libc2d2/Android.bp),)
+$(error sm8150-common: C2D comes from raphael-6-12/android_hardware_qcom_media_sm8150 (libc2d2); update hardware/qcom-caf/sm8150/media)
+endif
+PRODUCT_PACKAGES += \
+    libC2D2
 
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_1.xml
-endif
+    hardware/qcom-caf/sm8150/media/conf_files/msmnile/codec2.vendor.ext-arm.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext-arm.policy
