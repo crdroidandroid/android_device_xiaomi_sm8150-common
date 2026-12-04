@@ -260,39 +260,25 @@ vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
-# Graphics (Adreno) - MoZoiD 797 v11.2 (test). OpenGL ES, Vulkan and C2D come from Mesa and
-# hardware/qcom-caf/sm8150/media/libc2d2; what is left serves the OpenCL stack.
+# Graphics (Adreno) - stock A640 OpenCL stack from MIUI V12.5.2.0.RFKMIXM (compiler E031.37.12.01).
+# OpenGL ES, Vulkan and C2D come from Mesa and hardware/qcom-caf/sm8150/media/libc2d2; what is left
+# serves the OpenCL stack. libgsl uses ION (/dev/ion from the 6.12 ion-compat driver).
 vendor/lib/egl/libq3dtools_adreno.so
 vendor/lib/egl/libq3dtools_esx.so
 vendor/lib/libCB.so
 vendor/lib/libOpenCL.so
-vendor/lib/libOpenCL_adreno.so
 vendor/lib/libadreno_utils.so
 vendor/lib/libgpudataproducer.so
 vendor/lib/libgsl.so
-vendor/lib/libkcl.so
-vendor/lib/libkernelmanager.so
 vendor/lib/libllvm-qcom.so
 vendor/lib64/egl/libq3dtools_adreno.so
 vendor/lib64/egl/libq3dtools_esx.so
 vendor/lib64/libCB.so
 vendor/lib64/libOpenCL.so
-vendor/lib64/libOpenCL_adreno.so
 vendor/lib64/libadreno_utils.so
 vendor/lib64/libgpudataproducer.so
 vendor/lib64/libgsl.so
-vendor/lib64/libkcl.so
-vendor/lib64/libkernelmanager.so
 vendor/lib64/libllvm-qcom.so
-
-# Graphics (Adreno firmware) - MoZoiD 797 v11.2, goes with the A740 spoof in libgsl
-vendor/firmware/a740v3_sqe.fw
-vendor/firmware/a740v3_zap.b00
-vendor/firmware/a740v3_zap.b01
-vendor/firmware/a740v3_zap.b02
-vendor/firmware/a740v3_zap.elf
-vendor/firmware/a740v3_zap.mbn
-vendor/firmware/a740v3_zap.mdt
 
 # GNSS
 vendor/app/CACertService/CACertService.apk
