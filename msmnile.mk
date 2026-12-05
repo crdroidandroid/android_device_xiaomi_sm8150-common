@@ -502,8 +502,7 @@ PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := $(LOCAL_PATH)/sepolicy/tra
 # Graphics: Mesa instead of the Adreno blobs, built from external/mesa (see
 # BoardConfigCommon.mk): freedreno OpenGL ES 3.2 (ro.hardware.egl=mesa) and
 # Turnip Vulkan 1.3 (ro.hardware.vulkan=freedreno). The Adreno GL/Vulkan blobs
-# are gone from proprietary-files.txt; libgsl/libadreno_utils/libq3dtools stay
-# for the OpenCL stack.
+# are gone from proprietary-files.txt; libgsl/libadreno_utils stay for gralloc.
 ifeq ($(wildcard external/mesa/android/Android.mk),)
 $(error sm8150-common: OpenGL ES and Vulkan come from Mesa; add raphael-6-12/android_external_mesa as external/mesa)
 endif
@@ -531,6 +530,13 @@ $(error sm8150-common: C2D comes from raphael-6-12/android_hardware_qcom_media_s
 endif
 PRODUCT_PACKAGES += \
     libC2D2
+
+# OpenCL: Mesa rusticl on freedreno/KGSL (64-bit only) behind the Khronos ICD loader
+# (both ABIs; the 32-bit one, needed by 32-bit libfastcvopt, finds no platform).
+# Prebuilt in vendor/xiaomi/sm8150-common/rusticl.
+PRODUCT_PACKAGES += \
+    libOpenCL \
+    libRusticlOpenCL
 
 PRODUCT_COPY_FILES += \
     hardware/qcom-caf/sm8150/media/conf_files/msmnile/codec2.vendor.ext-arm.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext-arm.policy

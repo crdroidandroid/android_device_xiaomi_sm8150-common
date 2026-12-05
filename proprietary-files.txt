@@ -260,25 +260,15 @@ vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
-# Graphics (Adreno) - stock A640 OpenCL stack from MIUI V12.5.2.0.RFKMIXM (compiler E031.37.12.01).
-# OpenGL ES, Vulkan and C2D come from Mesa and hardware/qcom-caf/sm8150/media/libc2d2; what is left
-# serves the OpenCL stack. libgsl uses ION (/dev/ion from the 6.12 ion-compat driver).
-vendor/lib/egl/libq3dtools_adreno.so
-vendor/lib/egl/libq3dtools_esx.so
-vendor/lib/libCB.so
-vendor/lib/libOpenCL.so
+# Graphics (Adreno) - stock A640 blobs from MIUI V12.5.2.0.RFKMIXM. OpenGL ES, Vulkan and C2D come
+# from Mesa and hardware/qcom-caf/sm8150/media/libc2d2, OpenCL from Mesa rusticl (vendor repo rusticl/).
+# libadreno_utils is for gralloc and links libgsl; libgsl uses ION (/dev/ion from the 6.12 ion-compat driver).
 vendor/lib/libadreno_utils.so
 vendor/lib/libgpudataproducer.so
 vendor/lib/libgsl.so
-vendor/lib/libllvm-qcom.so
-vendor/lib64/egl/libq3dtools_adreno.so
-vendor/lib64/egl/libq3dtools_esx.so
-vendor/lib64/libCB.so
-vendor/lib64/libOpenCL.so
 vendor/lib64/libadreno_utils.so
 vendor/lib64/libgpudataproducer.so
 vendor/lib64/libgsl.so
-vendor/lib64/libllvm-qcom.so
 
 # GNSS
 vendor/app/CACertService/CACertService.apk
