@@ -29,6 +29,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.RemoteException;
+import android.os.SystemClock;
 import android.util.Log;
 
 import org.lineageos.settings.utils.FileUtils;
@@ -46,13 +47,21 @@ public class ThermalService extends Service {
     // mi_thermald only watches a skin sensor, so the CPU/GPU tsens can pass 85 C
     // long before those profiles throttle. Above GUARD_HOT the guard drops to the
     // extreme profile until the hottest zone is back at GUARD_COOL.
+    // The prime core's sensor swings by 25 C between two polls under bursty
+    // load, so a throttle lasts at least GUARD_HOLD_MS and is lifted only once
+    // the zones have stayed at or below GUARD_COOL for GUARD_COOL_MS; without
+    // that the guard flipped profiles every half second and never took hold.
     private static final int GUARD_HOT = 80000;
     private static final int GUARD_COOL = 70000;
     private static final long GUARD_POLL_MS = 500;
+    private static final long GUARD_HOLD_MS = 10000;
+    private static final long GUARD_COOL_MS = 5000;
 
     private String mPreviousApp;
     private int mState = ThermalUtils.STATE_DEFAULT;
     private boolean mThrottled;
+    private long mThrottledAt;
+    private long mCoolSince;
     private ThermalUtils mThermalUtils;
     private final List<String> mZones = new ArrayList<>();
 
@@ -80,12 +89,20 @@ public class ThermalService extends Service {
                 return;
             }
             final int max = readMaxZoneTemp();
+            final long now = SystemClock.uptimeMillis();
+            if (max > GUARD_COOL) {
+                mCoolSince = 0;
+            } else if (mCoolSince == 0) {
+                mCoolSince = now;
+            }
             if (!mThrottled && max >= GUARD_HOT) {
                 mThrottled = true;
+                mThrottledAt = now;
                 ThermalUtils.writeSconfig(ThermalUtils.THERMAL_STATE_EXTREME);
                 Log.i(TAG, "guard: " + max + " mC, throttling to sconfig "
                         + ThermalUtils.THERMAL_STATE_EXTREME);
-            } else if (mThrottled && max <= GUARD_COOL) {
+            } else if (mThrottled && now - mThrottledAt >= GUARD_HOLD_MS
+                    && mCoolSince != 0 && now - mCoolSince >= GUARD_COOL_MS) {
                 mThrottled = false;
                 final String sconfig = ThermalUtils.sconfigForState(mState);
                 ThermalUtils.writeSconfig(sconfig);
@@ -181,6 +198,7 @@ public class ThermalService extends Service {
         mGuardHandler.removeCallbacks(mGuard);
         mState = state;
         mThrottled = false;
+        mCoolSince = 0;
         ThermalUtils.writeSconfig(ThermalUtils.sconfigForState(state));
         if (ThermalUtils.isBoosted(state)) {
             mGuardHandler.post(mGuard);
