@@ -263,9 +263,11 @@ vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 # Graphics (Adreno) - no Qualcomm blobs left: OpenGL ES, Vulkan and C2D come from Mesa and
 # hardware/qcom-caf/sm8150/media/libc2d2, OpenCL from Mesa rusticl (see OpenCL below). libadreno_utils (gralloc,
 # libc2dcolorconvert) is the open-source drop-in, built from source (notes tools/adreno-utils-oss); it does not
-# link libgsl, so libgsl and libgpudataproducer are not shipped.
+# link libgsl, so libgsl is not shipped. libgpudataproducer (Perfetto gpu.counters for gpu_counter_producer/AGI)
+# is Mesa's pps producer reading the counters through KGSL (android_external_mesa opencl 165952523bb, 64-bit).
 vendor/lib/libadreno_utils.so
 vendor/lib64/libadreno_utils.so
+vendor/lib64/libgpudataproducer.so
 
 # GNSS
 vendor/app/CACertService/CACertService.apk
