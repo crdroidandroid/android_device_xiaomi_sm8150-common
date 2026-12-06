@@ -85,11 +85,8 @@ case "$baseband" in
     fi
 
     if [ "$qcrild_status" = "true" ]; then
-        # Make sure both rild, qcrild are not running at same time.
-        # This is possible with vanilla aosp system image.
-        stop ril-daemon
-        stop vendor.ril-daemon
-
+        # No ril-daemon / vendor.ril-daemon service exists on this build, so
+        # there is no rild to stop before starting qcrild.
         start vendor.qcrild
     else
         start ril-daemon
