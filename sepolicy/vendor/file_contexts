@@ -62,6 +62,9 @@
 /dev/ir_spi                                                                                         u:object_r:lirc_device:s0
 /dev/spidev[0-9]+\.1                                                                                u:object_r:lirc_device:s0
 
+# Neural networks (open-source NNAPI service)
+/vendor/bin/hw/android\.hardware\.neuralnetworks-service\.oss                                       u:object_r:vendor_hal_neuralnetworks_default_exec:s0
+
 # Panel Info
 /sys/devices/platform/soc/[a-z0-9]+.qcom,mdss_mdp/drm/card([0-3])+/card([0-3])+-DSI-1/panel_info        u:object_r:sysfs_graphics:s0
 
