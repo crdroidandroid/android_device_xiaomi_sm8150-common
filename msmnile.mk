@@ -502,7 +502,7 @@ PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := $(LOCAL_PATH)/sepolicy/tra
 # Graphics: Mesa instead of the Adreno blobs, built from external/mesa (see
 # BoardConfigCommon.mk): freedreno OpenGL ES 3.2 (ro.hardware.egl=mesa) and
 # Turnip Vulkan 1.3 (ro.hardware.vulkan=freedreno). The Adreno GL/Vulkan blobs
-# are gone from proprietary-files.txt; libgsl/libadreno_utils stay for gralloc.
+# are gone from proprietary-files.txt (libadreno_utils there is the open-source one).
 ifeq ($(wildcard external/mesa/android/Android.mk),)
 $(error sm8150-common: OpenGL ES and Vulkan come from Mesa; add raphael-6-12/android_external_mesa as external/mesa)
 endif

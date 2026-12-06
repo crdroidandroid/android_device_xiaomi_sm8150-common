@@ -260,15 +260,12 @@ vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
-# Graphics (Adreno) - stock A640 blobs from MIUI V12.5.2.0.RFKMIXM. OpenGL ES, Vulkan and C2D come
-# from Mesa and hardware/qcom-caf/sm8150/media/libc2d2, OpenCL from Mesa rusticl (see OpenCL below).
-# libadreno_utils is for gralloc and links libgsl; libgsl uses ION (/dev/ion from the 6.12 ion-compat driver).
+# Graphics (Adreno) - no Qualcomm blobs left: OpenGL ES, Vulkan and C2D come from Mesa and
+# hardware/qcom-caf/sm8150/media/libc2d2, OpenCL from Mesa rusticl (see OpenCL below). libadreno_utils (gralloc,
+# libc2dcolorconvert) is the open-source drop-in, built from source (notes tools/adreno-utils-oss); it does not
+# link libgsl, so libgsl and libgpudataproducer are not shipped.
 vendor/lib/libadreno_utils.so
-vendor/lib/libgpudataproducer.so
-vendor/lib/libgsl.so
 vendor/lib64/libadreno_utils.so
-vendor/lib64/libgpudataproducer.so
-vendor/lib64/libgsl.so
 
 # GNSS
 vendor/app/CACertService/CACertService.apk
