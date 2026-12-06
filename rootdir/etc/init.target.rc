@@ -309,11 +309,6 @@ on property:vendor.audio.cit.spkcal.copy=true
     chmod 666 /mnt/vendor/persist/audio/cs35l41_cal_bl.bin
     chmod 666 /mnt/vendor/persist/audio/cs35l41_cal_bl.txt
 
-service remosaic_daemon /system/vendor/bin/remosaic_daemon
-   class late_start
-   user camera
-   group camera
-
 on post-fs-data
     chmod 0666 /dev/migt
     restorecon /dev/migt
