@@ -1,0 +1,5 @@
+# sm8150-c2-venc-service (mediacodec_exec) converts RGBA input on the GPU
+# with Vulkan. libvulkan pulls in GraphicsEnv, whose constructor reads
+# ro.zygote.disable_gl_preload (zygote_config_prop, readable by vendor
+# domains).
+get_prop(mediacodec, zygote_config_prop)
