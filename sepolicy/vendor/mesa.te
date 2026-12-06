@@ -6,10 +6,11 @@ get_prop(domain, vendor_mesa_prop)
 # Mesa's EGL/gallium loader runs in every GL client (gpu_sphal_domain:
 # apps, bootanim, surfaceflinger, system_server, ...). On KGSL it reads
 # /sys/dev/char/<kgsl>/device/vendor for a PCI id; the "device" symlink
-# under /sys/devices/virtual/kgsl is vendor_sysfs_kgsl. Following it ends
-# in an ENOENT on the platform device, as for surfaceflinger, which
-# already has r_dir_file() on this type.
-allow gpu_sphal_domain vendor_sysfs_kgsl:lnk_file read;
+# under /sys/devices/virtual/kgsl is vendor_sysfs_kgsl. Following it would
+# only end in an ENOENT on the platform device (KGSL is recognised by its
+# node before this), and an allow would reach isolated apps, which
+# sepolicy_test forbids. Keep the probe out of the audit log instead.
+dontaudit gpu_sphal_domain vendor_sysfs_kgsl:lnk_file read;
 
 # Before falling back to /dev/kgsl-3d0, Mesa's Android EGL platform
 # enumerates DRM devices (drmGetDevices2 on /dev/dri, then stat of
