@@ -31,3 +31,7 @@ allow hal_camera_default proc_stat:file r_file_perms;
 
 # Camera HAL wants to search on /mnt/vendor
 allow hal_camera_default mnt_vendor_file:dir search;
+
+# The Mesa GPU driver (OpenCL/Vulkan) registers a Perfetto producer for GPU
+# render stages and counters in every process that opens the GPU.
+perfetto_producer(hal_camera_default)

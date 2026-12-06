@@ -8,3 +8,7 @@ get_prop(vendor_hal_neuralnetworks_default, vendor_adsprpc_prop)
 # to default_prop, which only coredomain may read) once at start. The lookup
 # can't succeed either way; don't audit it.
 dontaudit vendor_hal_neuralnetworks_default default_prop:file read;
+
+# The Mesa GPU driver (OpenCL/Vulkan) registers a Perfetto producer for GPU
+# render stages and counters in every process that opens the GPU.
+perfetto_producer(vendor_hal_neuralnetworks_default)
