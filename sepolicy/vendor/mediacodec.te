@@ -3,3 +3,7 @@
 # ro.zygote.disable_gl_preload (zygote_config_prop, readable by vendor
 # domains).
 get_prop(mediacodec, zygote_config_prop)
+
+# The Vulkan driver in sm8150-c2-venc-service registers a Perfetto producer
+# for GPU render stages and counters.
+perfetto_producer(mediacodec)
