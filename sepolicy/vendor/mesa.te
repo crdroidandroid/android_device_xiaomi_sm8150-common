@@ -15,5 +15,7 @@ allow gpu_sphal_domain vendor_sysfs_kgsl:lnk_file read;
 # enumerates DRM devices (drmGetDevices2 on /dev/dri, then stat of
 # card0/renderD128). Those are the display driver's nodes, not a GPU Mesa
 # can use, so don't grant the probe; just keep it out of the audit log.
-dontaudit gpu_sphal_domain device:dir read;
-dontaudit gpu_sphal_domain graphics_device:chr_file getattr;
+# Limited to the framework-side GL clients seen doing it, so a real /dev
+# denial in a vendor HAL (camera, composer, NN, codecs) still shows up.
+dontaudit { appdomain bootanim surfaceflinger system_server } device:dir read;
+dontaudit { appdomain bootanim surfaceflinger system_server } graphics_device:chr_file getattr;
