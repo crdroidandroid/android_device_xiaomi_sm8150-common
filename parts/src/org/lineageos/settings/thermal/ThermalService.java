@@ -51,8 +51,10 @@ public class ThermalService extends Service {
     // load, so a throttle lasts at least GUARD_HOLD_MS and is lifted only once
     // the zones have stayed at or below GUARD_COOL for GUARD_COOL_MS; without
     // that the guard flipped profiles every half second and never took hold.
-    private static final int GUARD_HOT = 80000;
-    private static final int GUARD_COOL = 70000;
+    // The same swings are why GUARD_HOT sits well below 85 C: one poll can
+    // land 25-30 C higher than the last.
+    private static final int GUARD_HOT = 75000;
+    private static final int GUARD_COOL = 65000;
     private static final long GUARD_POLL_MS = 500;
     private static final long GUARD_HOLD_MS = 10000;
     private static final long GUARD_COOL_MS = 5000;
