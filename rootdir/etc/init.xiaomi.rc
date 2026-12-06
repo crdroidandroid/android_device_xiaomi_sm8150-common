@@ -53,8 +53,6 @@ on boot
 
     chown system system /sys/touchpanel/fod_status
     chmod 0644 /sys/touchpanel/fod_status
-    chown system system /sys/devices/virtual/touch/tp_dev/fod_status
-    chmod 0644 /sys/devices/virtual/touch/tp_dev/fod_status
 
     # Touch gesture sensors (sensors.udfps / single_tap / double_tap in the
     # sensors HAL, which runs as system)
@@ -78,7 +76,6 @@ on boot
     # once those are used, so the IC only stays armed while SystemUI
     # listens.
     write /sys/touchpanel/fod_status 1
-    write /sys/devices/virtual/touch/tp_dev/fod_status 1
 
 on post-fs-data
     mkdir /data/vendor/fpc 0770 system system
