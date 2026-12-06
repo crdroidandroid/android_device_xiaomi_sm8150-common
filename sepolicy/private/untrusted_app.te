@@ -1,0 +1,8 @@
+# Benchmark/ad SDKs in third-party apps (seen with AnTuTu) enumerate the
+# mounts with toybox mount, which stats every mount point, and probe the
+# cgroup roots. AOSP keeps these out of the app sandbox on purpose; the
+# denials are harmless but fill the log on every run, so silence them
+# without granting anything.
+dontaudit untrusted_app_all { metadata_file vm_data_file }:dir getattr;
+dontaudit untrusted_app_all mnt_vendor_file:dir search;
+dontaudit untrusted_app_all { cgroup cgroup_v2 }:dir search;

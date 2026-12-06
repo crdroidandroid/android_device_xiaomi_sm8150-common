@@ -1,0 +1,9 @@
+# Device-info probing by third-party apps (seen with AnTuTu): toybox mount
+# stats /vendor/bt_firmware, `cat` of the battery/bms power-supply nodes, and
+# /sys/devices/soc0/revision. The qcom policy lets untrusted apps search the
+# soc dirs but deliberately not read the files, and battery sysfs stays out
+# of the sandbox. Harmless and noisy, so keep it out of the log only.
+dontaudit untrusted_app_all bt_firmware_file:dir getattr;
+dontaudit untrusted_app_all bt_firmware_file:filesystem getattr;
+dontaudit untrusted_app_all vendor_sysfs_battery_supply:dir search;
+dontaudit untrusted_app_all vendor_sysfs_soc:file read;
