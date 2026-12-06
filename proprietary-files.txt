@@ -265,9 +265,9 @@ vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 # libc2dcolorconvert) is the open-source drop-in, built from source (notes tools/adreno-utils-oss); it does not
 # link libgsl, so libgsl is not shipped. libgpudataproducer (Perfetto gpu.counters for gpu_counter_producer/AGI)
 # is Mesa's pps producer reading the counters through KGSL (android_external_mesa opencl 5aae8c4c47c, 64-bit).
-vendor/lib/libadreno_utils.so
-vendor/lib64/libadreno_utils.so
-vendor/lib64/libgpudataproducer.so
+vendor/lib/libadreno_utils.so|da5e89a49ca0d5b43a0ed4704637b479eb99125d
+vendor/lib64/libadreno_utils.so|89f41610632990df736c8306660c27b6b024781d
+vendor/lib64/libgpudataproducer.so|519879f2aecc949a66c101776146d40e433189d0
 
 # GNSS
 vendor/app/CACertService/CACertService.apk
@@ -459,11 +459,11 @@ vendor/lib64/unnhal-acc-hvx.so
 # Neural networks - open-source AIDL devices oss-hta (NPU) and oss-gpu (GPU through TFLite's GPU delegate on
 # rusticl), next to Qualcomm's NN HAL. Built from raphael-6-12/npu-nnapi, see
 # vendor/xiaomi/sm8150-common/npu-nnapi/README.md. external/tensorflow has libtensorflowlite_jni: own module names.
-vendor/bin/hw/android.hardware.neuralnetworks-service.oss
-vendor/etc/init/android.hardware.neuralnetworks-service.oss.rc
-vendor/etc/vintf/manifest/android.hardware.neuralnetworks-service.oss.xml
-vendor/lib64/libtensorflowlite_gpu_jni.so;MODULE=libtensorflowlite_gpu_jni.oss-nnapi
-vendor/lib64/libtensorflowlite_jni.so;MODULE=libtensorflowlite_jni.oss-nnapi
+vendor/bin/hw/android.hardware.neuralnetworks-service.oss|78e4b62bb7f0fa46ab9e86ab51ad9020e7f3b81f
+vendor/etc/init/android.hardware.neuralnetworks-service.oss.rc|2ed04ee4731065aca23baba87198c9a2bd8a1bfd
+vendor/etc/vintf/manifest/android.hardware.neuralnetworks-service.oss.xml|e440659df718e7bf12f25ebbb9ec3777f2cb5746
+vendor/lib64/libtensorflowlite_gpu_jni.so;MODULE=libtensorflowlite_gpu_jni.oss-nnapi|c2160d99d5677a17a43b0a3eb8d2f44080f141e7
+vendor/lib64/libtensorflowlite_jni.so;MODULE=libtensorflowlite_jni.oss-nnapi|f0331afbe577fd6b3b52de18a2f893f8d02911fe
 
 # NVRAM
 vendor/bin/nv_mac
@@ -475,10 +475,10 @@ vendor/lib/libOmxVpp.so;DISABLE_CHECKELF
 # OpenCL - Mesa rusticl on freedreno/KGSL (64-bit) behind the Khronos ICD loader (both ABIs; the 32-bit
 # one, needed by 32-bit libfastcvopt, finds no platform). libclc_llvm is rusticl's OpenCL C compiler,
 # loaded only on a kernel cache miss. Built from source, see vendor/xiaomi/sm8150-common/rusticl/README.md.
-vendor/lib/libOpenCL.so
-vendor/lib64/libOpenCL.so
-vendor/lib64/libRusticlOpenCL.so
-vendor/lib64/libclc_llvm.so
+vendor/lib/libOpenCL.so|614e0d5f155c817f607bcc683185cf18af95bd84
+vendor/lib64/libOpenCL.so|ed2948f3400f5e6f3f967592682e1cd02ffeba35
+vendor/lib64/libRusticlOpenCL.so|a89a19d93a52898044cf721aa52ba77ea975a42c
+vendor/lib64/libclc_llvm.so|cb42fa4f0608111fe0a52772d7c53099c3af2b33
 
 # Peripheral manager
 vendor/bin/pm-proxy
