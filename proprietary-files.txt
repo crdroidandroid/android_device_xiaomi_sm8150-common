@@ -261,7 +261,7 @@ vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
 # Graphics (Adreno) - stock A640 blobs from MIUI V12.5.2.0.RFKMIXM. OpenGL ES, Vulkan and C2D come
-# from Mesa and hardware/qcom-caf/sm8150/media/libc2d2, OpenCL from Mesa rusticl (vendor repo rusticl/).
+# from Mesa and hardware/qcom-caf/sm8150/media/libc2d2, OpenCL from Mesa rusticl (see OpenCL below).
 # libadreno_utils is for gralloc and links libgsl; libgsl uses ION (/dev/ion from the 6.12 ion-compat driver).
 vendor/lib/libadreno_utils.so
 vendor/lib/libgpudataproducer.so
@@ -463,6 +463,14 @@ vendor/bin/nv_mac
 # OMX - from munch-user RKQ1.211001.001 V816.0.9.0.ULMMIXM
 vendor/etc/seccomp_policy/mediacodec.policy
 vendor/lib/libOmxVpp.so;DISABLE_CHECKELF
+
+# OpenCL - Mesa rusticl on freedreno/KGSL (64-bit) behind the Khronos ICD loader (both ABIs; the 32-bit
+# one, needed by 32-bit libfastcvopt, finds no platform). libclc_llvm is rusticl's OpenCL C compiler,
+# loaded only on a kernel cache miss. Built from source, see vendor/xiaomi/sm8150-common/rusticl/README.md.
+vendor/lib/libOpenCL.so
+vendor/lib64/libOpenCL.so
+vendor/lib64/libRusticlOpenCL.so
+vendor/lib64/libclc_llvm.so
 
 # Peripheral manager
 vendor/bin/pm-proxy

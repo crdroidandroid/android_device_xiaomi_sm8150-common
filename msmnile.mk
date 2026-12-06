@@ -531,13 +531,6 @@ endif
 PRODUCT_PACKAGES += \
     libC2D2
 
-# OpenCL: Mesa rusticl on freedreno/KGSL (64-bit only) behind the Khronos ICD loader
-# (both ABIs; the 32-bit one, needed by 32-bit libfastcvopt, finds no platform).
-# Prebuilt in vendor/xiaomi/sm8150-common/rusticl.
-PRODUCT_PACKAGES += \
-    libOpenCL \
-    libRusticlOpenCL
-
 # Neural networks: open-source NNAPI devices oss-hta (NPU) and oss-gpu (GPU through TFLite's GPU
 # delegate on rusticl), next to Qualcomm's NN HAL. Prebuilt in vendor/xiaomi/sm8150-common/npu-nnapi.
 PRODUCT_PACKAGES += \

@@ -45,6 +45,7 @@
 /vendor/lib(64)?/libC2D2\.so                                                                        u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libgallium_dri\.so                                                                 u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libRusticlOpenCL\.so                                                               u:object_r:same_process_hal_file:s0
+/vendor/lib64/libclc_llvm\.so                                                                       u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/hw/vulkan\.freedreno\.so                                                            u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libui\.so                                                                           u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/android\.hardware\.graphics\.allocator@[234]\.0\.so                                 u:object_r:same_process_hal_file:s0
