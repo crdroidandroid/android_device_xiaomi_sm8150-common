@@ -16,50 +16,100 @@
 
 package org.lineageos.settings.thermal;
 
-import android.app.ActivityManager;
 import android.app.ActivityTaskManager;
 import android.app.ActivityTaskManager.RootTaskInfo;
 import android.app.IActivityTaskManager;
-import android.app.TaskStackListener;
 import android.app.Service;
 import android.app.TaskStackListener;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
+
+import org.lineageos.settings.utils.FileUtils;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ThermalService extends Service {
 
     private static final String TAG = "ThermalService";
     private static final boolean DEBUG = false;
 
+    // Junction guard for the profiles that lift the CPU caps (benchmark, gaming).
+    // mi_thermald only watches a skin sensor, so the CPU/GPU tsens can pass 85 C
+    // long before those profiles throttle. Above GUARD_HOT the guard drops to the
+    // extreme profile until the hottest zone is back at GUARD_COOL.
+    private static final int GUARD_HOT = 80000;
+    private static final int GUARD_COOL = 70000;
+    private static final long GUARD_POLL_MS = 500;
+
     private String mPreviousApp;
+    private int mState = ThermalUtils.STATE_DEFAULT;
+    private boolean mThrottled;
     private ThermalUtils mThermalUtils;
+    private final List<String> mZones = new ArrayList<>();
 
     private IActivityTaskManager mActivityTaskManager;
+    private HandlerThread mGuardThread;
+    private Handler mGuardHandler;
 
     private BroadcastReceiver mIntentReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            mPreviousApp = "";
-            mThermalUtils.setDefaultThermalProfile();
+            if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
+                mGuardHandler.post(() -> applyState(ThermalUtils.STATE_DEFAULT));
+                mPreviousApp = "";
+            } else {
+                mPreviousApp = "";
+                updateForegroundApp();
+            }
+        }
+    };
+
+    private final Runnable mGuard = new Runnable() {
+        @Override
+        public void run() {
+            if (!ThermalUtils.isBoosted(mState)) {
+                return;
+            }
+            final int max = readMaxZoneTemp();
+            if (!mThrottled && max >= GUARD_HOT) {
+                mThrottled = true;
+                ThermalUtils.writeSconfig(ThermalUtils.THERMAL_STATE_EXTREME);
+                Log.i(TAG, "guard: " + max + " mC, throttling to sconfig "
+                        + ThermalUtils.THERMAL_STATE_EXTREME);
+            } else if (mThrottled && max <= GUARD_COOL) {
+                mThrottled = false;
+                final String sconfig = ThermalUtils.sconfigForState(mState);
+                ThermalUtils.writeSconfig(sconfig);
+                Log.i(TAG, "guard: " + max + " mC, back to sconfig " + sconfig);
+            }
+            mGuardHandler.postDelayed(this, GUARD_POLL_MS);
         }
     };
 
     @Override
     public void onCreate() {
         if (DEBUG) Log.d(TAG, "Creating service");
+        mThermalUtils = new ThermalUtils(this);
+        findZones();
+        mGuardThread = new HandlerThread(TAG);
+        mGuardThread.start();
+        mGuardHandler = new Handler(mGuardThread.getLooper());
+        mGuardHandler.post(() -> applyState(ThermalUtils.STATE_DEFAULT));
         try {
             mActivityTaskManager = ActivityTaskManager.getService();
             mActivityTaskManager.registerTaskStackListener(mTaskListener);
         } catch (RemoteException e) {
             // Do nothing
         }
-        mThermalUtils = new ThermalUtils(this);
         registerReceiver();
         super.onCreate();
     }
@@ -68,6 +118,21 @@ public class ThermalService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (DEBUG) Log.d(TAG, "Starting service");
         return START_STICKY;
+    }
+
+    @Override
+    public void onDestroy() {
+        // Never leave a boosted profile behind.
+        try {
+            mActivityTaskManager.unregisterTaskStackListener(mTaskListener);
+        } catch (Exception e) {
+            // Do nothing
+        }
+        unregisterReceiver(mIntentReceiver);
+        mGuardHandler.removeCallbacksAndMessages(null);
+        mGuardThread.quitSafely();
+        mThermalUtils.setDefaultThermalProfile();
+        super.onDestroy();
     }
 
     @Override
@@ -82,21 +147,73 @@ public class ThermalService extends Service {
         this.registerReceiver(mIntentReceiver, filter);
     }
 
+    private void findZones() {
+        File[] zones = new File("/sys/class/thermal").listFiles(
+                (dir, name) -> name.startsWith("thermal_zone"));
+        if (zones == null) return;
+        for (File zone : zones) {
+            String type = FileUtils.readOneLine(zone.getPath() + "/type");
+            if (type == null) continue;
+            if ((type.startsWith("cpu-") || type.startsWith("gpuss-")) && type.endsWith("-usr")) {
+                mZones.add(zone.getPath() + "/temp");
+            }
+        }
+        Log.i(TAG, "guard watches " + mZones.size() + " zones");
+    }
+
+    private int readMaxZoneTemp() {
+        int max = Integer.MIN_VALUE;
+        for (String path : mZones) {
+            String line = FileUtils.readOneLine(path);
+            if (line == null) continue;
+            try {
+                max = Math.max(max, Integer.parseInt(line.trim()));
+            } catch (NumberFormatException e) {
+                // Skip a zone that is momentarily unreadable.
+            }
+        }
+        // No readable zone: treat as hot so a boosted profile can't run blind.
+        return max == Integer.MIN_VALUE ? GUARD_HOT : max;
+    }
+
+    // Runs on the guard thread so profile switches and guard decisions never race.
+    private void applyState(int state) {
+        mGuardHandler.removeCallbacks(mGuard);
+        mState = state;
+        mThrottled = false;
+        ThermalUtils.writeSconfig(ThermalUtils.sconfigForState(state));
+        if (ThermalUtils.isBoosted(state)) {
+            mGuardHandler.post(mGuard);
+        }
+    }
+
+    private void updateForegroundApp() {
+        try {
+            final RootTaskInfo info = mActivityTaskManager.getFocusedRootTaskInfo();
+            if (info == null || info.topActivity == null) {
+                return;
+            }
+
+            String foregroundApp = info.topActivity.getPackageName();
+            if (!foregroundApp.equals(mPreviousApp)) {
+                final int state = mThermalUtils.getStateForPackage(foregroundApp);
+                mPreviousApp = foregroundApp;
+                if (DEBUG) Log.d(TAG, foregroundApp + " -> state " + state);
+                mGuardHandler.post(() -> {
+                    if (state != mState || ThermalUtils.isBoosted(state) != mThrottled) {
+                        applyState(state);
+                    }
+                });
+            }
+        } catch (Exception e) {
+            // Do nothing
+        }
+    }
+
     private final TaskStackListener mTaskListener = new TaskStackListener() {
         @Override
         public void onTaskStackChanged() {
-            try {
-                final RootTaskInfo info = mActivityTaskManager.getFocusedRootTaskInfo();
-                if (info == null || info.topActivity == null) {
-                    return;
-                }
-
-                String foregroundApp = info.topActivity.getPackageName();
-                if (!foregroundApp.equals(mPreviousApp)) {
-                    mThermalUtils.setThermalProfile(foregroundApp);
-                    mPreviousApp = foregroundApp;
-                }
-            } catch (Exception e) {}
+            updateForegroundApp();
         }
     };
 }

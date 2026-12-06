@@ -35,7 +35,11 @@ public final class ThermalUtils {
     protected static final int STATE_GAMING = 5;
     protected static final int STATE_STREAMING = 6;
     private static final String THERMAL_CONTROL = "thermal_control";
-    private static final String THERMAL_STATE_DEFAULT = "0";
+
+    // mi_thermald profiles selected through sconfig on raphael:
+    // 0 normal, 2 extreme, 8 phone, 9 tgame, 10 nolimits, 11 class0, 12 camera, 14 youtobe.
+    protected static final String THERMAL_STATE_DEFAULT = "0";
+    protected static final String THERMAL_STATE_EXTREME = "2";
     private static final String THERMAL_STATE_BENCHMARK = "10";
     private static final String THERMAL_STATE_BROWSER = "11";
     private static final String THERMAL_STATE_CAMERA = "12";
@@ -50,7 +54,23 @@ public final class ThermalUtils {
     private static final String THERMAL_GAMING = "thermal.gaming=";
     private static final String THERMAL_STREAMING = "thermal.streaming=";
 
-    private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
+    // Defaults for a fresh install: benchmarks get the benchmark profile, camera
+    // apps the camera profile; everything else stays on the normal profile.
+    private static final String[] DEFAULT_BENCHMARK = {
+            "com.antutu.ABenchMark",
+            "com.antutu.benchmark.full",
+            "com.antutu.benchmark.full.lite",
+            "com.primatelabs.geekbench5",
+            "com.primatelabs.geekbench6",
+            "com.futuremark.dmandroid.application",
+    };
+    private static final String[] DEFAULT_CAMERA = {
+            "com.android.camera",
+            "org.lineageos.aperture",
+            "com.google.android.GoogleCamera",
+    };
+
+    protected static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
 
     private SharedPreferences mSharedPrefs;
 
@@ -69,16 +89,25 @@ public final class ThermalUtils {
         mSharedPrefs.edit().putString(THERMAL_CONTROL, profiles).apply();
     }
 
+    private static String joinPackages(String[] packages) {
+        StringBuilder sb = new StringBuilder();
+        for (String p : packages) {
+            sb.append(p).append(',');
+        }
+        return sb.toString();
+    }
+
     private String getValue() {
         String value = mSharedPrefs.getString(THERMAL_CONTROL, null);
 
         if (value != null) {
-             String[] modes = value.split(":");
-             if (modes.length < 5) value = null;
-         }
+            String[] modes = value.split(":");
+            if (modes.length < 6) value = null;
+        }
 
         if (value == null || value.isEmpty()) {
-            value = THERMAL_BENCHMARK + ":" + THERMAL_BROWSER + ":" + THERMAL_CAMERA + ":" +
+            value = THERMAL_BENCHMARK + joinPackages(DEFAULT_BENCHMARK) + ":" +
+                    THERMAL_BROWSER + ":" + THERMAL_CAMERA + joinPackages(DEFAULT_CAMERA) + ":" +
                     THERMAL_DIALER + ":" + THERMAL_GAMING + ":" + THERMAL_STREAMING;
             writeValue(value);
         }
@@ -139,32 +168,35 @@ public final class ThermalUtils {
         return state;
     }
 
-    protected void setDefaultThermalProfile() {
-        FileUtils.writeLine(THERMAL_SCONFIG, THERMAL_STATE_DEFAULT);
+    protected static String sconfigForState(int state) {
+        switch (state) {
+            case STATE_BENCHMARK:
+                return THERMAL_STATE_BENCHMARK;
+            case STATE_BROWSER:
+                return THERMAL_STATE_BROWSER;
+            case STATE_CAMERA:
+                return THERMAL_STATE_CAMERA;
+            case STATE_DIALER:
+                return THERMAL_STATE_DIALER;
+            case STATE_GAMING:
+                return THERMAL_STATE_GAMING;
+            case STATE_STREAMING:
+                return THERMAL_STATE_STREAMING;
+            default:
+                return THERMAL_STATE_DEFAULT;
+        }
     }
 
-    protected void setThermalProfile(String packageName) {
-        String value = getValue();
-        String modes[];
-        String state = THERMAL_STATE_DEFAULT;
+    /** Profiles that lift the CPU caps and therefore run under the junction guard. */
+    protected static boolean isBoosted(int state) {
+        return state == STATE_BENCHMARK || state == STATE_GAMING;
+    }
 
-        if (value != null) {
-            modes = value.split(":");
+    protected static void writeSconfig(String sconfig) {
+        FileUtils.writeLine(THERMAL_SCONFIG, sconfig);
+    }
 
-            if (modes[0].contains(packageName + ",")) {
-                state = THERMAL_STATE_BENCHMARK;
-            } else if (modes[1].contains(packageName + ",")) {
-                state = THERMAL_STATE_BROWSER;
-            } else if (modes[2].contains(packageName + ",")) {
-                state = THERMAL_STATE_CAMERA;
-            } else if (modes[3].contains(packageName + ",")) {
-                state = THERMAL_STATE_DIALER;
-            } else if (modes[4].contains(packageName + ",")) {
-                state = THERMAL_STATE_GAMING;
-            } else if (modes[5].contains(packageName + ",")) {
-                state = THERMAL_STATE_STREAMING;
-            }
-        }
-        FileUtils.writeLine(THERMAL_SCONFIG, state);
+    protected void setDefaultThermalProfile() {
+        writeSconfig(THERMAL_STATE_DEFAULT);
     }
 }
