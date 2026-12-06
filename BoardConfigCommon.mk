@@ -75,8 +75,9 @@ BOARD_MESA3D_VULKAN_DRIVERS := freedreno
 BOARD_MESA3D_MESON_ARGS := -Dfreedreno-kmds=kgsl -Dandroid-strict=false --wrap-mode=nodownload
 # GPU render stages in Perfetto/AGI (Turnip + freedreno GL), from Mesa's bundled
 # perfetto SDK (subprojects/packagecache), always registered like the stock driver.
-# No pps datasources: libgpudataproducer is a prebuilt.
-BOARD_MESA3D_MESON_ARGS += -Dperfetto=true -Dallow-fallback-for=perfetto -Ddatasources=
+# The freedreno datasource is libgpudataproducer (GPU counters for gpu.counters/AGI).
+BOARD_MESA3D_MESON_ARGS += -Dperfetto=true -Dallow-fallback-for=perfetto -Ddatasources=freedreno
+BOARD_MESA3D_BUILD_LIBGPUDATAPRODUCER := true
 
 # Display
 TARGET_DISABLED_UBWC := true

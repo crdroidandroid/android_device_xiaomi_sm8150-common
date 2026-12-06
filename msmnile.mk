@@ -513,6 +513,13 @@ PRODUCT_PACKAGES += \
     libgallium_dri \
     vulkan.freedreno
 
+# Built from source: libadreno_utils (gralloc, libc2dcolorconvert) from
+# hardware/qcom-caf/sm8150/display, libgpudataproducer (Perfetto gpu.counters
+# for gpu_counter_producer/AGI, Mesa pps) from external/mesa.
+PRODUCT_PACKAGES += \
+    libadreno_utils_oss \
+    libgpudataproducer
+
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=mesa \
     ro.hardware.vulkan=freedreno
