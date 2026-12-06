@@ -531,10 +531,5 @@ endif
 PRODUCT_PACKAGES += \
     libC2D2
 
-# Neural networks: open-source NNAPI devices oss-hta (NPU) and oss-gpu (GPU through TFLite's GPU
-# delegate on rusticl), next to Qualcomm's NN HAL. Prebuilt in vendor/xiaomi/sm8150-common/npu-nnapi.
-PRODUCT_PACKAGES += \
-    android.hardware.neuralnetworks-service.oss
-
 PRODUCT_COPY_FILES += \
     hardware/qcom-caf/sm8150/media/conf_files/msmnile/codec2.vendor.ext-arm.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext-arm.policy
