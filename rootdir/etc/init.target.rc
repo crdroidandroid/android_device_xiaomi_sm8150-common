@@ -27,9 +27,6 @@
 #
 #
 
-on early-init
-    write /proc/sys/kernel/sched_boost 1
-
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
     wait /dev/block/platform/soc/1d84000.ufshc
