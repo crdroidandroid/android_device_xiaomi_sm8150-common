@@ -1,0 +1,4 @@
+# /sys/class/power_supply/battery is vendor_sysfs_battery_supply. adb shell
+# polls of it (e.g. `cat .../battery/temp`) are refused on user builds and
+# would otherwise log a denial for every read.
+dontaudit shell vendor_sysfs_battery_supply:dir search;
