@@ -173,8 +173,8 @@
         <item>"/system/framework/services.jar"</item>
         <item>"/apex/com.android.art/javalib/core-oj.jar"</item>
         <item>"/apex/com.android.art/javalib/core-libart.jar"</item>
-        <item>"/system_ext/priv-app/SystemUI/SystemUI.apk"</item>
-        <item>"/system_ext/priv-app/SystemUI/oat/arm64/SystemUI.odex"</item>
+        <item>"/system_ext/priv-app/SystemUIFundamental/SystemUIFundamental.apk"</item>
+        <item>"/system_ext/priv-app/SystemUIFundamental/oat/arm64/SystemUIFundamental.odex"</item>
         <item>"/system/bin/surfaceflinger"</item>
     </string-array>
 
