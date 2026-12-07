@@ -342,6 +342,13 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.decoder.supported.hevc=true \
     ro.vendor.v4l2_codec2.decoder.supported.vp9=true
 
+# Give Codec2 clients a bufferpool-backed gralloc pool (ION, GRALLOC,
+# BUFFERQUEUE; the default leaves GRALLOC out). Without a surface CCodec
+# otherwise hands out the basic gralloc pool, whose blocks v4l2_codec2's
+# VideoFramePool can't identify: the decoder service crashes.
+PRODUCT_VENDOR_PROPERTIES += \
+    debug.stagefright.c2-poolmask=458752
+
 # NFC
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.nxp \
