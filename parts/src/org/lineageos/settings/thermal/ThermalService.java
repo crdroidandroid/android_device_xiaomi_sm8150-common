@@ -68,17 +68,27 @@ public class ThermalService extends Service {
     // normal profile reached 85 C under AnTuTu too.
     private static final String CPU_GUARD = "/sys/class/thermal/thermal_message/cpu_guard";
     private static final int[] GUARD_CPUS = { 4, 7 };
-    private static final int CAP_HOT = 1708800;
-    private static final int CAP_CRIT = 1286400;
+    // Cap ladder, one step per decision. A hot reading enters at 1.71 GHz
+    // (holds a 4-core burst near 57 C), 80 C goes straight to 1.29 GHz, and
+    // a throttle that stays hot steps further down. Release is one step at a
+    // time: lifting a 1.71 GHz cap in one go put the prime back at 2.84 GHz
+    // and the zones went 52 -> 82 C within two seconds.
     private static final int CAP_NONE = 9999999;
+    private static final int[] CAPS = { CAP_NONE, 2016000, 1708800, 1286400 };
+    private static final int LEVEL_HOT = 2;
+    private static final int LEVEL_CRIT = 3;
+    private static final long GUARD_STEP_MS = 2000;
+    private static final long GUARD_AFTER_MS = 60000;
     private static final long GUARD_HOLD_MS = 10000;
     private static final long GUARD_COOL_MS = 5000;
 
     private String mPreviousApp;
     private int mState = ThermalUtils.STATE_DEFAULT;
     private boolean mThrottled;
-    private int mCap = CAP_NONE;
-    private long mThrottledAt;
+    private int mLevel;
+    private long mHotAt;
+    private long mChangedAt;
+    private long mReleasedAt = -GUARD_AFTER_MS;
     private long mCoolSince;
     private ThermalUtils mThermalUtils;
     private final List<String> mZones = new ArrayList<>();
@@ -105,40 +115,63 @@ public class ThermalService extends Service {
         public void run() {
             final int max = readMaxZoneTemp();
             final long now = SystemClock.uptimeMillis();
-            if (max > GUARD_COOL) {
+            // Lifting the last step needs the zones cooler: at 2.02 GHz a
+            // 4-core load sits near 60 C, and lifting from there sent the
+            // zones to 80 C in two seconds.
+            final int cool = mLevel == 1 ? GUARD_WARM : GUARD_COOL;
+            if (max > cool) {
                 mCoolSince = 0;
             } else if (mCoolSince == 0) {
                 mCoolSince = now;
             }
             if (max >= GUARD_HOT) {
-                final int cap = max >= GUARD_CRIT ? CAP_CRIT : CAP_HOT;
+                int level = mLevel;
+                if (max >= GUARD_CRIT) {
+                    level = Math.max(level, LEVEL_CRIT);
+                } else if (level < LEVEL_HOT) {
+                    level = LEVEL_HOT;
+                } else if (now - mChangedAt >= GUARD_STEP_MS) {
+                    // Still hot after a step: go one lower.
+                    level = Math.min(level + 1, LEVEL_CRIT);
+                }
                 if (!mThrottled) {
                     mThrottled = true;
                     if (ThermalUtils.isBoosted(mState)) {
                         ThermalUtils.writeSconfig(ThermalUtils.THERMAL_STATE_EXTREME);
                     }
                 }
-                // Only ever tighten while throttled; lifting waits for the hold.
-                if (cap < mCap) {
-                    setCap(cap);
-                    Log.i(TAG, "guard: " + max + " mC, capping gold/prime to " + cap);
+                if (level != mLevel) {
+                    setLevel(level, now);
+                    Log.i(TAG, "guard: " + max + " mC, capping gold/prime to " + CAPS[level]);
                 }
-                mThrottledAt = now;
-            } else if (mThrottled && now - mThrottledAt >= GUARD_HOLD_MS
+                mHotAt = now;
+            } else if (mThrottled && now - mHotAt >= GUARD_HOLD_MS
+                    && now - mChangedAt >= GUARD_HOLD_MS
                     && mCoolSince != 0 && now - mCoolSince >= GUARD_COOL_MS) {
-                mThrottled = false;
-                setCap(CAP_NONE);
-                final String sconfig = ThermalUtils.sconfigForState(mState);
-                ThermalUtils.writeSconfig(sconfig);
-                Log.i(TAG, "guard: " + max + " mC, caps lifted, sconfig " + sconfig);
+                setLevel(mLevel - 1, now);
+                mReleasedAt = now;
+                if (mLevel == 0) {
+                    mThrottled = false;
+                    final String sconfig = ThermalUtils.sconfigForState(mState);
+                    ThermalUtils.writeSconfig(sconfig);
+                    Log.i(TAG, "guard: " + max + " mC, caps lifted, sconfig " + sconfig);
+                } else {
+                    Log.i(TAG, "guard: " + max + " mC, easing gold/prime to " + CAPS[mLevel]);
+                }
             }
-            mGuardHandler.postDelayed(this,
-                    mThrottled || max >= GUARD_WARM ? GUARD_POLL_MS : GUARD_IDLE_POLL_MS);
+            final boolean watch = mThrottled || max >= GUARD_WARM
+                    || now - mReleasedAt < GUARD_AFTER_MS;
+            mGuardHandler.postDelayed(this, watch ? GUARD_POLL_MS : GUARD_IDLE_POLL_MS);
         }
     };
 
+    private void setLevel(int level, long now) {
+        mLevel = level;
+        mChangedAt = now;
+        setCap(CAPS[level]);
+    }
+
     private void setCap(int cap) {
-        mCap = cap;
         for (int cpu : GUARD_CPUS) {
             FileUtils.writeLine(CPU_GUARD, "cpu" + cpu + " " + cap);
         }
