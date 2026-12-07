@@ -326,6 +326,22 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     sm8150-c2-venc-service
 
+# Codec2 decoders from LineageOS external/v4l2_codec2 on the kernel's standard
+# V4L2 decoder node /dev/video8, served over HIDL as default3
+# (hardware/qcom-caf/sm8150/media/c2-v4l2). Ranked after the QTI decoders in
+# media_codecs_c2.xml.
+PRODUCT_SOONG_NAMESPACES += external/v4l2_codec2
+
+PRODUCT_PACKAGES += \
+    libc2plugin_store \
+    sm8150-c2-v4l2-service
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.v4l2_codec2.decode_concurrent_instances=16 \
+    ro.vendor.v4l2_codec2.decoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.decoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp9=true
+
 # NFC
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.nxp \

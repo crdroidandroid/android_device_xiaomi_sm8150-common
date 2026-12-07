@@ -119,6 +119,8 @@
 # service uses, so it lands in the mediacodec domain that already has the
 # V4L2, ION and buffer-pool permissions the shared engine needs.
 /vendor/bin/hw/sm8150-c2-venc-service          u:object_r:mediacodec_exec:s0
+# Codec2 decoder service for external/v4l2_codec2 (media/c2-v4l2)
+/vendor/bin/hw/sm8150-c2-v4l2-service          u:object_r:mediacodec_exec:s0
 
 # Wi-Fi HAL tombstones: AOSP labels /data/vendor/tombstones/wifi(/.*)?
 # tombstone_wifi_data_file, but the qcom /data/vendor/tombstones(/.*)?
