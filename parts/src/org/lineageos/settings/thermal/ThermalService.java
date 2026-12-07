@@ -43,10 +43,11 @@ public class ThermalService extends Service {
     private static final String TAG = "ThermalService";
     private static final boolean DEBUG = false;
 
-    // Junction guard for the profiles that lift the CPU caps (benchmark, gaming).
-    // mi_thermald only watches a skin sensor, so the CPU/GPU tsens can pass 85 C
-    // long before those profiles throttle. Above GUARD_HOT the guard drops to the
-    // extreme profile until the hottest zone is back at GUARD_COOL.
+    // Junction guard. mi_thermald only watches a skin sensor, so the CPU/GPU
+    // tsens can pass 85 C long before any profile throttles. Above GUARD_HOT
+    // the guard caps gold and prime (harder above GUARD_CRIT), and in the
+    // boosted profiles (benchmark, gaming) also drops to the extreme profile,
+    // until the hottest zone is back at GUARD_COOL.
     // The prime core's sensor swings by 25 C between two polls under bursty
     // load, so a throttle lasts at least GUARD_HOLD_MS and is lifted only once
     // the zones have stayed at or below GUARD_COOL for GUARD_COOL_MS; without
@@ -54,14 +55,29 @@ public class ThermalService extends Service {
     // The same swings are why GUARD_HOT sits well below 85 C: one poll can
     // land 25-30 C higher than the last.
     private static final int GUARD_HOT = 75000;
+    private static final int GUARD_CRIT = 80000;
     private static final int GUARD_COOL = 65000;
+    private static final int GUARD_WARM = 55000;
     private static final long GUARD_POLL_MS = 500;
+    private static final long GUARD_IDLE_POLL_MS = 2000;
+    // Profiles alone can't hold the junction: mi_thermald acts on the skin
+    // sensor, and the kernel refuses its gold/prime caps on battery while the
+    // skin is cool. So the guard also caps gold (cpu4) and prime (cpu7)
+    // itself through thermal_message/cpu_guard, a separate QoS request the
+    // kernel combines with mi_thermald's. It runs in every profile: the
+    // normal profile reached 85 C under AnTuTu too.
+    private static final String CPU_GUARD = "/sys/class/thermal/thermal_message/cpu_guard";
+    private static final int[] GUARD_CPUS = { 4, 7 };
+    private static final int CAP_HOT = 1708800;
+    private static final int CAP_CRIT = 1286400;
+    private static final int CAP_NONE = 9999999;
     private static final long GUARD_HOLD_MS = 10000;
     private static final long GUARD_COOL_MS = 5000;
 
     private String mPreviousApp;
     private int mState = ThermalUtils.STATE_DEFAULT;
     private boolean mThrottled;
+    private int mCap = CAP_NONE;
     private long mThrottledAt;
     private long mCoolSince;
     private ThermalUtils mThermalUtils;
@@ -87,9 +103,6 @@ public class ThermalService extends Service {
     private final Runnable mGuard = new Runnable() {
         @Override
         public void run() {
-            if (!ThermalUtils.isBoosted(mState)) {
-                return;
-            }
             final int max = readMaxZoneTemp();
             final long now = SystemClock.uptimeMillis();
             if (max > GUARD_COOL) {
@@ -97,22 +110,39 @@ public class ThermalService extends Service {
             } else if (mCoolSince == 0) {
                 mCoolSince = now;
             }
-            if (!mThrottled && max >= GUARD_HOT) {
-                mThrottled = true;
+            if (max >= GUARD_HOT) {
+                final int cap = max >= GUARD_CRIT ? CAP_CRIT : CAP_HOT;
+                if (!mThrottled) {
+                    mThrottled = true;
+                    if (ThermalUtils.isBoosted(mState)) {
+                        ThermalUtils.writeSconfig(ThermalUtils.THERMAL_STATE_EXTREME);
+                    }
+                }
+                // Only ever tighten while throttled; lifting waits for the hold.
+                if (cap < mCap) {
+                    setCap(cap);
+                    Log.i(TAG, "guard: " + max + " mC, capping gold/prime to " + cap);
+                }
                 mThrottledAt = now;
-                ThermalUtils.writeSconfig(ThermalUtils.THERMAL_STATE_EXTREME);
-                Log.i(TAG, "guard: " + max + " mC, throttling to sconfig "
-                        + ThermalUtils.THERMAL_STATE_EXTREME);
             } else if (mThrottled && now - mThrottledAt >= GUARD_HOLD_MS
                     && mCoolSince != 0 && now - mCoolSince >= GUARD_COOL_MS) {
                 mThrottled = false;
+                setCap(CAP_NONE);
                 final String sconfig = ThermalUtils.sconfigForState(mState);
                 ThermalUtils.writeSconfig(sconfig);
-                Log.i(TAG, "guard: " + max + " mC, back to sconfig " + sconfig);
+                Log.i(TAG, "guard: " + max + " mC, caps lifted, sconfig " + sconfig);
             }
-            mGuardHandler.postDelayed(this, GUARD_POLL_MS);
+            mGuardHandler.postDelayed(this,
+                    mThrottled || max >= GUARD_WARM ? GUARD_POLL_MS : GUARD_IDLE_POLL_MS);
         }
     };
+
+    private void setCap(int cap) {
+        mCap = cap;
+        for (int cpu : GUARD_CPUS) {
+            FileUtils.writeLine(CPU_GUARD, "cpu" + cpu + " " + cap);
+        }
+    }
 
     @Override
     public void onCreate() {
@@ -122,7 +152,11 @@ public class ThermalService extends Service {
         mGuardThread = new HandlerThread(TAG);
         mGuardThread.start();
         mGuardHandler = new Handler(mGuardThread.getLooper());
-        mGuardHandler.post(() -> applyState(ThermalUtils.STATE_DEFAULT));
+        mGuardHandler.post(() -> {
+            // A previous instance may have died with a cap in force.
+            setCap(CAP_NONE);
+            applyState(ThermalUtils.STATE_DEFAULT);
+        });
         try {
             mActivityTaskManager = ActivityTaskManager.getService();
             mActivityTaskManager.registerTaskStackListener(mTaskListener);
@@ -149,6 +183,7 @@ public class ThermalService extends Service {
         }
         unregisterReceiver(mIntentReceiver);
         mGuardHandler.removeCallbacksAndMessages(null);
+        mGuardHandler.post(() -> setCap(CAP_NONE));
         mGuardThread.quitSafely();
         mThermalUtils.setDefaultThermalProfile();
         super.onDestroy();
@@ -199,12 +234,11 @@ public class ThermalService extends Service {
     private void applyState(int state) {
         mGuardHandler.removeCallbacks(mGuard);
         mState = state;
-        mThrottled = false;
-        mCoolSince = 0;
-        ThermalUtils.writeSconfig(ThermalUtils.sconfigForState(state));
-        if (ThermalUtils.isBoosted(state)) {
-            mGuardHandler.post(mGuard);
-        }
+        // A cap in force stays until the zones cool, whatever app comes up.
+        ThermalUtils.writeSconfig(mThrottled && ThermalUtils.isBoosted(state)
+                ? ThermalUtils.THERMAL_STATE_EXTREME
+                : ThermalUtils.sconfigForState(state));
+        mGuardHandler.post(mGuard);
     }
 
     private void updateForegroundApp() {
