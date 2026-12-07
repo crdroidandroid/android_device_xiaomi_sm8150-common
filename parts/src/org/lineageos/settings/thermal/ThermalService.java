@@ -45,9 +45,9 @@ public class ThermalService extends Service {
 
     // Junction guard. mi_thermald only watches a skin sensor, so the CPU/GPU
     // tsens can pass 85 C long before any profile throttles. Above GUARD_HOT
-    // the guard caps gold and prime (harder above GUARD_CRIT), and in the
-    // boosted profiles (benchmark, gaming) also drops to the extreme profile,
-    // until the hottest zone is back at GUARD_COOL.
+    // on a CPU zone the guard caps gold and prime (harder above GUARD_CRIT)
+    // until the zones are back at GUARD_COOL; above GPU_HOT on a GPU zone it
+    // drops to the extreme profile until the GPU is back at GPU_COOL.
     // The prime core's sensor swings by 25 C between two polls under bursty
     // load, so a throttle lasts at least GUARD_HOLD_MS and is lifted only once
     // the zones have stayed at or below GUARD_COOL for GUARD_COOL_MS; without
@@ -58,6 +58,12 @@ public class ThermalService extends Service {
     private static final int GUARD_CRIT = 80000;
     private static final int GUARD_COOL = 65000;
     private static final int GUARD_WARM = 55000;
+    // GPU zones: the only GPU cap at hand is mi_thermald's extreme profile,
+    // which also clamps the CPUs, so it is kept for a GPU that is really hot.
+    // Uncapped, AnTuTu's 3D test peaked at 80.6 C; tripping extreme at the
+    // CPU threshold (75 C) cost about 7% of its GPU score.
+    private static final int GPU_HOT = 80000;
+    private static final int GPU_COOL = 70000;
     private static final long GUARD_POLL_MS = 500;
     private static final long GUARD_IDLE_POLL_MS = 2000;
     // Profiles alone can't hold the junction: mi_thermald acts on the skin
@@ -85,13 +91,17 @@ public class ThermalService extends Service {
     private String mPreviousApp;
     private int mState = ThermalUtils.STATE_DEFAULT;
     private boolean mThrottled;
+    private boolean mGpuHot;
+    private long mGpuHotAt;
+    private long mGpuCoolSince;
     private int mLevel;
     private long mHotAt;
     private long mChangedAt;
     private long mReleasedAt = -GUARD_AFTER_MS;
     private long mCoolSince;
     private ThermalUtils mThermalUtils;
-    private final List<String> mZones = new ArrayList<>();
+    private final List<String> mCpuZones = new ArrayList<>();
+    private final List<String> mGpuZones = new ArrayList<>();
 
     private IActivityTaskManager mActivityTaskManager;
     private HandlerThread mGuardThread;
@@ -113,8 +123,10 @@ public class ThermalService extends Service {
     private final Runnable mGuard = new Runnable() {
         @Override
         public void run() {
-            final int max = readMaxZoneTemp();
+            final int max = readMaxZoneTemp(mCpuZones, GUARD_HOT);
+            final int gpu = readMaxZoneTemp(mGpuZones, 0);
             final long now = SystemClock.uptimeMillis();
+            guardGpu(gpu, now);
             // Lifting the last step needs the zones cooler: at 2.02 GHz a
             // 4-core load sits near 60 C, and lifting from there sent the
             // zones to 80 C in two seconds.
@@ -134,12 +146,7 @@ public class ThermalService extends Service {
                     // Still hot after a step: go one lower.
                     level = Math.min(level + 1, LEVEL_CRIT);
                 }
-                if (!mThrottled) {
-                    mThrottled = true;
-                    if (ThermalUtils.isBoosted(mState)) {
-                        ThermalUtils.writeSconfig(ThermalUtils.THERMAL_STATE_EXTREME);
-                    }
-                }
+                mThrottled = true;
                 if (level != mLevel) {
                     setLevel(level, now);
                     Log.i(TAG, "guard: " + max + " mC, capping gold/prime to " + CAPS[level]);
@@ -152,18 +159,39 @@ public class ThermalService extends Service {
                 mReleasedAt = now;
                 if (mLevel == 0) {
                     mThrottled = false;
-                    final String sconfig = ThermalUtils.sconfigForState(mState);
-                    ThermalUtils.writeSconfig(sconfig);
-                    Log.i(TAG, "guard: " + max + " mC, caps lifted, sconfig " + sconfig);
+                    Log.i(TAG, "guard: " + max + " mC, caps lifted");
                 } else {
                     Log.i(TAG, "guard: " + max + " mC, easing gold/prime to " + CAPS[mLevel]);
                 }
             }
-            final boolean watch = mThrottled || max >= GUARD_WARM
-                    || now - mReleasedAt < GUARD_AFTER_MS;
+            final boolean watch = mThrottled || mGpuHot || max >= GUARD_WARM
+                    || gpu >= GUARD_WARM || now - mReleasedAt < GUARD_AFTER_MS;
             mGuardHandler.postDelayed(this, watch ? GUARD_POLL_MS : GUARD_IDLE_POLL_MS);
         }
     };
+
+    private void guardGpu(int gpu, long now) {
+        if (gpu > GPU_COOL) {
+            mGpuCoolSince = 0;
+        } else if (mGpuCoolSince == 0) {
+            mGpuCoolSince = now;
+        }
+        if (gpu >= GPU_HOT) {
+            if (!mGpuHot) {
+                mGpuHot = true;
+                ThermalUtils.writeSconfig(ThermalUtils.THERMAL_STATE_EXTREME);
+                Log.i(TAG, "guard: GPU " + gpu + " mC, sconfig "
+                        + ThermalUtils.THERMAL_STATE_EXTREME);
+            }
+            mGpuHotAt = now;
+        } else if (mGpuHot && now - mGpuHotAt >= GUARD_HOLD_MS
+                && mGpuCoolSince != 0 && now - mGpuCoolSince >= GUARD_COOL_MS) {
+            mGpuHot = false;
+            final String sconfig = ThermalUtils.sconfigForState(mState);
+            ThermalUtils.writeSconfig(sconfig);
+            Log.i(TAG, "guard: GPU " + gpu + " mC, back to sconfig " + sconfig);
+        }
+    }
 
     private void setLevel(int level, long now) {
         mLevel = level;
@@ -241,16 +269,20 @@ public class ThermalService extends Service {
         for (File zone : zones) {
             String type = FileUtils.readOneLine(zone.getPath() + "/type");
             if (type == null) continue;
-            if ((type.startsWith("cpu-") || type.startsWith("gpuss-")) && type.endsWith("-usr")) {
-                mZones.add(zone.getPath() + "/temp");
+            if (!type.endsWith("-usr")) continue;
+            if (type.startsWith("cpu-")) {
+                mCpuZones.add(zone.getPath() + "/temp");
+            } else if (type.startsWith("gpuss-")) {
+                mGpuZones.add(zone.getPath() + "/temp");
             }
         }
-        Log.i(TAG, "guard watches " + mZones.size() + " zones");
+        Log.i(TAG, "guard watches " + mCpuZones.size() + " CPU and "
+                + mGpuZones.size() + " GPU zones");
     }
 
-    private int readMaxZoneTemp() {
+    private int readMaxZoneTemp(List<String> zones, int unreadable) {
         int max = Integer.MIN_VALUE;
-        for (String path : mZones) {
+        for (String path : zones) {
             String line = FileUtils.readOneLine(path);
             if (line == null) continue;
             try {
@@ -259,16 +291,17 @@ public class ThermalService extends Service {
                 // Skip a zone that is momentarily unreadable.
             }
         }
-        // No readable zone: treat as hot so a boosted profile can't run blind.
-        return max == Integer.MIN_VALUE ? GUARD_HOT : max;
+        // No readable CPU zone: treat it as hot so the CPUs can't run blind.
+        return max == Integer.MIN_VALUE ? unreadable : max;
     }
 
     // Runs on the guard thread so profile switches and guard decisions never race.
     private void applyState(int state) {
         mGuardHandler.removeCallbacks(mGuard);
         mState = state;
-        // A cap in force stays until the zones cool, whatever app comes up.
-        ThermalUtils.writeSconfig(mThrottled && ThermalUtils.isBoosted(state)
+        // A hot GPU keeps the extreme profile, whatever app comes up; the CPU
+        // caps are separate and stay until the zones cool.
+        ThermalUtils.writeSconfig(mGpuHot
                 ? ThermalUtils.THERMAL_STATE_EXTREME
                 : ThermalUtils.sconfigForState(state));
         mGuardHandler.post(mGuard);
@@ -287,7 +320,7 @@ public class ThermalService extends Service {
                 mPreviousApp = foregroundApp;
                 if (DEBUG) Log.d(TAG, foregroundApp + " -> state " + state);
                 mGuardHandler.post(() -> {
-                    if (state != mState || ThermalUtils.isBoosted(state) != mThrottled) {
+                    if (state != mState) {
                         applyState(state);
                     }
                 });
