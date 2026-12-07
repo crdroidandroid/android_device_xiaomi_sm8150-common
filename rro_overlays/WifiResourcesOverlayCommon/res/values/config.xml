@@ -80,4 +80,10 @@
 
     <!-- Indicate the device support request channel on Wi-Fi Aware data-path. -->
     <bool translatable="false" name="config_wifiSupportChannelOnDataPath">true</bool>
+
+    <!-- Dual-band (2.4 + 5 GHz) bridged hotspot. The chip only offers the
+         AP_BRIDGED combination without a STA interface, so with Wi-Fi
+         connected the framework falls back to a single-band AP. -->
+    <bool translatable="false" name="config_wifiBridgedSoftApSupported">true</bool>
+    <bool translatable="false" name="config_wifiStaWithBridgedSoftApConcurrencySupported">false</bool>
 </resources>

@@ -3,3 +3,7 @@
 # (tombstone_wifi_data_file); the qcom policy labels the parent
 # /data/vendor/tombstones vendor_tombstone_data_file.
 allow hal_wifi_default vendor_tombstone_data_file:dir search;
+
+# The bridged (dual-band) hotspot: the Wi-Fi HAL creates ap_br_wlanN and
+# adds both AP interfaces to it.
+allowxperm hal_wifi_default self:udp_socket ioctl { SIOCBRADDBR SIOCBRDELBR SIOCBRADDIF SIOCBRDELIF };
