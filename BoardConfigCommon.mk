@@ -66,12 +66,15 @@ TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE := true
 TARGET_USES_VULKAN := true
 
 # Mesa (external/mesa = raphael-6-12/android_external_mesa) on the KGSL kernel
-# interface: freedreno OpenGL ES (libEGL_mesa, libGLESv*_mesa, libgallium_dri)
-# and Turnip Vulkan (vulkan.freedreno), both ABIs. Replaces the Adreno GL and
+# interface: freedreno OpenGL ES (libEGL_adreno, libGLESv*_adreno, libgallium_dri)
+# and Turnip Vulkan (vulkan.adreno), both ABIs. Replaces the Adreno GL and
 # Vulkan blobs; see msmnile.mk.
 BOARD_MESA3D_USES_MESON_BUILD := true
 BOARD_MESA3D_GALLIUM_DRIVERS := freedreno
 BOARD_MESA3D_VULKAN_DRIVERS := freedreno
+# Installed under the Adreno driver names (libEGL_adreno, vulkan.adreno).
+BOARD_MESA3D_EGL_LIB_SUFFIX := adreno
+BOARD_MESA3D_VK_LIB_SUFFIX_freedreno := adreno
 BOARD_MESA3D_MESON_ARGS := -Dfreedreno-kmds=kgsl -Dandroid-strict=false --wrap-mode=nodownload
 # GPU render stages in Perfetto/AGI (Turnip + freedreno GL), from Mesa's bundled
 # perfetto SDK (subprojects/packagecache), always registered like the stock driver.

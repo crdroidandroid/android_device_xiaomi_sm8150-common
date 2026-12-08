@@ -532,18 +532,19 @@ $(call inherit-product, vendor/xiaomi/sm8150-common/sm8150-common-vendor.mk)
 PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := $(LOCAL_PATH)/sepolicy/tracking_list.yaml
 
 # Graphics: Mesa instead of the Adreno blobs, built from external/mesa (see
-# BoardConfigCommon.mk): freedreno OpenGL ES 3.2 (ro.hardware.egl=mesa) and
-# Turnip Vulkan 1.3 (ro.hardware.vulkan=freedreno). The Adreno GL/Vulkan blobs
+# BoardConfigCommon.mk): freedreno OpenGL ES 3.2 and Turnip Vulkan 1.3, installed
+# under the Adreno names (libEGL_adreno, vulkan.adreno; ro.hardware.egl/vulkan=adreno)
+# and reporting as the Adreno driver (see external/mesa) so games accept the GPU. The Adreno GL/Vulkan blobs
 # are gone from proprietary-files.txt (libadreno_utils there is the open-source one).
 ifeq ($(wildcard external/mesa/android/Android.mk),)
 $(error sm8150-common: OpenGL ES and Vulkan come from Mesa; add raphael-6-12/android_external_mesa as external/mesa)
 endif
 PRODUCT_PACKAGES += \
-    libEGL_mesa \
-    libGLESv1_CM_mesa \
-    libGLESv2_mesa \
+    libEGL_adreno \
+    libGLESv1_CM_adreno \
+    libGLESv2_adreno \
     libgallium_dri \
-    vulkan.freedreno
+    vulkan.adreno
 
 # Built from source: libadreno_utils (gralloc, libc2dcolorconvert) from
 # hardware/qcom-caf/sm8150/display, libgpudataproducer (Perfetto gpu.counters
@@ -553,8 +554,8 @@ PRODUCT_PACKAGES += \
     libgpudataproducer
 
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.hardware.egl=mesa \
-    ro.hardware.vulkan=freedreno
+    ro.hardware.egl=adreno \
+    ro.hardware.vulkan=adreno
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.xml
