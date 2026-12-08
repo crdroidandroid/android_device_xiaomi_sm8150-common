@@ -85,6 +85,7 @@ vendor.audio_hal.in_period_size=144
 vendor.audio.hal.output.suspend.supported=false
 vendor.audio_hal.period_multiplier=3
 vendor.audio_hal.period_size=192
+audio.deep_buffer.media=true
 vendor.audio.hw.aac.encoder=false
 vendor.audio.offload.buffer.size.kb=256
 vendor.audio.offload.gapless.enabled=true
