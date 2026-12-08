@@ -91,7 +91,17 @@
         <Domain name="telephony" enabled="true" />
     </Settings>
     <Decoders>
-        <MediaCodec name="c2.qti.avc.decoder" type="video/avc">
+        <!-- Non-secure video decoding runs on LineageOS external/v4l2_codec2
+             over the kernel's standard V4L2 decoder node
+             (hardware/qcom-caf/sm8150/media/c2-v4l2). The limits and
+             performance points are the QTI ones: same firmware. The c2.qti
+             and OMX.qcom names stay as aliases for apps that ask for them by
+             name. The QTI Codec2 service only serves the .secure decoders
+             and the encoders c2.sm8150 does not cover. -->
+        <MediaCodec name="c2.v4l2.avc.decoder" type="video/avc">
+            <Alias name="c2.qti.avc.decoder" />
+            <Alias name="c2.qti.avc.decoder.low_latency" />
+            <Alias name="OMX.qcom.video.decoder.avc.low_latency" />
             <Alias name="OMX.qcom.video.decoder.avc" />
             <Limit name="size" min="96x96" max="4096x4096" />
             <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
@@ -101,26 +111,6 @@
             <Limit name="bitrate" range="1-220000000" />
             <Limit name="frame-rate" range="1-480" />
             <Limit name="concurrent-instances" max="16" />
-            <Limit name="performance-point-4096x2304" value="60" />
-            <Limit name="performance-point-4096x2160" value="96" />
-            <Limit name="performance-point-3840x2160" value="120" />
-            <Limit name="performance-point-1920x1088" range="480" />
-            <Limit name="performance-point-1920x1088" range="240" />
-            <Limit name="performance-point-1280x720" value="480" />
-            <Feature name="adaptive-playback" />
-            <Feature name="can-swap-width-height" value="1" />
-        </MediaCodec>
-        <MediaCodec name="c2.qti.avc.decoder.low_latency" type="video/avc">
-            <Alias name="OMX.qcom.video.decoder.avc.low_latency" />
-            <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
-            <Limit name="alignment" value="2x2" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" range="1-1958400" />
-            <Limit name="bitrate" range="1-110000000" />
-            <Limit name="frame-rate" range="1-480" />
-            <Limit name="concurrent-instances" max="16" />
-            <Feature name="low-latency" />
             <Limit name="performance-point-4096x2304" value="60" />
             <Limit name="performance-point-4096x2160" value="96" />
             <Limit name="performance-point-3840x2160" value="120" />
@@ -147,7 +137,10 @@
             <Feature name="secure-playback" required="true" />
             <Feature name="can-swap-width-height" value="1" />
         </MediaCodec>
-        <MediaCodec name="c2.qti.hevc.decoder" type="video/hevc" >
+        <MediaCodec name="c2.v4l2.hevc.decoder" type="video/hevc" >
+            <Alias name="c2.qti.hevc.decoder" />
+            <Alias name="c2.qti.hevc.decoder.low_latency" />
+            <Alias name="OMX.qcom.video.decoder.hevc.low_latency" />
             <Alias name="OMX.qcom.video.decoder.hevc" />
             <Limit name="size" min="96x96" max="4096x4096" />
             <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
@@ -166,25 +159,6 @@
             <Feature name="adaptive-playback" />
             <Feature name="can-swap-width-height" value="1" />
         </MediaCodec>
-        <MediaCodec name="c2.qti.hevc.decoder.low_latency" type="video/hevc" >
-            <Alias name="OMX.qcom.video.decoder.hevc.low_latency" />
-            <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
-            <Limit name="alignment" value="2x2" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" range="1-1958400" />
-            <Limit name="bitrate" range="1-110000000" />
-            <Limit name="frame-rate" range="1-480" />
-            <Limit name="concurrent-instances" max="16" />
-            <Feature name="low-latency" />
-            <Limit name="performance-point-4096x2304" value="60" />
-            <Limit name="performance-point-4096x2160" value="96" />
-            <Limit name="performance-point-3840x2160" value="120" />
-            <Limit name="performance-point-1920x1088" range="480" />
-            <Limit name="performance-point-1920x1088" range="240" />
-            <Limit name="performance-point-1280x720" value="480" />
-            <Feature name="adaptive-playback" />
-        </MediaCodec>
         <MediaCodec name="c2.qti.hevc.decoder.secure" type="video/hevc" >
             <Alias name="OMX.qcom.video.decoder.hevc.secure" />
             <Limit name="size" min="96x96" max="4096x4096" />
@@ -202,7 +176,8 @@
             <Feature name="secure-playback" required="true" />
             <Feature name="can-swap-width-height" value="1" />
         </MediaCodec>
-        <MediaCodec name="c2.qti.vp8.decoder" type="video/x-vnd.on2.vp8" >
+        <MediaCodec name="c2.v4l2.vp8.decoder" type="video/x-vnd.on2.vp8" >
+            <Alias name="c2.qti.vp8.decoder" />
             <Alias name="OMX.qcom.video.decoder.vp8" />
             <Limit name="size" min="96x96" max="4096x4096" />
             <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
@@ -220,7 +195,8 @@
             <Feature name="adaptive-playback" />
             <Feature name="can-swap-width-height" value="1" />
         </MediaCodec>
-        <MediaCodec name="c2.qti.vp9.decoder" type="video/x-vnd.on2.vp9" >
+        <MediaCodec name="c2.v4l2.vp9.decoder" type="video/x-vnd.on2.vp9" >
+            <Alias name="c2.qti.vp9.decoder" />
             <Alias name="OMX.qcom.video.decoder.vp9" />
             <Limit name="size" min="96x96" max="4096x4096" />
             <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
@@ -255,45 +231,6 @@
             <Feature name="adaptive-playback" />
             <Feature name="secure-playback" required="true" />
             <Feature name="can-swap-width-height" value="1" />
-        </MediaCodec>
-        <!-- LineageOS external/v4l2_codec2 on the kernel's standard V4L2
-             decoder node (hardware/qcom-caf/sm8150/media/c2-v4l2). The
-             components advertise rank 128, which would put them ahead of the
-             QTI decoders (256); rank 384 keeps the QTI decoders the default
-             and these ahead of the software ones (512). Same firmware, so the
-             same instance limits. No performance points: not measured. -->
-        <MediaCodec name="c2.v4l2.avc.decoder" type="video/avc" rank="384">
-            <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" />
-            <Limit name="alignment" value="2x2" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" range="1-3916800" />
-            <Limit name="bitrate" range="1-220000000" />
-            <Limit name="frame-rate" range="1-480" />
-            <Limit name="concurrent-instances" max="16" />
-            <Feature name="adaptive-playback" />
-        </MediaCodec>
-        <MediaCodec name="c2.v4l2.hevc.decoder" type="video/hevc" rank="384">
-            <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" />
-            <Limit name="alignment" value="2x2" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" range="1-3916800" />
-            <Limit name="bitrate" range="1-220000000" />
-            <Limit name="frame-rate" range="1-480" />
-            <Limit name="concurrent-instances" max="16" />
-            <Feature name="adaptive-playback" />
-        </MediaCodec>
-        <MediaCodec name="c2.v4l2.vp9.decoder" type="video/x-vnd.on2.vp9" rank="384">
-            <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" />
-            <Limit name="alignment" value="2x2" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" range="1-3916800" />
-            <Limit name="bitrate" range="1-220000000" />
-            <Limit name="frame-rate" range="1-480" />
-            <Limit name="concurrent-instances" max="6" />
-            <Feature name="adaptive-playback" />
         </MediaCodec>
     </Decoders>
 

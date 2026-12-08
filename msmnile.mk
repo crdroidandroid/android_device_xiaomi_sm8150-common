@@ -328,8 +328,8 @@ PRODUCT_PACKAGES += \
 
 # Codec2 decoders from LineageOS external/v4l2_codec2 on the kernel's standard
 # V4L2 decoder node /dev/video8, served over HIDL as default3
-# (hardware/qcom-caf/sm8150/media/c2-v4l2). Ranked after the QTI decoders in
-# media_codecs_c2.xml.
+# (hardware/qcom-caf/sm8150/media/c2-v4l2). These are the non-secure decoders;
+# media_codecs_c2.xml aliases the c2.qti/OMX.qcom names to them.
 PRODUCT_SOONG_NAMESPACES += external/v4l2_codec2
 
 PRODUCT_PACKAGES += \
@@ -340,6 +340,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.decode_concurrent_instances=16 \
     ro.vendor.v4l2_codec2.decoder.supported.h264=true \
     ro.vendor.v4l2_codec2.decoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp8=true \
     ro.vendor.v4l2_codec2.decoder.supported.vp9=true
 
 # Give Codec2 clients a bufferpool-backed gralloc pool (ION, GRALLOC,
