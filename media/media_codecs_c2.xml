@@ -242,9 +242,8 @@
     <Encoders>
         <!-- In-tree Codec2 encoders (hardware/qcom-caf/sm8150/media/c2-venc).
              The QTI Codec2 service is gone; the c2.qti and OMX.qcom AVC and
-             HEVC encoder names are aliases of these. VP8 encoding falls back
-             to c2.android.vp8.encoder; HEIC capture uses the HEVC encoder
-             with a tile grid. -->
+             HEVC encoder names are aliases of these. HEIC capture uses the
+             HEVC encoder in CQ mode with a 512x512 tile grid. -->
         <MediaCodec name="c2.sm8150.avc.encoder" type="video/avc">
             <Alias name="c2.qti.avc.encoder" />
             <Alias name="OMX.qcom.video.encoder.avc" />
@@ -268,6 +267,20 @@
             <Limit name="blocks-per-second" min="24" max="2073600" />
             <Limit name="bitrate" range="4096-160000000" />
             <Limit name="frame-rate" range="1-480" />
+            <Limit name="concurrent-instances" max="16" />
+            <Limit name="quality" range="0-100" default="80" />
+            <Feature name="bitrate-modes" value="VBR,CBR,CQ" />
+        </MediaCodec>
+        <MediaCodec name="c2.sm8150.vp8.encoder" type="video/x-vnd.on2.vp8">
+            <Alias name="c2.qti.vp8.encoder" />
+            <Alias name="OMX.qcom.video.encoder.vp8" />
+            <Limit name="size" min="96x96" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="block-count" range="36-36864" />
+            <Limit name="blocks-per-second" min="24" max="2073600" />
+            <Limit name="bitrate" range="4096-74000000" />
+            <Limit name="frame-rate" range="1-60" />
             <Limit name="concurrent-instances" max="16" />
             <Feature name="bitrate-modes" value="VBR,CBR" />
         </MediaCodec>
