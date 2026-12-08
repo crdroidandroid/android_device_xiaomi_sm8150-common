@@ -555,15 +555,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.xml
 
 # C2D: the open-source libC2D2 (hardware/qcom-caf/sm8150/media/libc2d2, Vulkan
-# compute on Turnip, both ABIs) instead of the Adreno C2D blobs. The QTI Codec2
-# service uses it to convert decoder output for ByteBuffer clients; its 32-bit
-# seccomp policy must allow the scheduler calls Turnip makes, so the media
-# repo's codec2.vendor.ext-arm.policy replaces the prebuilt one.
+# compute on Turnip, both ABIs) instead of the Adreno C2D blobs. The
+# sm8150-c2-venc encoders use it through libc2dcolorconvert.
 ifeq ($(wildcard hardware/qcom-caf/sm8150/media/libc2d2/Android.bp),)
 $(error sm8150-common: C2D comes from raphael-6-12/android_hardware_qcom_media_sm8150 (libc2d2); update hardware/qcom-caf/sm8150/media)
 endif
 PRODUCT_PACKAGES += \
     libC2D2
-
-PRODUCT_COPY_FILES += \
-    hardware/qcom-caf/sm8150/media/conf_files/msmnile/codec2.vendor.ext-arm.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext-arm.policy

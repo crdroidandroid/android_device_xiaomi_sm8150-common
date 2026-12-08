@@ -408,22 +408,6 @@ vendor/lib64/libmmosal.so;MODULE_SUFFIX=_vendor
 # Media - from kebab
 system_ext/lib64/libmmparser_lite.so|afd7b441e1bce732c14f5f8f49821d43bb2ee791
 
-# Media (Codec2) - from haydn - V816.0.18.0.UKKMIXM
-vendor/bin/hw/vendor.qti.media.c2@1.0-service
-vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
-vendor/etc/media/video_system_specs.json
-vendor/etc/seccomp_policy/codec2.vendor.base-arm.policy
-vendor/etc/vintf/manifest/c2_manifest_vendor.xml
-vendor/etc/video_system_specs.json
-vendor/lib/libqc2vppfilter.so;DISABLE_DEPS
-vendor/lib/libqcodec2_base.so
-vendor/lib/libqcodec2_basecodec.so
-vendor/lib/libqcodec2_core.so
-vendor/lib/libqcodec2_hooks.so
-vendor/lib/libqcodec2_platform.so
-vendor/lib/libqcodec2_utils.so
-vendor/lib/libqcodec2_v4l2codec.so
-
 # Media configs
 vendor/etc/media_profiles_vendor.xml:vendor/etc/media_profiles_V1_0.xml
 
