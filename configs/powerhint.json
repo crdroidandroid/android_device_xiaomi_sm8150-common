@@ -178,9 +178,10 @@
             ],
             "Values": [
                 "3",
-                "4"
+                "4",
+                "6"
             ],
-            "DefaultIndex": 1,
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
@@ -593,7 +594,7 @@
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinLevel",
             "Duration": 0,
-            "Value": "3"
+            "Value": "4"
         },
         {
             "PowerHint": "GAME",
