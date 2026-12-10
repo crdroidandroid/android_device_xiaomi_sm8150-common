@@ -146,7 +146,7 @@
             <Alias name="OMX.qcom.video.decoder.hevc.low_latency" />
             <Alias name="OMX.qcom.video.decoder.hevc" />
             <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
+            <Limit name="block-count" range="36-34816" /> <!--level 5.2 MaxLumaPs 8912896-->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" range="1-3916800" />
@@ -166,7 +166,7 @@
             <Alias name="c2.qti.hevc.decoder.secure" />
             <Alias name="OMX.qcom.video.decoder.hevc.secure" />
             <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
+            <Limit name="block-count" range="36-34816" /> <!--level 5.2 MaxLumaPs 8912896-->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" min="24" max="2073600" />
@@ -203,7 +203,7 @@
             <Alias name="c2.qti.vp9.decoder" />
             <Alias name="OMX.qcom.video.decoder.vp9" />
             <Limit name="size" min="96x96" max="4096x4096" />
-            <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
+            <Limit name="block-count" range="36-34816" /> <!--level 5.2 MaxLumaPs 8912896-->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" range="1-3916800" />
@@ -223,7 +223,7 @@
             <Alias name="c2.qti.vp9.decoder.secure" />
             <Alias name="OMX.qcom.video.decoder.vp9.secure" />
             <Limit name="size" min="96x96" max="4096x2304" />
-            <Limit name="block-count" range="36-36864" /> <!--max-spatial: 4096x2304 -->
+            <Limit name="block-count" range="36-34816" /> <!--level 5.2 MaxLumaPs 8912896-->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" min="24" max="2073600" />
@@ -263,7 +263,7 @@
             <Limit name="size" min="96x96" max="4096x4096" />
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
-            <Limit name="block-count" range="36-36864" />
+            <Limit name="block-count" range="36-34816" /> <!--level 5.2 MaxLumaPs 8912896-->
             <Limit name="blocks-per-second" min="24" max="2073600" />
             <Limit name="bitrate" range="4096-160000000" />
             <Limit name="frame-rate" range="1-480" />
