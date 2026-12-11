@@ -142,9 +142,11 @@ parallel_restorecon_dir /sys/devices/platform/soc
 /dev/at_usb0              0640   radio      radio
 /dev/at_mdm0              0640   radio      radio
 /dev/video*               0660   system     camera
-# msm_vidc standard V4L2 decoder, for the v4l2_codec2 service. It runs without
-# the camera group so its /dev/video0-9 probe cannot open the camera nodes.
+# msm_vidc standard V4L2 decoder and encoder, for the v4l2_codec2 service. It
+# runs without the camera group so its /dev/video0-9 probe cannot open the
+# camera nodes.
 /dev/video8               0660   system     mediacodec
+/dev/video9               0660   system     mediacodec
 /dev/cvp*                 0660   system     camera
 /dev/media*               0660   system     camera
 /dev/v4l-subdev*          0660   system     camera
