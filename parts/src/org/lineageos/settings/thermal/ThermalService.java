@@ -52,10 +52,12 @@ public class ThermalService extends Service {
     // load, so a throttle lasts at least GUARD_HOLD_MS and is lifted only once
     // the zones have stayed at or below GUARD_COOL for GUARD_COOL_MS; without
     // that the guard flipped profiles every half second and never took hold.
-    // The same swings are why GUARD_HOT sits well below 85 C: one poll can
-    // land 25-30 C higher than the last.
-    private static final int GUARD_HOT = 75000;
-    private static final int GUARD_CRIT = 80000;
+    // The same swings are why GUARD_HOT sits below 85 C: one poll can land
+    // 25-30 C higher than the last. At 75/80 C the guard held gold/prime at
+    // 1.71-2.02 GHz for whole game matches (CODM lagged in fights), so it
+    // trips at 80 C and only caps hard at 88 C, well under the tsens trips.
+    private static final int GUARD_HOT = 80000;
+    private static final int GUARD_CRIT = 88000;
     private static final int GUARD_COOL = 65000;
     private static final int GUARD_WARM = 55000;
     // GPU zones: the only GPU cap at hand is mi_thermald's extreme profile,
@@ -127,10 +129,11 @@ public class ThermalService extends Service {
             final int gpu = readMaxZoneTemp(mGpuZones, 0);
             final long now = SystemClock.uptimeMillis();
             guardGpu(gpu, now);
-            // Lifting the last step needs the zones cooler: at 2.02 GHz a
-            // 4-core load sits near 60 C, and lifting from there sent the
-            // zones to 80 C in two seconds.
-            final int cool = mLevel == 1 ? GUARD_WARM : GUARD_COOL;
+            // Every step, the last one included, is lifted once the zones
+            // have stayed at or below GUARD_COOL. Holding the 2.02 GHz step
+            // until 55 C kept it on for whole game matches; a load that heats
+            // the zones back past GUARD_HOT is capped again after the hold.
+            final int cool = GUARD_COOL;
             if (max > cool) {
                 mCoolSince = 0;
             } else if (mCoolSince == 0) {
