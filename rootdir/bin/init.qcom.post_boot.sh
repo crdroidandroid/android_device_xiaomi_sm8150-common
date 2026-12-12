@@ -66,7 +66,9 @@ configure_zram() {
 configure_memory() {
     configure_zram
     write /proc/sys/vm/swappiness 100
-    write /proc/sys/vm/watermark_scale_factor 10
+    # 10 woke kswapd too late: game allocation bursts fell into direct
+    # reclaim and lmkd kill storms that stalled CODM for seconds.
+    write /proc/sys/vm/watermark_scale_factor 100
     for ra in /sys/block/dm-*/queue/read_ahead_kb; do
         write $ra 512
     done

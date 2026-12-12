@@ -59,6 +59,12 @@ public class ThermalService extends Service {
     private static final int GUARD_HOT = 80000;
     private static final int GUARD_CRIT = 88000;
     private static final int GUARD_COOL = 65000;
+    // Easing looks at the mean of the last GUARD_AVG_SAMPLES polls (5 s), not
+    // every poll: under a game the zones sit at 66-78 C behind a 1.71 GHz cap
+    // with single polls swinging 25 C, so "every poll at or below 65 C" never
+    // happened and CODM matches ran capped (46-57 fps) from start to end.
+    private static final int GUARD_EASE = 72000;
+    private static final int GUARD_AVG_SAMPLES = 10;
     private static final int GUARD_WARM = 55000;
     // GPU zones: the only GPU cap at hand is mi_thermald's extreme profile,
     // which also clamps the CPUs, so it is kept for a GPU that is really hot.
@@ -76,14 +82,15 @@ public class ThermalService extends Service {
     // normal profile reached 85 C under AnTuTu too.
     private static final String CPU_GUARD = "/sys/class/thermal/thermal_message/cpu_guard";
     private static final int[] GUARD_CPUS = { 4, 7 };
-    // Cap ladder, one step per decision. A hot reading enters at 1.71 GHz
-    // (holds a 4-core burst near 57 C), 80 C goes straight to 1.29 GHz, and
-    // a throttle that stays hot steps further down. Release is one step at a
-    // time: lifting a 1.71 GHz cap in one go put the prime back at 2.84 GHz
+    // Cap ladder, one step per decision. A hot reading enters at 2.02 GHz,
+    // 88 C goes straight to 1.29 GHz, and a throttle steps further down only
+    // while the zones stay at or above GUARD_HOT for GUARD_STEP_MS in a row
+    // (one 80 C spike under an old cap used to drop it to 1.29 GHz at once).
+    // Release is one step at a time: lifting a 1.71 GHz cap in one go put the prime back at 2.84 GHz
     // and the zones went 52 -> 82 C within two seconds.
     private static final int CAP_NONE = 9999999;
     private static final int[] CAPS = { CAP_NONE, 2016000, 1708800, 1286400 };
-    private static final int LEVEL_HOT = 2;
+    private static final int LEVEL_HOT = 1;
     private static final int LEVEL_CRIT = 3;
     private static final long GUARD_STEP_MS = 2000;
     private static final long GUARD_AFTER_MS = 60000;
@@ -101,6 +108,10 @@ public class ThermalService extends Service {
     private long mChangedAt;
     private long mReleasedAt = -GUARD_AFTER_MS;
     private long mCoolSince;
+    private long mHotSince;
+    private final int[] mRecent = new int[GUARD_AVG_SAMPLES];
+    private int mRecentCount;
+    private int mRecentPos;
     private ThermalUtils mThermalUtils;
     private final List<String> mCpuZones = new ArrayList<>();
     private final List<String> mGpuZones = new ArrayList<>();
@@ -130,14 +141,27 @@ public class ThermalService extends Service {
             final long now = SystemClock.uptimeMillis();
             guardGpu(gpu, now);
             // Every step, the last one included, is lifted once the zones
-            // have stayed at or below GUARD_COOL. Holding the 2.02 GHz step
+            // have stayed at or below GUARD_COOL, or their 5 s mean at or
+            // below GUARD_EASE, for GUARD_COOL_MS. Holding the 2.02 GHz step
             // until 55 C kept it on for whole game matches; a load that heats
             // the zones back past GUARD_HOT is capped again after the hold.
-            final int cool = GUARD_COOL;
-            if (max > cool) {
+            mRecent[mRecentPos] = max;
+            mRecentPos = (mRecentPos + 1) % GUARD_AVG_SAMPLES;
+            if (mRecentCount < GUARD_AVG_SAMPLES) mRecentCount++;
+            long sum = 0;
+            for (int i = 0; i < mRecentCount; i++) sum += mRecent[i];
+            final int avg = (int) (sum / mRecentCount);
+            final boolean cool = max <= GUARD_COOL
+                    || (mRecentCount == GUARD_AVG_SAMPLES && avg <= GUARD_EASE);
+            if (!cool) {
                 mCoolSince = 0;
             } else if (mCoolSince == 0) {
                 mCoolSince = now;
+            }
+            if (max < GUARD_HOT) {
+                mHotSince = 0;
+            } else if (mHotSince == 0) {
+                mHotSince = now;
             }
             if (max >= GUARD_HOT) {
                 int level = mLevel;
@@ -145,7 +169,8 @@ public class ThermalService extends Service {
                     level = Math.max(level, LEVEL_CRIT);
                 } else if (level < LEVEL_HOT) {
                     level = LEVEL_HOT;
-                } else if (now - mChangedAt >= GUARD_STEP_MS) {
+                } else if (now - mHotSince >= GUARD_STEP_MS
+                        && now - mChangedAt >= GUARD_STEP_MS) {
                     // Still hot after a step: go one lower.
                     level = Math.min(level + 1, LEVEL_CRIT);
                 }
@@ -164,7 +189,8 @@ public class ThermalService extends Service {
                     mThrottled = false;
                     Log.i(TAG, "guard: " + max + " mC, caps lifted");
                 } else {
-                    Log.i(TAG, "guard: " + max + " mC, easing gold/prime to " + CAPS[mLevel]);
+                    Log.i(TAG, "guard: " + max + " mC (avg " + avg + "), easing gold/prime to "
+                            + CAPS[mLevel]);
                 }
             }
             final boolean watch = mThrottled || mGpuHot || max >= GUARD_WARM
