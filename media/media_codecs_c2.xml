@@ -241,6 +241,35 @@
             <Feature name="secure-playback" required="true" />
             <Feature name="can-swap-width-height" value="1" />
         </MediaCodec>
+        <MediaCodec name="c2.v4l2.mpeg2.decoder" type="video/mpeg2" >
+            <Alias name="c2.qti.mpeg2.decoder" />
+            <Alias name="OMX.qcom.video.decoder.mpeg2" />
+            <Limit name="size" min="96x96" max="1920x1088" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" min="36" max="244800" />
+            <Limit name="bitrate" range="1-40000000" />
+            <Limit name="frame-rate" range="1-30" />
+            <Limit name="concurrent-instances" max="16" />
+            <Limit name="performance-point-1920x1080" value="30" />
+            <Feature name="adaptive-playback" />
+            <Feature name="can-swap-width-height" value="1" />
+        </MediaCodec>
+        <MediaCodec name="c2.v4l2.mpeg2.decoder.secure" type="video/mpeg2" >
+            <Alias name="c2.qti.mpeg2.decoder.secure" />
+            <Alias name="OMX.qcom.video.decoder.mpeg2.secure" />
+            <Limit name="size" min="96x96" max="1920x1088" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" min="36" max="244800" />
+            <Limit name="bitrate" range="1-40000000" />
+            <Limit name="frame-rate" range="1-30" />
+            <Limit name="concurrent-instances" max="2" />
+            <Limit name="performance-point-1920x1080" value="30" />
+            <Feature name="adaptive-playback" />
+            <Feature name="secure-playback" required="true" />
+            <Feature name="can-swap-width-height" value="1" />
+        </MediaCodec>
     </Decoders>
 
     <Encoders>
