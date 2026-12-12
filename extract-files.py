@@ -18,14 +18,25 @@ from extract_utils.main import (
 )
 
 def hwdap_parameterized_off(ctx, file, file_path, *args, **kwargs):
-    # QdspDriver::QdspDriver() sets "hard bypass supported" with mov.w r6, #0x100. With 0, init() picks
-    # parameterized OFF: the DAP module stays enabled, off = neutral parameters, and every output change
-    # re-commits the current on/off set (hard bypass only switched the module on the current device).
+    # 1. QdspDriver::QdspDriver() sets "hard bypass supported" with mov.w r6, #0x100. With 0, init() picks
+    #    parameterized OFF: the DAP module stays enabled, off = the DMS's neutral set (device 0), and every
+    #    output change re-commits the current on/off set (hard bypass only switched the module on the current
+    #    device).
+    # 2. The DMS's off set keeps the regulator (aron) on and only clears arde. A hook in QdspDriver::setParam
+    #    (0xb1c6: bl 0xbea8) stores device-0 arde into aron instead, so "off" switches the regulator off too.
+    #    The hook code replaces QdspDriver::setPreferredOffType (0xbea4, now "return 0"; only reached through
+    #    effect param 0x13). Assembly source: raphael-6-12/notes tools/dolby/hwdap_regoff.s.
     with open(file_path, 'rb') as f:
         data = bytearray(f.read())
-    old, new = bytes.fromhex('4ff48076'), bytes.fromhex('4ff00006')
-    assert data.count(old) == 1 and data.index(old) == 0x9356, file_path
-    data[0x9356:0x935A] = new
+    for off, old, new in (
+        (0x9356, '4ff48076', '4ff00006'),
+        (0xA1C6, '1546cdf818b0', '00f06ffe00bf'),
+        (0xAEA4, 'b0b582b0', '00207047'),
+    ):
+        assert data[off:off + len(old) // 2] == bytes.fromhex(old), (file_path, hex(off))
+        data[off:off + len(new) // 2] = bytes.fromhex(new)
+    hook = bytes.fromhex('1546cdf818b0bbf1000f09d140f6f70cc0f2010c654503d140f6f405c0f201057047')
+    data[0xAEA8:0xAEA8 + len(hook)] = hook
     with open(file_path, 'wb') as f:
         f.write(data)
 
