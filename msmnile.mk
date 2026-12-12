@@ -348,7 +348,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.decoder.supported.vp9=true \
     ro.vendor.v4l2_codec2.decoder.supported.h264.secure=true \
     ro.vendor.v4l2_codec2.decoder.supported.hevc.secure=true \
-    ro.vendor.v4l2_codec2.decoder.supported.vp9.secure=true
+    ro.vendor.v4l2_codec2.decoder.supported.vp9.secure=true \
+    ro.vendor.v4l2_codec2.encode_concurrent_instances=16 \
+    ro.vendor.v4l2_codec2.encoder.supported.h264=true
 
 # Give Codec2 clients a bufferpool-backed gralloc pool (ION, GRALLOC,
 # BUFFERQUEUE; the default leaves GRALLOC out). Without a surface CCodec

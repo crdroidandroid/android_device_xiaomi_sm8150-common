@@ -244,11 +244,12 @@
     </Decoders>
 
     <Encoders>
-        <!-- In-tree Codec2 encoders (hardware/qcom-caf/sm8150/media/c2-venc).
-             The QTI Codec2 service is gone; the c2.qti and OMX.qcom AVC and
-             HEVC encoder names are aliases of these. HEIC capture uses the
-             HEVC encoder in CQ mode with a 512x512 tile grid. -->
-        <MediaCodec name="c2.sm8150.avc.encoder" type="video/avc">
+        <!-- AVC: external/v4l2_codec2 on the standard encoder node
+             /dev/video9. HEVC and VP8: in-tree Codec2 encoders
+             (hardware/qcom-caf/sm8150/media/c2-venc) until HEIC (HEVC in CQ
+             mode with a 512x512 tile grid) and VP8 pass on the v4l2 path.
+             The c2.qti and OMX.qcom names are aliases of these. -->
+        <MediaCodec name="c2.v4l2.avc.encoder" type="video/avc">
             <Alias name="c2.qti.avc.encoder" />
             <Alias name="OMX.qcom.video.encoder.avc" />
             <Limit name="size" min="96x96" max="4096x4096" />
@@ -260,6 +261,7 @@
             <Limit name="frame-rate" range="1-480" />
             <Limit name="concurrent-instances" max="16" />
             <Feature name="bitrate-modes" value="VBR,CBR" />
+            <Feature name="region-of-interest" />
         </MediaCodec>
         <MediaCodec name="c2.sm8150.hevc.encoder" type="video/hevc">
             <Alias name="c2.qti.hevc.encoder" />
