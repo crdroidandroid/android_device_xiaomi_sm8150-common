@@ -149,6 +149,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
 endif
 
+# Dolby (hardware DAP: blobs and tuning in vendor/xiaomi/sm8150-common, calibration in raphael's ACDB)
+PRODUCT_PACKAGES += \
+    LunarisDolby
+
 # Device-specific settings
 PRODUCT_PACKAGES += \
     XiaomiParts
@@ -381,6 +385,7 @@ PRODUCT_PACKAGES += \
     LineageDialerOverlayCommon \
     LineageSDKOverlayCommon \
     LineageSettingsOverlayCommon \
+    LunarisDolbyOverlayCommon \
     SettingsOverlayCommon \
     SettingsProviderOverlayCommon \
     SystemUIOverlayCommon \
