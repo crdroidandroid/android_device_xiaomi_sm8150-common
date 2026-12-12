@@ -64,6 +64,10 @@ public class ThermalService extends Service {
     // with single polls swinging 25 C, so "every poll at or below 65 C" never
     // happened and CODM matches ran capped (46-57 fps) from start to end.
     private static final int GUARD_EASE = 72000;
+    // The same swings mean a load that holds the zones at 80-82 C rarely
+    // shows GUARD_STEP_MS of polls all at or above GUARD_HOT, so a 5 s mean
+    // at or above GUARD_HOT_AVG also steps the cap down.
+    private static final int GUARD_HOT_AVG = 78000;
     private static final int GUARD_AVG_SAMPLES = 10;
     private static final int GUARD_WARM = 55000;
     // GPU zones: the only GPU cap at hand is mi_thermald's extreme profile,
@@ -169,8 +173,10 @@ public class ThermalService extends Service {
                     level = Math.max(level, LEVEL_CRIT);
                 } else if (level < LEVEL_HOT) {
                     level = LEVEL_HOT;
-                } else if (now - mHotSince >= GUARD_STEP_MS
-                        && now - mChangedAt >= GUARD_STEP_MS) {
+                } else if (now - mChangedAt >= GUARD_STEP_MS
+                        && (now - mHotSince >= GUARD_STEP_MS
+                            || (mRecentCount == GUARD_AVG_SAMPLES
+                                && avg >= GUARD_HOT_AVG))) {
                     // Still hot after a step: go one lower.
                     level = Math.min(level + 1, LEVEL_CRIT);
                 }
