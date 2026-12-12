@@ -4,6 +4,6 @@ hal_server_domain(hal_dms_default, hal_dms)
 type hal_dms_default_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(hal_dms_default)
 
-# Settings database (/data/vendor/dolby)
-allow hal_dms_default vendor_data_file:dir create_dir_perms;
-allow hal_dms_default vendor_data_file:file create_file_perms;
+# Settings database and dax-extra.xml (/data/vendor/dolby)
+allow hal_dms_default vendor_dolby_data_file:dir rw_dir_perms;
+allow hal_dms_default vendor_dolby_data_file:file create_file_perms;

@@ -23,3 +23,6 @@ type vendor_public_adsprpcd_file, file_type;
 type vendor_sensor_log_data_file, file_type, data_file_type;
 
 type vendor_thermal_data_file, file_type, data_file_type;
+
+# Dolby DMS settings
+type vendor_dolby_data_file, file_type, data_file_type;

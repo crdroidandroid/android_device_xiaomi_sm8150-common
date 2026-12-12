@@ -87,6 +87,10 @@ on post-fs-data
     chmod 0644 /dev/elliptic1
     mkdir /data/vendor/misc/display 0771 system system
     mkdir /data/vendor/nfc 0770 nfc nfc
+    # Dolby DMS settings: also relabel a directory made before it had its
+    # own type
+    mkdir /data/vendor/dolby 0770 media media
+    restorecon_recursive /data/vendor/dolby
     chmod 666 /sys/class/drm/card0-DSI-1/disp_count
     chown system system /sys/class/drm/card0-DSI-1/dim_alpha
     chown system system /sys/class/drm/card0-DSI-1/fod_ui_ready
