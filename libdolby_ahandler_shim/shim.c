@@ -26,6 +26,8 @@
 typedef void (*deliver_fn)(void *self, const void *msg);
 typedef void (*status_fn)(void *self, bool *d, uint32_t *w, int64_t *us);
 
+// dolby_onmsg is written before dolby_vptr is published (release) and only
+// read after it is seen (acquire); racing first calls store the same values.
 static deliver_fn real_deliver, dolby_onmsg;
 static status_fn real_status;
 static void *dolby_vptr;
@@ -52,11 +54,15 @@ static bool is_dolby(void *self) {
 __attribute__((visibility("default")))
 void _ZN7android8AHandler14deliverMessageERKNS_2spINS_8AMessageEEE(void *self, const void *msg) {
     if (is_dolby(self)) { dolby_onmsg(self, msg); return; }
-    real_deliver(self, msg);
+    if (real_deliver) real_deliver(self, msg);
 }
 
 __attribute__((visibility("default")))
 void _ZN7android8AHandler17getDeliveryStatusERbRjRl(void *self, bool *d, uint32_t *w, int64_t *us) {
     if (is_dolby(self)) { *d = false; *w = 0; *us = 0; return; }
-    real_status(self, d, w, us);
+    if (real_status) {
+        real_status(self, d, w, us);
+    } else {
+        *d = false; *w = 0; *us = 0;
+    }
 }
