@@ -1,0 +1,17 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Loaded by the Dolby DMS (vendor.dolby.hardware.dms@2.0-service, add_needed in
+// extract-files.py): runs Dolby's pre-Android-14 AHandler subclass on the
+// current libstagefright_foundation. See shim.c.
+cc_library_shared {
+    name: "libdolby_ahandler_shim",
+    vendor: true,
+    srcs: ["shim.c"],
+    shared_libs: ["libdl"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
