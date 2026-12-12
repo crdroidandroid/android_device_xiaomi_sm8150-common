@@ -130,6 +130,23 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/audio/,$(TARGET_COPY_OUT_VENDOR)/etc)
 
+# Dolby Codec2 decoders and spatial audio from hardware/dolby. The Dolby
+# effect, DMS and LunarisDolby are the hardware DAP's (above and in
+# vendor/xiaomi/sm8150-common), so take only the decoders and the
+# spatializer. Spatial audio plays on the policy's spatializer output,
+# without head tracking (no head tracker sensor). Our Codec2 stores set up
+# their own buffers, so leave the Dolby Codec2 props out.
+ifeq ($(TARGET_USES_DOLBY),true)
+TARGET_DOLBY_CODECS_ONLY := true
+TARGET_DOLBY_HEAD_TRACKING := false
+TARGET_DOLBY_CODEC2_PROPS := false
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/media/media_codecs_dolby.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
+
+$(call inherit-product, hardware/dolby/dolby.mk)
+endif
+
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \

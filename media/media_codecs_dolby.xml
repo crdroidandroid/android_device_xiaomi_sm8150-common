@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+
+     Only installed with TARGET_USES_DOLBY: lists the Dolby AC-3/E-AC-3/AC-4
+     decoders served by hardware/dolby's Codec2 store ("default1"). The
+     platform decoders and encoders stay in media_codecs_c2.xml.
+-->
+<MediaCodecs>
+    <Include href="media_codecs_dolby_audio.xml" />
+</MediaCodecs>

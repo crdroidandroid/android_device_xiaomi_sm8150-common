@@ -45,6 +45,8 @@
         <library name="qcvirt" path="libqcvirt.so"/>
         <library name="qcreverb" path="libqcreverb.so"/>
         <library name="dap" path="libhwdap.so"/>
+        <!-- hardware/dolby (TARGET_USES_DOLBY): libspatialaudio without head tracking -->
+        <library name="spatializer" path="libspatialaudio_noht.so"/>
     </libraries>
     <effects>
         <effectProxy name="bassboost" library="proxy" uuid="14804144-a5ee-4d24-aa88-0002a5d5c51b">
@@ -93,6 +95,7 @@
         <effect name="audiosphere" library="audiosphere" uuid="184e62ab-2d19-4364-9d1b-c0a40733866c"/>
         <effect name="shoebox" library="shoebox" uuid="1eab784c-1a36-4b2a-b7fc-e34c44cab89e"/>
         <effect name="dap" library="dap" uuid="9d4921da-8225-4f29-aefa-39537a04bcaa"/>
+        <effect name="spatializer" library="spatializer" uuid="cc4677de-ff72-11eb-9a03-0242ac130003"/>
     </effects>
     <postprocess>
         <stream type="music">
