@@ -244,10 +244,8 @@
     </Decoders>
 
     <Encoders>
-        <!-- AVC: external/v4l2_codec2 on the standard encoder node
-             /dev/video9. HEVC and VP8: in-tree Codec2 encoders
-             (hardware/qcom-caf/sm8150/media/c2-venc) until HEIC (HEVC in CQ
-             mode with a 512x512 tile grid) and VP8 pass on the v4l2 path.
+        <!-- external/v4l2_codec2 on the standard encoder node /dev/video9.
+             HEIC is HEVC in CQ mode with the firmware's 512x512 tile grid.
              The c2.qti and OMX.qcom names are aliases of these. -->
         <MediaCodec name="c2.v4l2.avc.encoder" type="video/avc">
             <Alias name="c2.qti.avc.encoder" />
@@ -262,8 +260,10 @@
             <Limit name="concurrent-instances" max="16" />
             <Feature name="bitrate-modes" value="VBR,CBR" />
             <Feature name="region-of-interest" />
+            <Feature name="intra-refresh" />
+            <Feature name="qp-bounds" />
         </MediaCodec>
-        <MediaCodec name="c2.sm8150.hevc.encoder" type="video/hevc">
+        <MediaCodec name="c2.v4l2.hevc.encoder" type="video/hevc">
             <Alias name="c2.qti.hevc.encoder" />
             <Alias name="OMX.qcom.video.encoder.hevc" />
             <Limit name="size" min="96x96" max="4096x4096" />
@@ -276,8 +276,23 @@
             <Limit name="concurrent-instances" max="16" />
             <Limit name="quality" range="0-100" default="80" />
             <Feature name="bitrate-modes" value="VBR,CBR,CQ" />
+            <Feature name="intra-refresh" />
+            <Feature name="qp-bounds" />
+            <Feature name="region-of-interest" />
         </MediaCodec>
-        <MediaCodec name="c2.sm8150.vp8.encoder" type="video/x-vnd.on2.vp8">
+        <MediaCodec name="c2.v4l2.heic.encoder" type="image/vnd.android.heic">
+            <Alias name="c2.qti.heic.encoder" />
+            <Limit name="size" min="96x96" max="8192x8192" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="block-count" range="36-138240" />
+            <Limit name="blocks-per-second" min="24" max="2073600" />
+            <Limit name="frame-rate" range="1-480" />
+            <Limit name="concurrent-instances" max="6" />
+            <Limit name="quality" range="0-100" default="80" />
+            <Feature name="bitrate-modes" value="CQ" />
+        </MediaCodec>
+        <MediaCodec name="c2.v4l2.vp8.encoder" type="video/x-vnd.on2.vp8">
             <Alias name="c2.qti.vp8.encoder" />
             <Alias name="OMX.qcom.video.encoder.vp8" />
             <Limit name="size" min="96x96" max="4096x4096" />
@@ -289,6 +304,7 @@
             <Limit name="frame-rate" range="1-60" />
             <Limit name="concurrent-instances" max="16" />
             <Feature name="bitrate-modes" value="VBR,CBR" />
+            <Feature name="intra-refresh" />
         </MediaCodec>
     </Encoders>
 </Included>

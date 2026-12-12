@@ -341,16 +341,9 @@ PRODUCT_PACKAGES += \
     media_codecs_c2.xml \
     media_codecs_performance_c2.xml
 
-# Codec2 AVC/HEVC encoders built on the QTI V4L2 engine
-# (hardware/qcom-caf/sm8150/media/c2-venc). The prebuilt QTI Codec2 encoders
-# fail off the camera path: AVC cannot take composited RGBA surfaces (screen
-# recording) and HEVC fails before its first frame. media_codecs_c2.xml lists
-# these ahead of the QTI entries.
-PRODUCT_PACKAGES += \
-    sm8150-c2-venc-service
-
-# Codec2 decoders from LineageOS external/v4l2_codec2 on the kernel's standard
-# V4L2 decoder node /dev/video8, served over HIDL as "default"
+# Codec2 decoders and encoders from LineageOS external/v4l2_codec2 on the
+# kernel's standard V4L2 nodes /dev/video8 (decoder) and /dev/video9
+# (encoder), served over HIDL as "default"
 # (hardware/qcom-caf/sm8150/media/c2-v4l2). As the default store it also
 # answers the framework's ION usage mapping, which puts protected input
 # buffers on the secure heap for the .secure decoders. media_codecs_c2.xml
@@ -371,7 +364,10 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.decoder.supported.hevc.secure=true \
     ro.vendor.v4l2_codec2.decoder.supported.vp9.secure=true \
     ro.vendor.v4l2_codec2.encode_concurrent_instances=16 \
-    ro.vendor.v4l2_codec2.encoder.supported.h264=true
+    ro.vendor.v4l2_codec2.encoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.encoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.encoder.supported.heic=true \
+    ro.vendor.v4l2_codec2.encoder.supported.vp8=true
 
 # Give Codec2 clients a bufferpool-backed gralloc pool (ION, GRALLOC,
 # BUFFERQUEUE; the default leaves GRALLOC out). Without a surface CCodec
