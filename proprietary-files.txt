@@ -199,9 +199,7 @@ vendor/lib64/libdlbdsservice.so|6a0ab8578d458141290d4c72717273a3113cbd63
 vendor/lib64/vendor.dolby.hardware.dms@2.0-impl.so|837272d231c9a2de863653c486acf8aee1c04d30
 vendor/lib64/vendor.dolby.hardware.dms@2.0.so|0ca0f1a99ea973b4977a60a8a94b8ddd03635531
 
-# Dolby tuning - Motorola dax-default.xml, from userariii/vendor_motorola-dolby v1.2 (as in crDroid sm8150-common
-# before its NLSound commit)
-vendor/etc/dolby/dax-default.xml|ff6106958d9fec85d1ffd175b219195403bb718c
+# Dolby tuning (dax-default.xml) is device specific: the device tree ships it.
 
 # DPM
 system/framework/tcmclient.jar
