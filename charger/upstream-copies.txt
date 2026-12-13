@@ -4,7 +4,7 @@
 # changed since. After porting a change, update the blob here.
 #
 # copy                                          upstream project                          upstream file                              blob
-health_main.cpp                                 vendor/qcom/opensource/healthd-ext        aidl/main.cpp                              39cd2179b8bfe1f3a6af666876ddc9dc47823a6a
+health_main.cpp                                 vendor/qcom/opensource/healthd-ext        aidl/main.cpp                              cd61e8e982b9582d7161f51d73b8f3fa2258f3ef
 android.hardware.health-service.raphael.rc      vendor/qcom/opensource/healthd-ext        aidl/android.hardware.health-service.qti.rc  a3b434a1ad49f1cb1108d71fb242c55346b3e963
 android.hardware.health-service.raphael.xml     vendor/qcom/opensource/healthd-ext        aidl/android.hardware.health-service.qti.xml 20f277d59592ec9559b8439d569f4fad11a0fd34
 ui/healthd_mode_charger.cpp                     system/core                               healthd/healthd_mode_charger.cpp           b8b77fb76d1cb3b2d18bf2151b4e71ae9aa12357
