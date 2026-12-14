@@ -34,17 +34,6 @@ TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := cortex-a76
 TARGET_CPU_VARIANT_RUNTIME := cortex-a76
 
-TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv8-a
-TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := cortex-a76
-TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a76
-
-# Build mediaserver and drmserver for both ABIs; ro.zygote (zygote64) picks the 64-bit one
-TARGET_DYNAMIC_64_32_DRMSERVER := true
-TARGET_DYNAMIC_64_32_MEDIASERVER := true
-
 # Audio
 AUDIO_FEATURE_ENABLED_GKI := true
 AUDIO_FEATURE_ENABLED_AHAL_EXT := false
