@@ -41,6 +41,26 @@ def hwdap_parameterized_off(ctx, file, file_path, *args, **kwargs):
         f.write(data)
 
 
+def hwdap_parameterized_off_64(ctx, file, file_path, *args, **kwargs):
+    # arm64 port of hwdap_parameterized_off for nabu's lib64 libhwdap (file offset == vaddr):
+    # 1. QdspDriver::QdspDriver(): mov w10, #0x100 -> #0 (hard bypass not supported, parameterized OFF).
+    # 2. QdspDriver::setParam (0xdc08): "mov w20, w2" -> "bl 0xec18", the regulator-off hook.
+    # 3. QdspDriver::setPreferredOffType (0xec10) -> "return 0"; the hook follows it at 0xec18.
+    #    Assembly source: raphael-6-12/notes tools/dolby/hwdap_regoff_arm64.s.
+    with open(file_path, 'rb') as f:
+        data = bytearray(f.read())
+    for off, old, new in (
+        (0xC9B4, '0a208052', '0a008052'),
+        (0xDC08, 'f403022a', '04040094'),
+        (0xEC10, 'fd7bbea9', 'e0031f2a'),
+    ):
+        assert data[off:off + len(old) // 2] == bytes.fromhex(old), (file_path, hex(off))
+        data[off:off + len(new) // 2] = bytes.fromhex(new)
+    hook = bytes.fromhex('c0035fd6f403022af7000035f01e81523000a0729f02106b61000054941e81523400a072c0035fd6')
+    data[0xEC14:0xEC14 + len(hook)] = hook
+    with open(file_path, 'wb') as f:
+        f.write(data)
+
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc': blob_fixup()
         .regex_replace(r'writepid.*', 'task_profiles ProcessCapacityHigh HighPerformance'),
@@ -56,6 +76,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('gettid: 1'),
     'vendor/lib/soundfx/libhwdap.so': blob_fixup()
         .call(hwdap_parameterized_off),
+    'vendor/lib64/soundfx/libhwdap.so': blob_fixup()
+        .call(hwdap_parameterized_off_64),
     'vendor/lib64/mediadrm/libwvdrmengine.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
     'vendor/lib64/libwvhidl.so': blob_fixup()

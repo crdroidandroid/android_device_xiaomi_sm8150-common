@@ -204,6 +204,7 @@ vendor/etc/vintf/manifest/manifest_vendor.dolby.hardware.dms.xml|e14caab9b769e58
 vendor/lib/libdapparamstorage.so|1f95652cfc889b66a0eb6bc3d71f647851f41c3d
 vendor/lib/rfsa/adsp/capi_v2_dap_cpdp.so|579279e31d5d7f24d3e5305a7ceaceebcac96940
 vendor/lib/soundfx/libhwdap.so|19eddc1cea5724a65c985e3764c4fcb3156789f0|bb7c4fa29b4927baee73bf5d5acfb31b48ecbd11
+vendor/lib64/soundfx/libhwdap.so|6299a1e9184c814128dd178a3a99307f6d2302db|de151480ebaa3be4d1e0a8f92a08b55daed9be31
 vendor/lib/vendor.dolby.hardware.dms@2.0.so|da5277dbeded94c17cf2cbc0f3412b3fcd475f58
 vendor/lib64/libdapparamstorage.so|85e56a8415e0bd4033fa6b770f8dac580d6983de
 vendor/lib64/libdlbdsservice.so|6a0ab8578d458141290d4c72717273a3113cbd63
