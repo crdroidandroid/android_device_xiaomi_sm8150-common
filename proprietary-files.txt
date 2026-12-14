@@ -563,7 +563,6 @@ vendor/bin/qrtr-lookup
 vendor/bin/qrtr-ns
 vendor/bin/qti
 vendor/bin/rmt_storage
-vendor/bin/ssgqmigd
 vendor/bin/ssgtzd
 vendor/bin/tftp_server
 vendor/etc/data/dsi_config.xml;FIX_XML
@@ -713,3 +712,5 @@ vendor/bin/cnss-daemon
 vendor/etc/wifi/aoa_cldb_falcon.bin
 vendor/etc/wifi/aoa_cldb_swl14.bin
 
+# SSG QMI gateway (64-bit build) - from dada-user 16 BP2A.250605.015 OS2.0.217.0.WOCMIXM
+vendor/bin/ssgqmigd64|20c60f1b1822b83592094854276e424a401d50c8

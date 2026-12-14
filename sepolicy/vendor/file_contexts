@@ -95,6 +95,9 @@
 # Sensors - data
 /data/vendor/sensor_log(/.*)?                                                                       u:object_r:vendor_sensor_log_data_file:s0
 
+# SSG
+/vendor/bin/ssgqmigd64                                                                              u:object_r:vendor_ssgqmigd_exec:s0
+
 # SSR
 /sys/devices(/platform)?/soc/[a-z0-9\.:]+,[a-z0-9\-\_]+/subsys[0-9]+/name                           u:object_r:vendor_sysfs_ssr:s0
 
