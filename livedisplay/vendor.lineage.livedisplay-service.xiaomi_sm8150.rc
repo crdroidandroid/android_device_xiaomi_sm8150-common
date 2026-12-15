@@ -1,9 +1,9 @@
 on boot
-    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display/dc_enable
-    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display/hbm
+    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/dc
+    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm
 
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display/dc_enable
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display/hbm
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/dc
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm
 
 service vendor.livedisplay-hal /vendor/bin/hw/vendor.lineage.livedisplay-service.xiaomi_sm8150
     class late_start
