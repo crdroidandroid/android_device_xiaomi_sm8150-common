@@ -46,6 +46,15 @@
     <!-- High brightness mode tile -->
     <string name="hbm_tile_title">High brightness</string>
 
+    <!-- Game mode -->
+    <string name="game_mode_title">Game mode</string>
+    <string name="game_mode_summary">Choose which apps run like games</string>
+    <string name="game_mode_info">Game mode keeps speeds steadier on a warm phone and charges more slowly. Games are detected automatically. Turn it on for any that aren\'t, such as emulators.</string>
+    <string name="game_mode_cap_title">30 fps when very hot</string>
+    <string name="game_mode_cap_summary">Run games at 30 fps while the phone is very hot, so it cools down with fewer stutters</string>
+    <string name="game_mode_apps">Apps</string>
+    <string name="game_mode_automatic">Detected automatically</string>
+
     <!-- HDR brightness boost -->
     <string name="hdr_boost_title">HDR brightness boost</string>
     <string name="hdr_boost_summary">Raise screen brightness while HDR video is playing</string>

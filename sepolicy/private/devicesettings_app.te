@@ -30,6 +30,9 @@ hal_client_domain(devicesettings_app, hal_motor)
 binder_call(devicesettings_app, hal_motor)
 binder_call(hal_motor, devicesettings_app)
 
+# Game mode for apps picked in XiaomiParts
+hal_client_domain(devicesettings_app, hal_power)
+
 # SoundPool (pop-up camera sounds) decodes in-process; the extractor and the
 # Codec2 software codec look up unset media tuning properties such as
 # media.stagefright.extractremote and ro.com.android.media.swcodec.ion.*,

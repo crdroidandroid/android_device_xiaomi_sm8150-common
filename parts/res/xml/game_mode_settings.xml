@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 kondors1995
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference
+        android:key="game_mode_info"
+        android:selectable="false"
+        android:summary="@string/game_mode_info" />
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="game_mode_cap_when_hot"
+        android:summary="@string/game_mode_cap_summary"
+        android:title="@string/game_mode_cap_title" />
+    <PreferenceCategory
+        android:key="game_mode_app_list"
+        android:title="@string/game_mode_apps" />
+</PreferenceScreen>

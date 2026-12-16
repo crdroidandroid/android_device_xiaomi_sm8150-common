@@ -15,6 +15,7 @@ android_app {
     privileged: true,
 
     static_libs: [
+        "android.hardware.power-V7-java",
         "org.lineageos.settings.resources",
         "//hardware/xiaomi:vendor.xiaomi.hardware.motor-V1.0-java",
         "vendor.lineage.health-V2-java",
