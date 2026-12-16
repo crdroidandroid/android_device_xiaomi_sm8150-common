@@ -394,9 +394,7 @@
             "Name": "ThermalProfile",
             "Paths": [
                 "vendor.thermal.VIRTUAL-SKIN-DEFAULT.profile",
-                "vendor.thermal.VIRTUAL-SKIN-GAME.profile",
-                "vendor.thermal.VIRTUAL-BATT-0.profile",
-                "vendor.thermal.VIRTUAL-BATT-1.profile"
+                "vendor.thermal.VIRTUAL-SKIN-GAME.profile"
             ],
             "Values": [
                 "game",
@@ -404,6 +402,22 @@
                 ""
             ],
             "DefaultIndex": 2,
+            "ResetOnInit": true,
+            "Type": "Property"
+        },
+        {
+            "Name": "ChargeProfile",
+            "Paths": [
+                "vendor.thermal.VIRTUAL-BATT-0.profile",
+                "vendor.thermal.VIRTUAL-BATT-1.profile"
+            ],
+            "Values": [
+                "game",
+                "camera",
+                "screenoff",
+                ""
+            ],
+            "DefaultIndex": 3,
             "ResetOnInit": true,
             "Type": "Property"
         }
@@ -960,6 +974,36 @@
             "Node": "ThermalProfile",
             "Duration": 0,
             "Value": "camera"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "ChargeProfile",
+            "Duration": 0,
+            "Value": "game"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "ChargeProfile",
+            "Duration": 0,
+            "Value": "camera"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "ChargeProfile",
+            "Duration": 0,
+            "Value": "camera"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "ChargeProfile",
+            "Duration": 0,
+            "Value": "camera"
+        },
+        {
+            "PowerHint": "DISPLAY_INACTIVE",
+            "Node": "ChargeProfile",
+            "Duration": 0,
+            "Value": "screenoff"
         }
     ],
     "AdpfConfig": [
