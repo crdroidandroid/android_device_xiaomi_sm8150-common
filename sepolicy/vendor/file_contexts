@@ -102,8 +102,7 @@
 /sys/devices(/platform)?/soc/[a-z0-9\.:]+,[a-z0-9\-\_]+/subsys[0-9]+/name                           u:object_r:vendor_sysfs_ssr:s0
 
 # Thermal
-/vendor/bin/mi_thermald                                                                             u:object_r:vendor_mi_thermald_exec:s0
-/data/vendor/thermal(/.*)?                                                                          u:object_r:vendor_thermal_data_file:s0
+/vendor/bin/hw/android\.hardware\.thermal-service\.pixel                                            u:object_r:hal_thermal_default_exec:s0
 
 # Ultrasound devices
 /dev/elliptic[0-9]+                                                                                 u:object_r:ultrasound_device:s0

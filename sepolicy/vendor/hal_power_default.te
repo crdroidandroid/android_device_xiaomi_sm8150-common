@@ -1,5 +1,8 @@
 dontaudit hal_power_default self:capability dac_override;
 
+# Skin throttling state for the ADPF session metrics
+hal_client_domain(hal_power_default, hal_thermal)
+
 allow hal_power_default sysfs_touchpanel:dir search;
 allow hal_power_default sysfs_touchpanel:file rw_file_perms;
 
@@ -25,3 +28,6 @@ r_dir_file(hal_power_default, vendor_sysfs_graphics)
 
 # Display early wakeup (DISPLAY_UPDATE_IMMINENT writes sde-crtc-0/early_wakeup)
 allow hal_power_default vendor_sysfs_graphics:file w_file_perms;
+
+# Thermal profile (powerhint.json ThermalProfile)
+set_prop(hal_power_default, vendor_thermal_prop)

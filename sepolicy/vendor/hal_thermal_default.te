@@ -1,0 +1,8 @@
+# Pixel thermal HAL: thermal netlink events, power hints and thermal stats
+allow hal_thermal_default self:netlink_generic_socket create_socket_perms_no_ioctl;
+hal_client_domain(hal_thermal_default, hal_power)
+allow hal_thermal_default fwk_stats_service:service_manager find;
+binder_call(hal_thermal_default, stats_service_server)
+
+# Config file and per-sensor profiles
+get_prop(hal_thermal_default, vendor_thermal_prop)

@@ -60,9 +60,7 @@ persist.sensor.                                                                 
 persist.sensor.sardisable                                                                           u:object_r:vendor_sensors_prop:s0
 
 # Thermal
-persist.sys.thermal.config                                                                          u:object_r:vendor_thermal_normal_prop:s0
-sys.thermal.                                                                                        u:object_r:vendor_thermal_normal_prop:s0
-vendor.sys.thermal.                                                                                 u:object_r:vendor_thermal_normal_prop:s0
+vendor.thermal.                                                                                     u:object_r:vendor_thermal_prop:s0
 
 # Mesa (Turnip) debug options: os_get_option() reads vendor.mesa.<option> in
 # every process that loads the driver

@@ -1,7 +1,7 @@
 # SELinux Treble labeling tracking list (system/sepolicy/tests/treble_labeling_tests.md).
 #
 # XiaomiParts (org.lineageos.settings) is a platform app on system_ext that
-# writes device sysfs nodes directly (sysfs_leds, sysfs_thermal). Android 17
+# writes device sysfs nodes directly (sysfs_leds). Android 17
 # requires platform apps to run in a coredomain, and a coredomain may not touch
 # generic sysfs (neverallow in system/sepolicy/private/coredomain.te), so the
 # app cannot simply be made coredomain without moving those accesses behind a

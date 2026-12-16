@@ -25,10 +25,6 @@ allow devicesettings_app sysfs_leds:dir search;
 # Allow XiaomiParts to read/write to sysfs_leds
 allow devicesettings_app sysfs_leds:file rw_file_perms;
 
-# Allow XiaomiParts to pick thermal profiles and read zone temperatures
-allow devicesettings_app sysfs_thermal:dir r_dir_perms;
-allow devicesettings_app sysfs_thermal:file rw_file_perms;
-
 # Allow XiaomiParts to communicate with the Xiaomi motor HAL
 hal_client_domain(devicesettings_app, hal_motor)
 binder_call(devicesettings_app, hal_motor)

@@ -1,4 +1,4 @@
-vendor_internal_prop(vendor_thermal_normal_prop);
+vendor_internal_prop(vendor_thermal_prop);
 
 vendor_internal_prop(vendor_device_prop);
 

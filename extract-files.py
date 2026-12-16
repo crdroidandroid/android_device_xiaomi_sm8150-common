@@ -66,8 +66,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'writepid.*', 'task_profiles ProcessCapacityHigh HighPerformance'),
     'vendor/etc/init/android.hardware.neuralnetworks@1.3-service-qti.rc': blob_fixup()
         .regex_replace(r'writepid.*', 'task_profiles NNApiHALPerformance'),
-    'vendor/etc/init/init.mi_thermald.rc': blob_fixup()
-        .regex_replace('.*seclabel u:r:mi_thermald:s0\n', ''),
     'vendor/etc/init/vendor.qti.media.c2@1.0-service.rc': blob_fixup()
         .regex_replace(r'writepid.*', 'task_profiles ProcessCapacityHigh HighPerformance'),
     'vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service': blob_fixup()

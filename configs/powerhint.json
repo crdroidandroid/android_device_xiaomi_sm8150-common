@@ -389,6 +389,23 @@
             ],
             "DefaultIndex": 2,
             "ResetOnInit": true
+        },
+        {
+            "Name": "ThermalProfile",
+            "Paths": [
+                "vendor.thermal.VIRTUAL-SKIN-DEFAULT.profile",
+                "vendor.thermal.VIRTUAL-SKIN-GAME.profile",
+                "vendor.thermal.VIRTUAL-BATT-0.profile",
+                "vendor.thermal.VIRTUAL-BATT-1.profile"
+            ],
+            "Values": [
+                "game",
+                "camera",
+                ""
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true,
+            "Type": "Property"
         }
     ],
     "Actions": [
@@ -919,6 +936,30 @@
             "Node": "LLCCBWMinFreq",
             "Duration": 500,
             "Value": "4577"
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "ThermalProfile",
+            "Duration": 0,
+            "Value": "game"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "ThermalProfile",
+            "Duration": 0,
+            "Value": "camera"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "ThermalProfile",
+            "Duration": 0,
+            "Value": "camera"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "ThermalProfile",
+            "Duration": 0,
+            "Value": "camera"
         }
     ],
     "AdpfConfig": [
