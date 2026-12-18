@@ -141,6 +141,7 @@ PRODUCT_COPY_FILES += \
 # their own buffers, so leave the Dolby Codec2 props out.
 ifeq ($(TARGET_USES_DOLBY),true)
 TARGET_DOLBY_CODECS_ONLY := true
+TARGET_DOLBY_OSS_DECCFG := true
 TARGET_DOLBY_HEAD_TRACKING := false
 TARGET_DOLBY_CODEC2_PROPS := false
 
@@ -173,7 +174,8 @@ endif
 PRODUCT_PACKAGES += \
     LunarisDolby \
     audio.primary.msmnile_gef_symlink \
-    libdaxoss
+    libdaxoss \
+    libdeccfg-oss
 
 # Device-specific settings
 PRODUCT_PACKAGES += \
