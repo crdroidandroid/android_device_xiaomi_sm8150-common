@@ -6,3 +6,5 @@
 # VMAs are just not paged out) but audits on every freeze. msm-5.4 did not.
 dontaudit system_server vndbinder_device:chr_file write;
 dontaudit system_server tmpfs:file write;
+dontaudit system_server audioserver_tmpfs:file write;
+dontaudit system_server cameraserver_tmpfs:file write;
