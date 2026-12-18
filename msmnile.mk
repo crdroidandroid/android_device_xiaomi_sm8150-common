@@ -135,8 +135,7 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/audio/,$(TARGET_COPY_OUT_VENDOR)/etc)
 
 # Dolby Codec2 decoders and spatial audio from hardware/dolby. The Dolby
-# effect, DMS and LunarisDolby are the hardware DAP's (above and in
-# vendor/xiaomi/sm8150-common), so take only the decoders and the
+# effect (libdaxoss) and LunarisDolby are the hardware DAP's (below), so take only the decoders and the
 # spatializer. Spatial audio plays on the policy's spatializer output,
 # without head tracking (no head tracker sensor). Our Codec2 stores set up
 # their own buffers, so leave the Dolby Codec2 props out.
@@ -170,9 +169,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
 endif
 
-# Dolby (hardware DAP: blobs and tuning in vendor/xiaomi/sm8150-common, calibration in raphael's ACDB)
+# Dolby (hardware DAP: OSS effect from hardware/dolby-oss, calibration in raphael's ACDB)
 PRODUCT_PACKAGES += \
-    LunarisDolby
+    LunarisDolby \
+    libdaxoss
 
 # Device-specific settings
 PRODUCT_PACKAGES += \

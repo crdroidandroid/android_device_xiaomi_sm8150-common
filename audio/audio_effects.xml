@@ -44,7 +44,7 @@
         <library name="qcbassboost" path="libqcbassboost.so"/>
         <library name="qcvirt" path="libqcvirt.so"/>
         <library name="qcreverb" path="libqcreverb.so"/>
-        <library name="dap" path="libhwdap.so"/>
+        <library name="dap" path="libdaxoss.so"/>
         <!-- hardware/dolby (TARGET_USES_DOLBY): libspatialaudio without head tracking -->
         <library name="spatializer" path="libspatialaudio_noht.so"/>
     </libraries>

@@ -13,3 +13,7 @@ allow hal_audio_default system_suspend_hwservice:hwservice_manager find;
 
 # Dolby (libhwdap)
 hal_client_domain(hal_audio_default, hal_dms)
+
+# Dolby (libdaxoss): state file, replaced atomically
+allow hal_audio_default vendor_dolby_data_file:dir rw_dir_perms;
+allow hal_audio_default vendor_dolby_data_file:file create_file_perms;
