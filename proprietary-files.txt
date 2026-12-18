@@ -86,7 +86,6 @@ vendor/bin/cdsprpcd
 vendor/etc/init/vendor.qti.cdsprpc-service.rc
 vendor/lib/libcdsp_default_listener.so
 vendor/lib/libcdsprpc.so
-vendor/lib/libfastcrc.so
 vendor/lib/libmdsprpc.so
 vendor/lib/libsdsprpc.so
 vendor/lib/libsysmon_cdsp_skel.so
@@ -411,7 +410,6 @@ vendor/lib64/libspcom.so
 
 # Listen
 vendor/lib/hw/sound_trigger.primary.msmnile.so
-vendor/lib/libadpcmdec.so
 vendor/lib/libcapiv2svacnn.so
 vendor/lib/libcapiv2vop.so
 vendor/lib/libgcs-calwrapper.so
@@ -420,7 +418,6 @@ vendor/lib/libgcs-osal.so
 vendor/lib/libgcs.so
 vendor/lib/liblistensoundmodel2.so
 vendor/lib/libmulawdec.so
-vendor/lib/libsmwrapper.so
 vendor/lib64/libcapiv2svacnn.so
 vendor/lib64/libcapiv2vop.so
 vendor/lib64/libgcs-calwrapper.so
@@ -478,7 +475,6 @@ vendor/bin/nv_mac
 
 # OMX - from munch-user RKQ1.211001.001 V816.0.9.0.ULMMIXM
 vendor/etc/seccomp_policy/mediacodec.policy
-vendor/lib/libOmxVpp.so;DISABLE_CHECKELF
 
 # OpenCL - Mesa rusticl on freedreno/KGSL (64-bit) behind the Khronos ICD loader (both ABIs; the 32-bit
 # one, needed by 32-bit libfastcvopt, finds no platform). libclc_llvm is rusticl's OpenCL C compiler,
