@@ -5,7 +5,7 @@
 # Exit status 0 always: this only reports.
 
 here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
-top="${1:-$(cd "$here/../../.." && pwd)}"
+top="${1:-$(cd "$here/../../../.." && pwd)}"
 list="$here/upstream-copies.txt"
 changed=0
 
