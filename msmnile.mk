@@ -176,7 +176,8 @@ PRODUCT_PACKAGES += \
     LunarisDolby \
     audio.primary.msmnile_gef_symlink \
     libdaxoss \
-    libdeccfg-oss
+    libdeccfg-oss \
+    libqtigef-oss
 
 # Device-specific settings
 PRODUCT_PACKAGES += \
