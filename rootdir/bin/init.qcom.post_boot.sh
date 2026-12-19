@@ -45,22 +45,10 @@ write() {
 }
 
 configure_zram() {
-    MemTotalStr=$(grep MemTotal /proc/meminfo)
-    MemTotal=${MemTotalStr:16:8}
-    # Half of RAM, at most 4 GiB.
-    let zRamSizeMB="( ( $MemTotal / 1048576 ) + 1 ) * 512"
-    [ $zRamSizeMB -gt 4096 ] && zRamSizeMB=4096
-
-    [ -f /sys/block/zram0/disksize ] || return
-    # lz4 costs noticeably less CPU per page than lzo-rle to compress and
-    # decompress, for a slightly lower ratio.
-    write /sys/block/zram0/comp_algorithm lz4
-    echo ${zRamSizeMB}M > /sys/block/zram0/disksize
-    # zsmalloc debug tracking costs memory when SLAB_STORE_USER is on.
+    # mmd sets up and maintains zram (mmd.zram.* in msmnile.mk); only drop
+    # zsmalloc's debug tracking, which costs memory when SLAB_STORE_USER is on.
     write /sys/kernel/slab/zs_handle/store_user 0
     write /sys/kernel/slab/zspage/store_user 0
-    mkswap /dev/block/zram0
-    swapon /dev/block/zram0 -p 32758
 }
 
 configure_memory() {

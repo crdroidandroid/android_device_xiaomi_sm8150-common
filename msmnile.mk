@@ -344,6 +344,24 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
 $(call soong_config_set_bool,livedisplay_sysfs,enable_af,true)
 
+# Memory: mmd sets up zram at boot_completed (replacing the post_boot script's
+# setup, same size, compressor and swap priority) and maintains it: pages idle
+# 2-4 h are recompressed with zstd, and pages idle 20+ h are written back to a
+# loop file on /data (at most 1 GiB a day). Needs CONFIG_ZRAM_MULTI_COMP,
+# CONFIG_ZRAM_WRITEBACK and CONFIG_ZRAM_TRACK_ENTRY_ACTIME in the kernel. The
+# writeback loop's queue depth comes from a property (the UFS queue depth,
+# 31) because the UFS nr_tags sysfs node has no label mmd_setup may read.
+PRODUCT_VENDOR_PROPERTIES += \
+    mmd.zram.enabled=true \
+    mmd.zram.size=50% \
+    mmd.zram.comp_algorithm=lz4 \
+    mmd.zram.device_priority=32758 \
+    mmd.zram.recompression.enabled=true \
+    mmd.zram.recompression.algorithm=zstd \
+    mmd.zram.writeback.enabled=true \
+    mmd.zram.writeback.use_nr_tags_prop=true \
+    mmd.zram.writeback.nr_tags=31
+
 # Media configs
 PRODUCT_PACKAGES += \
     media_codecs_c2.xml \
