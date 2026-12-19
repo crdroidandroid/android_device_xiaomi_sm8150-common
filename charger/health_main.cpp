@@ -6,6 +6,8 @@
 #define LOG_TAG "android.hardware.health-service.qti"
 
 #include <android-base/logging.h>
+#include <chrono>
+#include <optional>
 #include <android/binder_interface_utils.h>
 #include <cutils/klog.h>
 #include <cutils/properties.h>
@@ -49,6 +51,48 @@ class ChargerCallbackImpl : public ChargerCallback {
 };
 } //namespace aidl::android::hardware::health
 #endif
+
+namespace aidl::android::hardware::health {
+// The stock HAL re-reads the battery and calls every callback on each
+// power_supply uevent. A charger driver that sends uevents in a tight loop
+// (seen at ~65/s while charging with the hotspot on) then floods
+// system_server with oneway healthInfoChanged calls until its binder async
+// space is full and the framework dies. Pass changes of plugged state,
+// status, level, health or presence on at once; otherwise at most one update
+// per second (the periodic chores deliver the latest values anyway).
+class RaphaelHealth : public Health {
+  public:
+    using Health::Health;
+
+    void OnHealthInfoChanged(const HealthInfo& info) override {
+        auto now = std::chrono::steady_clock::now();
+        bool key_change = !last_ || info.chargerAcOnline != last_->chargerAcOnline ||
+                          info.chargerUsbOnline != last_->chargerUsbOnline ||
+                          info.chargerWirelessOnline != last_->chargerWirelessOnline ||
+                          info.chargerDockOnline != last_->chargerDockOnline ||
+                          info.batteryStatus != last_->batteryStatus ||
+                          info.batteryLevel != last_->batteryLevel ||
+                          info.batteryHealth != last_->batteryHealth ||
+                          info.batteryPresent != last_->batteryPresent ||
+                          info.chargingState != last_->chargingState;
+        if (!key_change && now - last_sent_ < std::chrono::seconds(1)) {
+            if (++dropped_ % 600 == 1)
+                KLOG_WARNING(LOG_TAG, "power_supply update storm: %u updates held back\n",
+                             dropped_);
+            return;
+        }
+        last_ = info;
+        last_sent_ = now;
+        Health::OnHealthInfoChanged(info);
+    }
+
+  private:
+    std::optional<HealthInfo> last_;
+    std::chrono::steady_clock::time_point last_sent_;
+    unsigned int dropped_ = 0;
+};
+}  // namespace aidl::android::hardware::health
+using aidl::android::hardware::health::RaphaelHealth;
 
 static constexpr const char* gInstanceName = "default";
 static constexpr std::string_view gChargerArg{"--charger"};
@@ -135,7 +179,7 @@ int main(int argc, char** argv) {
     auto config = std::make_unique<healthd_config>();
     ::android::hardware::health::InitHealthdConfig(config.get());
     qti_healthd_board_init(config.get());
-    auto binder = ndk::SharedRefBase::make<Health>(gInstanceName, std::move(config));
+    auto binder = ndk::SharedRefBase::make<RaphaelHealth>(gInstanceName, std::move(config));
 
     if (argc >= 2 && argv[1] == gChargerArg) {
 #if !CHARGER_FORCE_NO_UI
