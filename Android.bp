@@ -27,16 +27,6 @@ install_symlink {
     symlink_target: "/vendor/etc/wifi/WCNSS_qcom_cfg.ini",
 }
 
-// nabu lib64 libqtigef looks up the audio HAL at the hardcoded 32-bit path /vendor/lib/hw/audio.primary.%s.so
-// for its calibration callbacks (audio_extn_gef_send/store_audio_cal). Without it every gef_set_param_v1 returns
-// -38 and no Dolby DAP param reaches the ADSP.
-install_symlink {
-    name: "audio.primary.msmnile_gef_symlink",
-    vendor: true,
-    installed_location: "lib/hw/audio.primary.msmnile.so",
-    symlink_target: "/vendor/lib64/hw/audio.primary.msmnile.so",
-}
-
 xiaomi_msmnile_wifi_install_symlink {
     name: "firmware_wlan_mac.bin_symlink",
     vendor: true,

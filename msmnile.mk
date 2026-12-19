@@ -174,7 +174,6 @@ endif
 # Dolby (hardware DAP: OSS effect from hardware/dolby-oss, calibration in raphael's ACDB)
 PRODUCT_PACKAGES += \
     LunarisDolby \
-    audio.primary.msmnile_gef_symlink \
     libdaxoss \
     libdeccfg-oss \
     libqtigef-oss
