@@ -1,0 +1,13 @@
+type vendor_vbmeta_digest, domain;
+type vendor_vbmeta_digest_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_vbmeta_digest)
+
+allow vendor_vbmeta_digest vendor_shell_exec:file rx_file_perms;
+allow vendor_vbmeta_digest vendor_toolbox_exec:file rx_file_perms;
+
+allow vendor_vbmeta_digest block_device:dir search;
+allow vendor_vbmeta_digest block_device:lnk_file read;
+allow vendor_vbmeta_digest vendor_vbmeta_block_device:blk_file r_file_perms;
+
+set_prop(vendor_vbmeta_digest, vendor_vbmeta_digest_prop)

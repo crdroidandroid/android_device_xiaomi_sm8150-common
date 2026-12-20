@@ -10,3 +10,4 @@ vendor_internal_prop(vendor_motor_prop);
 
 # Mesa (Turnip) debug options, read by every process that loads the driver
 vendor_public_prop(vendor_mesa_prop);
+vendor_internal_prop(vendor_vbmeta_digest_prop)

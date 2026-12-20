@@ -65,3 +65,6 @@ vendor.thermal.                                                                 
 # Mesa (Turnip) debug options: os_get_option() reads vendor.mesa.<option> in
 # every process that loads the driver
 vendor.mesa.                                                                                        u:object_r:vendor_mesa_prop:s0
+
+# vbmeta digest
+vendor.boot.vbmeta.digest    u:object_r:vendor_vbmeta_digest_prop:s0 exact string

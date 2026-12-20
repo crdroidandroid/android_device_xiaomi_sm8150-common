@@ -48,6 +48,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "init.vbmeta_digest.sh",
+    src: "bin/init.vbmeta_digest.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.qti.dcvs.sh",
     src: "bin/init.qti.dcvs.sh",
     vendor: true,
@@ -91,6 +97,13 @@ xiaomi_msmnile_rootdir_prebuilt_etc {
 }
 
 // Init configuration files
+prebuilt_etc {
+    name: "init.vbmeta_digest.rc",
+    src: "etc/init.vbmeta_digest.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}
+
 prebuilt_etc {
     name: "init.camera-provider.rc",
     src: "etc/init.camera-provider.rc",

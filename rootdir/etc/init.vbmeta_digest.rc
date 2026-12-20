@@ -1,0 +1,17 @@
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Installed to system_ext so init (not vendor_init) runs these commands:
+# only init may set ro.boot.* properties.
+
+service vendor.vbmeta-digest /vendor/bin/init.vbmeta_digest.sh
+    user root
+    group root
+    oneshot
+    disabled
+
+on post-fs
+    exec_start vendor.vbmeta-digest
+
+on property:vendor.boot.vbmeta.digest=*
+    setprop ro.boot.vbmeta.digest ${vendor.boot.vbmeta.digest}
