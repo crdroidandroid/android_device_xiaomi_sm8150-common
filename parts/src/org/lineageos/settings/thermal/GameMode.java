@@ -13,6 +13,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.hardware.power.IPower;
 import android.hardware.power.Mode;
+import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Parcel;
@@ -29,13 +30,14 @@ import java.util.Collections;
 import java.util.Set;
 
 /**
- * Two things for the game on top:
+ * Three things for the game on top:
  *
  * - The GAME power mode for apps the user picked in settings. GameManagerService only sends it
  *   for apps that declare themselves a game.
  * - If the user turned it on, 30 fps from thermal status SEVERE (49 C skin) until the phone is below MODERATE (44 C). In a
  *   hot room the CPU and GPU limits alone end in dropped frames. 30 because it is the only lower
  *   rate a 60 Hz panel can show evenly.
+ * - It tells the audio HAL that a game is running, for the Dolby game mode.
  */
 public final class GameMode extends UidObserver
         implements PowerManager.OnThermalStatusChangedListener,
@@ -55,6 +57,7 @@ public final class GameMode extends UidObserver
 
     private final PackageManager mPm;
     private final SharedPreferences mPrefs;
+    private final AudioManager mAudioManager;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mSendHint = this::sendHint;
 
@@ -65,10 +68,20 @@ public final class GameMode extends UidObserver
     private boolean mPickedOnTop;
     private boolean mGameOnTop;
     private boolean mHintSent;
+    private boolean mGameRunning;
 
     private GameMode(Context context) {
         mPm = context.getPackageManager();
         mPrefs = PreferenceManager.getDefaultSharedPreferences(context);
+        // Not the shared instance: an AudioManager takes only one audio server callback.
+        mAudioManager = new AudioManager(context);
+        mAudioManager.setAudioServerStateCallback(context.getMainExecutor(),
+                new AudioManager.AudioServerStateCallback() {
+                    @Override
+                    public void onAudioServerUp() {
+                        sendGameRunning();
+                    }
+                });
     }
 
     public static void start(Context context) {
@@ -171,6 +184,16 @@ public final class GameMode extends UidObserver
             setGameMode(false);
         }
         mHintSent = mPickedOnTop;
+
+        boolean gameRunning = mPickedOnTop || mGameOnTop;
+        if (gameRunning != mGameRunning) {
+            mGameRunning = gameRunning;
+            sendGameRunning();
+        }
+    }
+
+    private void sendGameRunning() {
+        mAudioManager.setParameters("game_running=" + (mGameRunning ? "on" : "off"));
     }
 
     private static void setGameMode(boolean enabled) {
