@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 kondors1995
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="hifi_mode"
+        android:persistent="false"
+        android:summary="@string/hifi_summary"
+        android:title="@string/hifi_title" />
+    <Preference
+        android:key="hifi_info"
+        android:selectable="false"
+        android:summary="@string/hifi_info" />
+</PreferenceScreen>

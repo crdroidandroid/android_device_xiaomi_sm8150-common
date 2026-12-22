@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 kondors1995
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,3C7,3 3,7 3,12V19C3,20.1 3.9,21 5,21H9V13H5V12C5,8.1 8.1,5 12,5S19,8.1 19,12V13H15V21H19C20.1,21 21,20.1 21,19V12C21,7 17,3 12,3Z" />
+</vector>

@@ -59,4 +59,9 @@
     <string name="hdr_boost_title">HDR brightness boost</string>
     <string name="hdr_boost_summary">Raise screen brightness while HDR video is playing</string>
     <string name="hdr_boost_info">Off by default. This screen can\'t dim the rest of the interface while HDR video plays, so the boost makes the whole screen brighter, which makes HDR clips in apps such as Instagram look overexposed. Turn it on if you prefer a brighter picture for full-screen HDR video.</string>
+
+    <!-- Hi-Fi mode -->
+    <string name="hifi_title">Hi-Fi mode</string>
+    <string name="hifi_summary">Run the 3.5 mm headphone amplifier in its high-fidelity mode</string>
+    <string name="hifi_info">Only affects wired headphones on the 3.5 mm jack, and may use more battery. If something is already playing, pause it for a few seconds for the change to take effect.</string>
 </resources>
