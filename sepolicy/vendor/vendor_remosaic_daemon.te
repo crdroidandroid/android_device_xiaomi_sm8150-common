@@ -7,3 +7,6 @@ vndbinder_use(vendor_remosaic_daemon)
 
 # Allow the remosaic daemon to register itself on binder
 allow vendor_remosaic_daemon vendor_remosaic_daemon_service:service_manager add;
+
+# The camera HAL passes its image buffers as file descriptors
+allow vendor_remosaic_daemon hal_camera_default:fd use;

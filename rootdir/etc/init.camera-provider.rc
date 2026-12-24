@@ -11,3 +11,9 @@ service vendor.camera-provider-2-4 /vendor/bin/hw/android.hardware.camera.provid
     ioprio rt 4
     capabilities SYS_NICE
     task_profiles CameraServiceCapacity CameraServicePerformance
+
+# Samsung remosaic for the front camera's full-resolution photos
+service remosaic_daemon /vendor/bin/remosaic_daemon
+    class late_start
+    user camera
+    group camera

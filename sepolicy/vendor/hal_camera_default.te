@@ -12,6 +12,7 @@ r_dir_file(hal_camera_default, vendor_persist_sensors_file)
 
 # Allow hal_camera_default to access Xiaomi remosaic daemon
 allow hal_camera_default vendor_remosaic_daemon_service:service_manager find;
+binder_call(hal_camera_default, vendor_remosaic_daemon)
 
 # Allow setting camera properties
 set_prop(hal_camera_default, vendor_camera_prop)
