@@ -28,3 +28,4 @@ libmialgo_ai_vision.so 64
 libmialgo_portrait.so 64
 libmialgo_utils.so 64
 libmiocr.so 64
+libxmi_slow_motion_mein.so 64
