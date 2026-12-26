@@ -24,3 +24,6 @@ allow vendor_init self:capability kill;
 # stats them; vendor_init can't be given access to that core data type, and it
 # has nothing to relabel there, so don't audit the walk.
 dontaudit vendor_init media_rw_data_file:{ dir file } getattr;
+
+# init.target.rc raises vm.max_map_count
+allow vendor_init proc_max_map_count:file w_file_perms;

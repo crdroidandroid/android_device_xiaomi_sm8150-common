@@ -130,6 +130,9 @@ on boot
     # zram swap: read one page per fault, there is no seek cost to amortize.
     # (proc_page_cluster is writable by vendor_init, not by the post_boot shell.)
     write /proc/sys/vm/page-cluster 0
+    # Games on the Mesa driver map every GPU buffer; with the default of 65530
+    # mappings per process the driver's mmap fails and the game aborts.
+    write /proc/sys/vm/max_map_count 1048576
     chown system system /sys/kernel/hbtp/display_pwr
     chown system system /sys/kernel/qvr_external_sensor/fd
     chown system system /sys/class/drm/card0-DSI-1/doze_backlight
