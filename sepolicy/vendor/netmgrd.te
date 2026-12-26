@@ -1,0 +1,5 @@
+# Kernels from 6.13 on check each rtnetlink message type when the policy sets
+# the netlink_xperm capability: nlmsg_write alone no longer lets netmgrd
+# create and configure the rmnet_data links (no mobile data). Same grant as
+# netd has.
+allowxperm vendor_netmgrd self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
