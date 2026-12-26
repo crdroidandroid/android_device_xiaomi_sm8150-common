@@ -1,6 +1,6 @@
 allow init same_process_hal_file:file execute;
 
-set_prop(init, vendor_fingerprint_prop)
+set_prop(init, vendor_fp_prop)
 
 # Allow init to set read_ahead_kb on /data partition
 allow init vendor_sysfs_scsi_host:file w_file_perms;

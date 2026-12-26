@@ -19,16 +19,16 @@ vendor.camera.boot_complete                                                     
 vendor.camera.sensor.                                                                               u:object_r:vendor_camera_prop:s0
 
 # Fingerprint
-gf.debug.                                                                                           u:object_r:vendor_fingerprint_prop:s0
-persist.sys.fp.                                                                                     u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.fingerprint.                                                                         u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.fpc.                                                                                 u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.sys.fp.                                                                              u:object_r:vendor_fingerprint_prop:s0
-ro.boot.fpsensor                                                                                    u:object_r:vendor_fingerprint_prop:s0
-ro.hardware.fp                                                                                      u:object_r:vendor_fingerprint_prop:s0
-sys.panel.display                                                                                   u:object_r:vendor_fingerprint_prop:s0
-sys.panel.touch_vendor                                                                              u:object_r:vendor_fingerprint_prop:s0
-vendor.fps_hal.                                                                                     u:object_r:vendor_fingerprint_prop:s0
+gf.debug.                                                                                           u:object_r:vendor_fp_prop:s0
+persist.sys.fp.                                                                                     u:object_r:vendor_fp_prop:s0
+persist.vendor.fingerprint.                                                                         u:object_r:vendor_fp_prop:s0
+persist.vendor.fpc.                                                                                 u:object_r:vendor_fp_prop:s0
+persist.vendor.sys.fp.                                                                              u:object_r:vendor_fp_prop:s0
+ro.boot.fpsensor                                                                                    u:object_r:vendor_fp_prop:s0
+ro.hardware.fp                                                                                      u:object_r:vendor_fp_prop:s0
+sys.panel.display                                                                                   u:object_r:vendor_fp_prop:s0
+sys.panel.touch_vendor                                                                              u:object_r:vendor_fp_prop:s0
+vendor.fps_hal.                                                                                     u:object_r:vendor_fp_prop:s0
 
 # Global
 ro.boot.factorybuild                                                                                u:object_r:vendor_public_vendor_default_prop:s0
