@@ -14,6 +14,9 @@ r_dir_file(hal_camera_default, vendor_persist_sensors_file)
 allow hal_camera_default vendor_remosaic_daemon_service:service_manager find;
 binder_call(hal_camera_default, vendor_remosaic_daemon)
 
+# Night photos: the camera passes its RAW frames to nightd over a socket
+allow hal_camera_default vendor_remosaic_daemon:unix_stream_socket connectto;
+
 # Allow setting camera properties
 set_prop(hal_camera_default, vendor_camera_prop)
 

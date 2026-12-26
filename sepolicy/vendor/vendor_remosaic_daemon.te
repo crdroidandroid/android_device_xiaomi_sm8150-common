@@ -10,3 +10,8 @@ allow vendor_remosaic_daemon vendor_remosaic_daemon_service:service_manager add;
 
 # The camera HAL passes its image buffers as file descriptors
 allow vendor_remosaic_daemon hal_camera_default:fd use;
+
+# nightd (night photos) runs here too. It uses the DSP through NNAPI, and
+# starts itself afresh when idle to give its memory back
+hal_client_domain(vendor_remosaic_daemon, hal_neuralnetworks)
+allow vendor_remosaic_daemon vendor_remosaic_daemon_exec:file execute_no_trans;

@@ -13,6 +13,7 @@
 
 # Camera
 /mnt/vendor/persist/camera(/.*)?                                                                    u:object_r:vendor_persist_camera_file:s0
+/vendor/bin/nightd                                                                                  u:object_r:vendor_remosaic_daemon_exec:s0
 /vendor/bin/remosaic_daemon                                                                         u:object_r:vendor_remosaic_daemon_exec:s0
 
 # Camera motor
