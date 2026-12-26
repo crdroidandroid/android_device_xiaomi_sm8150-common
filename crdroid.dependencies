@@ -1,0 +1,93 @@
+[
+  {
+    "repository": "crdroidandroid/android_hardware_xiaomi",
+    "target_path": "hardware/xiaomi",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_kernel_xiaomi_sm8150",
+    "target_path": "kernel/xiaomi/sm8150",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_qcom_display",
+    "target_path": "hardware/qcom-caf/sm8150/display",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_qcom_media_sm8150",
+    "target_path": "hardware/qcom-caf/sm8150/media",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_qcom_audio_sm8150",
+    "target_path": "hardware/qcom-caf/sm8150/audio",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_qcom_audio_sm8350",
+    "target_path": "hardware/qcom-caf/sm8350/audio",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_qcom_display_sm8350",
+    "target_path": "hardware/qcom-caf/sm8350/display",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_interfaces",
+    "target_path": "hardware/interfaces",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_nxp_nfc",
+    "target_path": "hardware/nxp/nfc",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_external_v4l2_codec2",
+    "target_path": "external/v4l2_codec2",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_packages_modules_Bluetooth",
+    "target_path": "packages/modules/Bluetooth",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_vendor_qcom_opensource_audio-hal_st-hal",
+    "target_path": "vendor/qcom/opensource/audio-hal/st-hal",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_dolby",
+    "target_path": "hardware/dolby",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_hardware_dolby-oss",
+    "target_path": "hardware/dolby-oss",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_packages_apps_LunarisDolby",
+    "target_path": "packages/apps/LunarisDolby",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_vendor_qcom_opensource_hvdcp_opti",
+    "target_path": "vendor/qcom/opensource/hvdcp_opti",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/android_external_mesa",
+    "target_path": "external/mesa",
+    "branch": "17.0-raphael"
+  },
+  {
+    "repository": "crdroidandroid/proprietary_vendor_xiaomi_sm8150-common",
+    "target_path": "vendor/xiaomi/sm8150-common",
+    "branch": "17.0-raphael",
+    "remote": "crdroid-gitlab"
+  }
+]
