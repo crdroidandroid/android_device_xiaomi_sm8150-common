@@ -4,3 +4,7 @@ set_prop(init, vendor_fp_prop)
 
 # Allow init to set read_ahead_kb on /data partition
 allow init vendor_sysfs_scsi_host:file w_file_perms;
+
+# by-name/vbmeta(_system) carry their own type (see file_contexts); init
+# labels the links in /dev at boot
+allow init vendor_vbmeta_block_device:lnk_file relabelto;

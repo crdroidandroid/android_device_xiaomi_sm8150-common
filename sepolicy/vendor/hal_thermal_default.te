@@ -6,3 +6,6 @@ binder_call(hal_thermal_default, stats_service_server)
 
 # Config file and per-sensor profiles
 get_prop(hal_thermal_default, vendor_thermal_prop)
+
+# The HAL lists /sys/class/powercap for power rails; there are none here
+allow hal_thermal_default sysfs:dir r_dir_perms;

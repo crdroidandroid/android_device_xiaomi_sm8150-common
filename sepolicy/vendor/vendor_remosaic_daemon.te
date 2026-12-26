@@ -15,3 +15,9 @@ allow vendor_remosaic_daemon hal_camera_default:fd use;
 # starts itself afresh when idle to give its memory back
 hal_client_domain(vendor_remosaic_daemon, hal_neuralnetworks)
 allow vendor_remosaic_daemon vendor_remosaic_daemon_exec:file execute_no_trans;
+
+# The NNAPI runtime inside nightd tries to report statistics to statsd and
+# to reach the framework service manager. A vendor process may do neither;
+# night photos do not need it.
+dontaudit vendor_remosaic_daemon servicemanager:binder call;
+dontaudit vendor_remosaic_daemon statsdw_socket:sock_file write;
