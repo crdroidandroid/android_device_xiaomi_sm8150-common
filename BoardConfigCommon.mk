@@ -64,6 +64,10 @@ TARGET_USES_VULKAN := true
 # interface: freedreno OpenGL ES (libEGL_adreno, libGLESv*_adreno, libgallium_dri)
 # and Turnip Vulkan (vulkan.adreno), both ABIs. Replaces the Adreno GL and
 # Vulkan blobs; see msmnile.mk.
+# Only when building Mesa from source (export SM8150_OSS_FROM_SOURCE=true with
+# external/mesa in the tree); otherwise the built libraries from the vendor
+# tree are used and external/mesa builds nothing.
+ifeq ($(SM8150_OSS_FROM_SOURCE),true)
 BOARD_MESA3D_USES_MESON_BUILD := true
 BOARD_MESA3D_GALLIUM_DRIVERS := freedreno
 BOARD_MESA3D_VULKAN_DRIVERS := freedreno
@@ -76,6 +80,7 @@ BOARD_MESA3D_MESON_ARGS := -Dfreedreno-kmds=kgsl -Dandroid-strict=false --wrap-m
 # The freedreno datasource is libgpudataproducer (GPU counters for gpu.counters/AGI).
 BOARD_MESA3D_MESON_ARGS += -Dperfetto=true -Dallow-fallback-for=perfetto -Ddatasources=freedreno
 BOARD_MESA3D_BUILD_LIBGPUDATAPRODUCER := true
+endif
 
 # Display
 TARGET_DISABLED_UBWC := true

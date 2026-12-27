@@ -574,8 +574,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     $(LOCAL_PATH)/wifi/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini
 
-# Charger policy daemon (open source, vendor/qcom/opensource/hvdcp_opti).
-# Event driven: no wake alarms and no work while unplugged.
+# Charger policy daemon hvdcp_opti. Event driven: no wake alarms and no work
+# while unplugged. The built file from the vendor tree is used. To build it
+# from vendor/qcom/opensource/hvdcp_opti instead, add that repo to the tree and
+# export SM8150_OSS_FROM_SOURCE=true.
+ifneq ($(SM8150_OSS_FROM_SOURCE),true)
+PRODUCT_SOONG_NAMESPACES += vendor/xiaomi/sm8150-common/oss-prebuilts/hvdcp_opti
+endif
 PRODUCT_PACKAGES += \
     hvdcp_opti
 
@@ -590,8 +595,11 @@ PRODUCT_SELINUX_TREBLE_LABELING_TRACKING_LIST_FILE := $(LOCAL_PATH)/sepolicy/tra
 # under the Adreno names (libEGL_adreno, vulkan.adreno; ro.hardware.egl/vulkan=adreno)
 # and reporting as the Adreno driver (see external/mesa) so games accept the GPU. The Adreno GL/Vulkan blobs
 # are gone from proprietary-files.txt (libadreno_utils there is the open-source one).
-ifeq ($(wildcard external/mesa/android/Android.mk),)
-$(error sm8150-common: OpenGL ES and Vulkan come from Mesa; add raphael-6-12/android_external_mesa as external/mesa)
+# The built libraries (and libgpudataproducer) from the vendor tree are used.
+# To build them from external/mesa instead, add that repo to the tree and
+# export SM8150_OSS_FROM_SOURCE=true (see BoardConfigCommon.mk).
+ifneq ($(SM8150_OSS_FROM_SOURCE),true)
+PRODUCT_SOONG_NAMESPACES += vendor/xiaomi/sm8150-common/oss-prebuilts/mesa
 endif
 PRODUCT_PACKAGES += \
     libEGL_adreno \
