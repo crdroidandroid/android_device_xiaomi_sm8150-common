@@ -75,16 +75,6 @@
     "branch": "17.0-raphael"
   },
   {
-    "repository": "crdroidandroid/android_vendor_qcom_opensource_hvdcp_opti",
-    "target_path": "vendor/qcom/opensource/hvdcp_opti",
-    "branch": "17.0-raphael"
-  },
-  {
-    "repository": "crdroidandroid/android_external_mesa",
-    "target_path": "external/mesa",
-    "branch": "17.0-raphael"
-  },
-  {
     "repository": "crdroidandroid/proprietary_vendor_xiaomi_sm8150-common",
     "target_path": "vendor/xiaomi/sm8150-common",
     "branch": "17.0-raphael",
