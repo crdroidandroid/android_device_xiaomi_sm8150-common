@@ -20,4 +20,4 @@ persist.vendor.radio.sib16_support=1
 persist.vendor.radio.uicc_se_enabled=false
 persist.vendor.radio.usblockant=true
 ro.com.android.dataroaming=false
-ro.telephony.default_network=33,22
+ro.telephony.default_network=22,22
