@@ -86,4 +86,16 @@
          connected the framework falls back to a single-band AP. -->
     <bool translatable="false" name="config_wifiBridgedSoftApSupported">true</bool>
     <bool translatable="false" name="config_wifiStaWithBridgedSoftApConcurrencySupported">false</bool>
+
+    <!-- Use the RSSI based velocity scorer. The ML scorer ignores the scan
+         threshold below. -->
+    <integer translatable="false" name="config_internalScorerType">0</integer>
+
+    <!-- Look for a better access point once the score of the connected network
+         falls below this value (default 55). -->
+    <integer translatable="false" name="config_wifiLowConnectedScoreThresholdToTriggerScanForMbb">70</integer>
+
+    <!-- Allow make-before-break network switching. The low score scan above is
+         skipped without it. -->
+    <bool translatable="false" name="config_wifiMultiStaNetworkSwitchingMakeBeforeBreakEnabled">true</bool>
 </resources>
