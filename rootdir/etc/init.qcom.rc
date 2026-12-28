@@ -875,3 +875,20 @@ service nv_mac /vendor/bin/nv_mac
     user system
     group system inet net_admin wifi net_raw
     oneshot
+
+# Keep the gateway's ARP and NDP entries when wlan0 loses carrier for a
+# moment. Firmware roaming is off (WCNSS_qcom_cfg.ini), so the framework moves
+# the phone between access points of one network with a reassociation, and
+# the carrier drops for that time. With the kernel default (1) the neighbour
+# table is emptied on each such switch and open connections can be lost
+# (LOST_PROVISIONING). The entries are still dropped when the address is
+# removed or the interface goes down, that is on a real disconnect.
+# wlan0 exists only after the driver has started, so write on the Wi-Fi HAL
+# properties, which change on every Wi-Fi start.
+on property:wlan.driver.status=ok
+    write /proc/sys/net/ipv4/conf/wlan0/arp_evict_nocarrier 0
+    write /proc/sys/net/ipv6/conf/wlan0/ndisc_evict_nocarrier 0
+
+on property:wifi.active.interface=wlan0
+    write /proc/sys/net/ipv4/conf/wlan0/arp_evict_nocarrier 0
+    write /proc/sys/net/ipv6/conf/wlan0/ndisc_evict_nocarrier 0
